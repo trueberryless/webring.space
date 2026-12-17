@@ -1,0 +1,160 @@
+import type { ActorView, JoinedRing, RingSummary, RingView, StrongRef } from '~~/shared/webring/ring'
+import { DIRECTORY_URL, normalizeAccept, normalizeBlock, rkeyOf } from '~~/shared/webring/ring'
+
+export type RingVisibility = 'listed' | 'unlisted' | 'private'
+
+export interface RingInput {
+  name: string
+  description?: string
+  homepage?: string
+  joinPolicy: 'open' | 'approval'
+  visibility: RingVisibility
+}
+
+export interface SiteInput {
+  url: string
+  title: string
+  description?: string
+}
+
+const STRONG_REF = 'com.atproto.repo.strongRef'
+
+function strongRef(target: { uri: string; cid: string }) {
+  return { $type: STRONG_REF, uri: target.uri, cid: target.cid } as const
+}
+
+function compact<T extends object>(value: T): T {
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined && v !== '')) as T
+}
+
+function now(): string {
+  return new Date().toISOString()
+}
+
+function ringRecord({ visibility, ...input }: RingInput) {
+  return { ...input, directory: visibility === 'listed' ? DIRECTORY_URL : undefined }
+}
+
+export function ringPath(ring: { did: string; handle?: string; rkey: string }): string {
+  return `/ring/${ring.handle ?? ring.did}/${ring.rkey}`
+}
+
+export function fetchRings(fresh = false) {
+  return $fetch<{ rings: RingSummary[] }>('/api/rings', { query: fresh ? { fresh: Date.now() } : {} })
+}
+
+export function fetchRing(actor: string, rkey: string, fresh = false) {
+  return $fetch<RingView>(`/api/rings/${encodeURIComponent(actor)}/${encodeURIComponent(rkey)}`, {
+    query: fresh ? { fresh: Date.now() } : {},
+  })
+}
+
+export function fetchActor(actor: string, fresh = false) {
+  return $fetch<ActorView>(`/api/actors/${encodeURIComponent(actor)}`, {
+    query: fresh ? { fresh: Date.now() } : {},
+  })
+}
+
+async function ownRefs<T extends { ring: StrongRef }>(
+  list: () => Promise<{ rkey: string; value: unknown }[]>,
+  normalize: (raw: unknown) => T | null,
+  ringUri: string,
+) {
+  const records = await list()
+  return records.flatMap((r) => {
+    const value = normalize(r.value)
+    return value && value.ring.uri === ringUri ? [{ rkey: r.rkey, value }] : []
+  })
+}
+
+export function useWebrings() {
+  async function createRing(input: RingInput) {
+    const airspace = requireAirspace()
+    const created = await airspace.ring.create(compact({ ...ringRecord(input), createdAt: now() }))
+    return { uri: created.uri, cid: created.cid, rkey: created.rkey }
+  }
+
+  async function updateRing(ring: RingView, input: RingInput) {
+    const airspace = requireAirspace()
+    await airspace.ring.put(ring.rkey, compact({ ...ringRecord(input), createdAt: ring.createdAt, updatedAt: now() }))
+  }
+
+  async function deleteRing(ring: RingView) {
+    const airspace = requireAirspace()
+    const [accepts, blocks] = await Promise.all([
+      ownRefs(() => airspace.accept.list(), normalizeAccept, ring.uri),
+      ownRefs(() => airspace.block.list(), normalizeBlock, ring.uri),
+    ])
+    await airspace.batch((b) => {
+      for (const a of accepts) b.accept.delete(a.rkey)
+      for (const x of blocks) b.block.delete(x.rkey)
+      b.ring.delete(ring.rkey)
+    })
+  }
+
+  async function joinRing(ring: RingView, input: SiteInput) {
+    const airspace = requireAirspace()
+    const createdAt = now()
+    const site = await airspace.site.create(compact({ ring: strongRef(ring), ...input, createdAt }))
+    if (ring.joinPolicy === 'approval' && ring.did === useAuthUser().value?.did) {
+      await airspace.accept.create({ ring: strongRef(ring), site: strongRef(site), createdAt })
+    }
+    return { uri: site.uri, cid: site.cid, createdAt }
+  }
+
+  async function updateSite(siteUri: string, ring: RingView, input: SiteInput, joinedAt: string) {
+    const airspace = requireAirspace()
+    await airspace.site.put(
+      rkeyOf(siteUri),
+      compact({ ring: strongRef(ring), ...input, createdAt: joinedAt, updatedAt: now() }),
+    )
+  }
+
+  async function leaveRing(siteUri: string) {
+    await requireAirspace().site.delete(rkeyOf(siteUri))
+  }
+
+  async function cleanUpSites(joined: readonly JoinedRing[]): Promise<string[]> {
+    const removed: string[] = []
+    for (const entry of joined) {
+      if (!entry.gone) continue
+      await retryOnRateLimit(() => leaveRing(entry.site.uri))
+      removed.push(entry.site.uri)
+    }
+    return removed
+  }
+
+  async function acceptSite(ring: RingView, site: { uri: string; cid: string }) {
+    await requireAirspace().accept.create({ ring: strongRef(ring), site: strongRef(site), createdAt: now() })
+  }
+
+  async function removeMember(ring: RingView, did: string) {
+    const airspace = requireAirspace()
+    const accepts = await ownRefs(() => airspace.accept.list(), normalizeAccept, ring.uri)
+    await airspace.batch((b) => {
+      for (const a of accepts) if (a.value.site.uri.startsWith(`at://${did}/`)) b.accept.delete(a.rkey)
+      b.block.create({ ring: strongRef(ring), subject: did, createdAt: now() })
+    })
+  }
+
+  async function unblock(ring: RingView, did: string) {
+    const airspace = requireAirspace()
+    const blocks = await ownRefs(() => airspace.block.list(), normalizeBlock, ring.uri)
+    await airspace.batch((b) => {
+      for (const x of blocks) if (x.value.subject === did) b.block.delete(x.rkey)
+    })
+  }
+
+  return {
+    acceptSite,
+    cleanUpSites,
+    createRing,
+    deleteRing,
+    joinRing,
+    leaveRing,
+    removeMember,
+    unblock,
+    updateRing,
+    updateSite,
+  }
+}

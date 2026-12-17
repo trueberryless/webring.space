@@ -1,0 +1,112 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import type { RingInput, RingVisibility } from '~/composables/useWebrings'
+import { httpUrl } from '~~/shared/webring/ring'
+
+const {
+  busy = false,
+  initial,
+  mode = 'new',
+  submitLabel,
+} = defineProps<{
+  busy?: boolean
+  initial?: Partial<RingInput>
+  mode?: 'new' | 'public' | 'private'
+  submitLabel: string
+}>()
+const emit = defineEmits<{ submit: [input: RingInput] }>()
+const { t } = useI18n()
+const privateAccess = usePrivateAccess()
+
+const name = ref(initial?.name ?? '')
+const description = ref(initial?.description ?? '')
+const homepage = ref(initial?.homepage ?? '')
+const joinPolicy = ref<RingInput['joinPolicy']>(initial?.joinPolicy ?? 'open')
+const visibility = ref<RingVisibility>(mode === 'private' ? 'private' : (initial?.visibility ?? 'listed'))
+const touched = ref(false)
+
+const homepageInvalid = computed(() => Boolean(homepage.value.trim()) && !httpUrl(homepage.value))
+const valid = computed(() => Boolean(name.value.trim()) && !homepageInvalid.value)
+const privateBlocked = computed(() => visibility.value === 'private' && privateAccess.value !== 'granted')
+const visibilityItems = computed(() => [
+  { value: 'listed', label: t('ringForm.listed'), description: t('ringForm.listedHint') },
+  { value: 'unlisted', label: t('ringForm.unlisted'), description: t('ringForm.unlistedHint') },
+  ...(mode === 'new'
+    ? [{ value: 'private', label: t('ringForm.private'), description: t('ringForm.privateHint') }]
+    : []),
+])
+
+const joinItems = computed(() => [
+  { value: 'open' as const, label: t('ringForm.open'), description: t('ringForm.openHint') },
+  { value: 'approval' as const, label: t('ringForm.approval'), description: t('ringForm.approvalHint') },
+])
+
+function submit() {
+  touched.value = true
+  if (!valid.value || privateBlocked.value) return
+  emit('submit', {
+    name: name.value.trim(),
+    description: description.value.trim() || undefined,
+    homepage: httpUrl(homepage.value),
+    joinPolicy: joinPolicy.value,
+    visibility: visibility.value,
+  })
+}
+</script>
+
+<template>
+  <form class="space-y-5" novalidate @submit.prevent="submit">
+    <UFormField
+      :label="$t('ringForm.name')"
+      name="name"
+      required
+      :error="touched && !name.trim() ? $t('ringForm.nameRequired') : undefined"
+    >
+      <UInput v-model="name" class="w-full" :maxlength="100" :placeholder="$t('ringForm.namePlaceholder')" />
+    </UFormField>
+
+    <UFormField :label="$t('ringForm.description')" name="description" :hint="$t('common.optional')">
+      <UTextarea v-model="description" class="w-full" :rows="3" autoresize :maxlength="1000" />
+    </UFormField>
+
+    <UFormField
+      :label="$t('ringForm.homepage')"
+      name="homepage"
+      :hint="$t('common.optional')"
+      :error="homepageInvalid ? $t('join.urlInvalid') : undefined"
+    >
+      <UInput v-model="homepage" type="url" class="w-full" inputmode="url" placeholder="https://" />
+    </UFormField>
+
+    <div v-if="mode !== 'private'" class="space-y-2">
+      <ChoiceList v-model="visibility" :legend="$t('ringForm.visibility')" :items="visibilityItems" />
+      <UAlert
+        v-if="privateBlocked"
+        color="neutral"
+        variant="subtle"
+        icon="i-lucide-lock"
+        :description="$t('ringForm.privateAccess')"
+        :actions="[
+          {
+            label: $t('ringForm.allowPrivate'),
+            color: 'neutral',
+            variant: 'subtle',
+            onClick: () => void requestPrivateAccess(),
+          },
+        ]"
+      />
+    </div>
+
+    <ChoiceList
+      v-if="visibility !== 'private'"
+      v-model="joinPolicy"
+      :legend="$t('ringForm.joinPolicy')"
+      :items="joinItems"
+    />
+
+    <div class="flex flex-wrap gap-2">
+      <UButton type="submit" :label="submitLabel" :loading="busy" :disabled="busy || privateBlocked" />
+      <slot name="actions" />
+    </div>
+  </form>
+</template>

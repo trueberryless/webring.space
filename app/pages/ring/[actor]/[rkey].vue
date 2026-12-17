@@ -1,0 +1,397 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import type { RingInput, SiteInput } from '~/composables/useWebrings'
+import type { Member } from '~~/shared/webring/ring'
+import { DIRECTORY_URL } from '~~/shared/webring/ring'
+
+const route = useRoute()
+const { t } = useI18n()
+const toast = useToast()
+const user = useAuthUser()
+const isLoggedIn = useIsLoggedIn()
+const webrings = useWebrings()
+
+const actor = computed(() => String(route.params.actor))
+const rkey = computed(() => String(route.params.rkey))
+
+const { data, status, error, refresh } = await useAsyncData(
+  () => `ring:${actor.value}:${rkey.value}`,
+  () => fetchRing(actor.value, rkey.value),
+  { lazy: true },
+)
+
+const overlay = ref(emptyOverlay())
+watch([actor, rkey], () => (overlay.value = emptyOverlay()))
+const ring = computed(() => (data.value ? applyOverlay(data.value, overlay.value) : null))
+
+useHead(() => ({ title: `${ring.value?.name ?? t('ring.title')} · webring.space` }))
+useSeoMeta({
+  ogTitle: () => ring.value?.name,
+  description: () => ring.value?.description,
+  ogDescription: () => ring.value?.description,
+})
+
+const me = computed(() => user.value?.did)
+const isOwner = computed(() => Boolean(me.value && ring.value?.did === me.value))
+const mine = computed(() =>
+  [...(ring.value?.members ?? []), ...(ring.value?.pending ?? [])].filter((m) => m.did === me.value),
+)
+const mySite = computed(() => mine.value[0] ?? null)
+const myStatus = computed(() =>
+  mySite.value && ring.value?.members.some((m) => m.uri === mySite.value!.uri) ? 'listed' : 'pending',
+)
+
+const joining = ref(false)
+const editingSite = ref(false)
+const editingRing = ref(false)
+const busy = ref(false)
+
+async function run(action: () => Promise<void>, done?: string) {
+  busy.value = true
+  try {
+    await action()
+    if (done) toast.add({ title: done, color: 'success', icon: 'i-lucide-circle-check' })
+  } catch (err) {
+    toast.add({ title: t('common.saveFailed'), description: String(err), color: 'error' })
+  } finally {
+    busy.value = false
+  }
+}
+
+function join(input: SiteInput) {
+  const view = ring.value
+  if (!view || !me.value) return
+  return run(
+    async () => {
+      const site = await webrings.joinRing(view, input)
+      const member: Member = {
+        uri: site.uri,
+        cid: site.cid,
+        did: me.value!,
+        ...(user.value?.handle ? { handle: user.value.handle } : {}),
+        url: input.url,
+        title: input.title,
+        ...(input.description ? { description: input.description } : {}),
+        joinedAt: site.createdAt,
+      }
+      overlay.value.added.push(member)
+      if (isOwner.value) overlay.value.accepted.push(site.uri)
+      joining.value = false
+    },
+    view.joinPolicy === 'approval' && !isOwner.value ? t('join.requested') : t('join.joined'),
+  )
+}
+
+function editSite(input: SiteInput) {
+  const view = ring.value
+  const site = mySite.value
+  if (!view || !site) return
+  return run(async () => {
+    await webrings.updateSite(site.uri, view, input, site.joinedAt)
+    overlay.value.edited[site.uri] = { url: input.url, title: input.title, description: input.description }
+    editingSite.value = false
+  }, t('common.saved'))
+}
+
+function leave() {
+  const site = mySite.value
+  if (!site) return
+  return run(async () => {
+    await webrings.leaveRing(site.uri)
+    overlay.value.left.push(site.uri)
+  }, t('join.left'))
+}
+
+function editRing(input: RingInput) {
+  const view = ring.value
+  if (!view) return
+  return run(async () => {
+    await webrings.updateRing(view, input)
+    overlay.value.ring = {
+      name: input.name,
+      description: input.description,
+      homepage: input.homepage,
+      joinPolicy: input.joinPolicy,
+      directory: input.visibility === 'listed' ? DIRECTORY_URL : undefined,
+    }
+    editingRing.value = false
+  }, t('common.saved'))
+}
+
+function deleteRing() {
+  const view = ring.value
+  if (!view) return
+  return run(async () => {
+    await webrings.deleteRing(view)
+    await navigateTo('/me')
+  }, t('ring.deleted'))
+}
+
+function accept(member: Member) {
+  const view = ring.value
+  if (!view) return
+  return run(async () => {
+    await webrings.acceptSite(view, member)
+    overlay.value.accepted.push(member.uri)
+  })
+}
+
+function remove(member: Member) {
+  const view = ring.value
+  if (!view) return
+  return run(async () => {
+    await webrings.removeMember(view, member.did)
+    overlay.value.unblocked = overlay.value.unblocked.filter((did) => did !== member.did)
+    overlay.value.removed.push(member.did)
+  }, t('members.removed'))
+}
+
+function unblock(did: string) {
+  const view = ring.value
+  if (!view) return
+  return run(async () => {
+    await webrings.unblock(view, did)
+    overlay.value.removed = overlay.value.removed.filter((d) => d !== did)
+    overlay.value.unblocked.push(did)
+  })
+}
+
+const formInitial = computed(() =>
+  ring.value
+    ? {
+        ...ring.value,
+        joinPolicy: ring.value.joinPolicy === 'approval' ? ('approval' as const) : ('open' as const),
+        visibility: ring.value.directory ? ('listed' as const) : ('unlisted' as const),
+      }
+    : undefined,
+)
+
+const randomLink = computed(() => (ring.value ? `/go/${ring.value.did}/${ring.value.rkey}/random` : '#'))
+const notFound = computed(() => error.value?.statusCode === 404)
+</script>
+
+<template>
+  <div class="w-full space-y-10">
+    <RingSkeleton v-if="!ring && (status === 'pending' || status === 'idle')" />
+
+    <div v-else-if="!ring" class="space-y-4 py-12 text-center">
+      <h1 class="text-2xl font-bold tracking-tight">{{ notFound ? $t('ring.notFound') : $t('ring.loadFailed') }}</h1>
+      <p class="text-muted text-sm">{{ notFound ? $t('ring.notFoundBody') : $t('ring.loadFailedBody') }}</p>
+      <div class="flex justify-center gap-2">
+        <UButton v-if="!notFound" :label="$t('common.retry')" color="neutral" variant="subtle" @click="refresh()" />
+        <UButton to="/" :label="$t('ring.backToExplore')" color="neutral" variant="ghost" />
+      </div>
+    </div>
+
+    <template v-else>
+      <section v-if="editingRing" class="max-w-2xl space-y-4">
+        <h1 class="text-2xl font-bold tracking-tight">{{ $t('ringForm.editTitle') }}</h1>
+        <RingForm
+          mode="public"
+          :initial="formInitial"
+          :submit-label="$t('common.save')"
+          :busy="busy"
+          @submit="editRing"
+        >
+          <template #actions>
+            <UButton color="neutral" variant="ghost" :label="$t('common.cancel')" @click="editingRing = false" />
+          </template>
+        </RingForm>
+      </section>
+
+      <section v-else class="space-y-4">
+        <div class="space-y-2">
+          <h1 class="text-3xl font-bold tracking-tight text-balance">{{ ring.name }}</h1>
+          <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
+            {{ ring.description }}
+          </p>
+        </div>
+        <p class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <NuxtLink :to="`/u/${ring.handle ?? ring.did}`" class="hover:text-accent">
+            {{ $t('ring.byline', { handle: ring.handle ?? ring.did }) }}
+          </NuxtLink>
+          <span>{{ $t('ring.sites', ring.members.length) }}</span>
+          <span>{{ ring.joinPolicy === 'approval' ? $t('ring.approvalBadge') : $t('ring.openBadge') }}</span>
+          <span v-if="!ring.directory">{{ $t('ring.unlistedBadge') }}</span>
+          <a
+            v-if="ring.homepage"
+            :href="ring.homepage"
+            target="_blank"
+            rel="noopener"
+            class="hover:text-accent inline-flex items-center gap-1"
+          >
+            {{ $t('ring.homepage') }}
+            <UIcon name="i-lucide-arrow-up-right" class="size-4" aria-hidden="true" />
+            <span class="sr-only">{{ $t('a11y.newTab') }}</span>
+          </a>
+        </p>
+        <ClientOnly>
+          <div class="flex flex-wrap gap-2">
+            <UButton
+              v-if="isLoggedIn && !mySite && !joining"
+              icon="i-lucide-plus"
+              :label="ring.joinPolicy === 'approval' && !isOwner ? $t('join.request') : $t('join.button')"
+              @click="joining = true"
+            />
+            <UButton
+              v-else-if="!isLoggedIn"
+              icon="i-lucide-log-in"
+              :to="{ path: '/login', query: { redirect: route.fullPath } }"
+              :label="$t('join.signIn')"
+            />
+            <UButton
+              v-if="ring.members.length"
+              :to="randomLink"
+              external
+              icon="i-lucide-shuffle"
+              color="neutral"
+              variant="subtle"
+              :label="$t('ring.random')"
+            />
+            <template v-if="isOwner">
+              <UButton
+                icon="i-lucide-pencil"
+                color="neutral"
+                variant="subtle"
+                :label="$t('ring.edit')"
+                @click="editingRing = true"
+              />
+              <ConfirmPopover
+                :title="$t('ring.deleteConfirm')"
+                :description="$t('ring.deleteConfirmBody')"
+                :confirm-label="$t('ring.delete')"
+                :disabled="busy"
+                @confirm="deleteRing"
+              >
+                <UButton icon="i-lucide-trash-2" color="error" variant="subtle" :label="$t('ring.delete')" />
+              </ConfirmPopover>
+            </template>
+          </div>
+          <template #fallback>
+            <div class="h-8" aria-hidden="true" />
+          </template>
+        </ClientOnly>
+      </section>
+
+      <ClientOnly>
+        <section v-if="joining" class="max-w-2xl space-y-4" aria-labelledby="join-heading">
+          <h2 id="join-heading" class="text-lg font-semibold">{{ $t('join.title') }}</h2>
+          <p v-if="ring.joinPolicy === 'approval' && !isOwner" class="text-muted text-sm">
+            {{ $t('join.approvalNote') }}
+          </p>
+          <SiteForm :submit-label="$t('join.submit')" :busy="busy" @submit="join" @cancel="joining = false" />
+        </section>
+
+        <section v-if="mySite" class="space-y-4" aria-labelledby="mine-heading">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="mine-heading" class="text-lg font-semibold">{{ $t('join.yourSite') }}</h2>
+            <UBadge
+              :color="myStatus === 'listed' ? 'success' : 'warning'"
+              variant="subtle"
+              :label="myStatus === 'listed' ? $t('join.listed') : $t('join.pending')"
+            />
+          </div>
+          <SiteForm
+            v-if="editingSite"
+            :initial="mySite"
+            :submit-label="$t('common.save')"
+            :busy="busy"
+            @submit="editSite"
+            @cancel="editingSite = false"
+          />
+          <template v-else>
+            <MemberList :members="[mySite]" />
+            <RingWidget v-if="myStatus === 'listed'" :ring="ring" :site-url="mySite.url" />
+            <p v-else class="text-muted text-sm">{{ $t('join.pendingBody') }}</p>
+            <div class="flex flex-wrap gap-2">
+              <UButton
+                icon="i-lucide-pencil"
+                color="neutral"
+                variant="subtle"
+                :label="$t('join.edit')"
+                @click="editingSite = true"
+              />
+              <ConfirmPopover
+                :title="$t('join.leaveConfirm')"
+                :confirm-label="$t('join.leave')"
+                :disabled="busy"
+                @confirm="leave"
+              >
+                <UButton icon="i-lucide-log-out" color="error" variant="subtle" :label="$t('join.leave')" />
+              </ConfirmPopover>
+            </div>
+          </template>
+        </section>
+
+        <section v-if="isOwner && ring.pending.length" class="space-y-4" aria-labelledby="pending-heading">
+          <h2 id="pending-heading" class="text-lg font-semibold">
+            {{ $t('members.pending', ring.pending.length) }}
+          </h2>
+          <MemberList :members="ring.pending">
+            <template #actions="{ member }">
+              <UButton size="sm" icon="i-lucide-check" :label="$t('members.accept')" @click="accept(member)" />
+              <ConfirmPopover
+                :title="$t('members.declineConfirm')"
+                :confirm-label="$t('members.decline')"
+                @confirm="remove(member)"
+              >
+                <UButton
+                  size="sm"
+                  color="neutral"
+                  variant="ghost"
+                  icon="i-lucide-x"
+                  :aria-label="$t('members.decline')"
+                />
+              </ConfirmPopover>
+            </template>
+          </MemberList>
+        </section>
+      </ClientOnly>
+
+      <section class="space-y-4" aria-labelledby="members-heading">
+        <h2 id="members-heading" class="text-lg font-semibold">{{ $t('members.title') }}</h2>
+        <MemberList v-if="ring.members.length" :members="ring.members">
+          <template v-if="isOwner" #actions="{ member }">
+            <ConfirmPopover
+              v-if="member.did !== me"
+              :title="$t('members.removeConfirm')"
+              :description="$t('members.removeConfirmBody')"
+              :confirm-label="$t('members.remove')"
+              @confirm="remove(member)"
+            >
+              <UButton
+                size="sm"
+                color="neutral"
+                variant="ghost"
+                icon="i-lucide-user-x"
+                :aria-label="$t('members.removeNamed', { title: member.title })"
+              />
+            </ConfirmPopover>
+          </template>
+        </MemberList>
+        <p v-else class="empty-state">
+          {{ $t('members.empty') }}
+        </p>
+      </section>
+
+      <ClientOnly>
+        <section v-if="isOwner && ring.blocked.length" class="space-y-4" aria-labelledby="blocked-heading">
+          <h2 id="blocked-heading" class="text-lg font-semibold">{{ $t('members.blocked') }}</h2>
+          <p class="text-muted text-sm">{{ $t('members.blockedBody') }}</p>
+          <ul class="border-default divide-default divide-y rounded-lg border">
+            <li v-for="did in ring.blocked" :key="did" class="flex items-center justify-between gap-3 p-4">
+              <NuxtLink :to="`/u/${did}`" class="hover:text-accent truncate text-sm">{{ did }}</NuxtLink>
+              <UButton
+                size="sm"
+                color="neutral"
+                variant="subtle"
+                :label="$t('members.unblock')"
+                @click="unblock(did)"
+              />
+            </li>
+          </ul>
+        </section>
+      </ClientOnly>
+    </template>
+  </div>
+</template>

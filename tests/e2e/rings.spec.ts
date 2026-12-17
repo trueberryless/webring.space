@@ -1,0 +1,53 @@
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures'
+import { RING, serveAppview } from './data'
+
+test.beforeEach(async ({ page }) => {
+  await serveAppview(page)
+})
+
+async function openExplore(page: Page) {
+  await page.goto('/login')
+  await page.getByRole('link', { name: 'Explore' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Recent webrings' })).toBeVisible()
+}
+
+test('lists webrings and filters them by search', async ({ page }) => {
+  await openExplore(page)
+  await expect(page.getByRole('link', { name: /Cozy personal sites/ })).toBeVisible()
+  await page.getByRole('searchbox', { name: 'Search webrings' }).fill('nothing like this')
+  await expect(page.getByText('No webring matches your search.')).toBeVisible()
+  await page.getByRole('searchbox', { name: 'Search webrings' }).fill('cozy')
+  await expect(page.getByRole('link', { name: /Cozy personal sites/ })).toBeVisible()
+})
+
+test('opens a ring with its sites in the order they joined', async ({ page }) => {
+  await openExplore(page)
+  await page.getByRole('link', { name: /Cozy personal sites/ }).click()
+  await expect(page.getByRole('heading', { name: RING.name, level: 1 })).toBeVisible()
+  const sites = page.getByRole('region', { name: 'Sites' }).getByRole('listitem')
+  await expect(sites).toHaveCount(2)
+  await expect(sites.first()).toContainText('Alice’s garden')
+  await expect(page.getByRole('link', { name: 'Sign in to join' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Visit a random site' })).toHaveAttribute(
+    'href',
+    `/go/${RING.did}/${RING.rkey}/random`,
+  )
+})
+
+test('shows an empty state when there are no rings', async ({ page }) => {
+  await page.unroute('**/api/rings')
+  await serveAppview(page, [])
+  await openExplore(page)
+  await expect(page.getByText('There are no webrings yet. Be the first to start one.')).toBeVisible()
+})
+
+test('sends signed out visitors who want to create a ring to sign in', async ({ page }) => {
+  await page.goto('/new')
+  await expect(page).toHaveURL(/\/login\?redirect=\/new/)
+})
+
+test('sends signed out visitors of a private ring to sign in', async ({ page }) => {
+  await page.goto('/private/did:plc:owner/3ring')
+  await expect(page).toHaveURL(/\/login\?redirect=/)
+})

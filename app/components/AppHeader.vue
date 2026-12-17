@@ -1,0 +1,62 @@
+<script setup lang="ts">
+const route = useRoute()
+const isLoggedIn = useIsLoggedIn()
+const isExplore = computed(() => route.path === '/')
+const isMine = computed(() => route.path === '/me')
+</script>
+
+<template>
+  <header class="border-default sticky top-0 z-40 border-b bg-(--ui-bg)/80 pt-[env(safe-area-inset-top)] backdrop-blur">
+    <div class="bar-width flex h-14 items-center gap-2">
+      <NuxtLink to="/" class="brand flex items-center rounded-md font-semibold tracking-tight">
+        <Logo :size="26" decorative />
+        <span>webring.space</span>
+      </NuxtLink>
+
+      <div class="flex-1" />
+
+      <nav class="flex items-center gap-1" :aria-label="$t('a11y.mainNav')">
+        <UButton
+          to="/"
+          :label="$t('nav.explore')"
+          class="hidden md:inline-flex"
+          size="sm"
+          color="neutral"
+          :variant="isExplore ? 'soft' : 'ghost'"
+          :aria-current="isExplore ? 'page' : undefined"
+        />
+        <UButton
+          v-if="isLoggedIn"
+          to="/me"
+          :label="$t('nav.mine')"
+          class="hidden md:inline-flex"
+          size="sm"
+          color="neutral"
+          :variant="isMine ? 'soft' : 'ghost'"
+          :aria-current="isMine ? 'page' : undefined"
+        />
+        <UButton
+          v-if="!isLoggedIn"
+          to="/login"
+          :label="$t('common.signIn')"
+          icon="i-lucide-log-in"
+          size="sm"
+          color="neutral"
+          :variant="route.path === '/login' ? 'soft' : 'ghost'"
+          :aria-current="route.path === '/login' ? 'page' : undefined"
+        />
+        <UButton
+          to="/settings"
+          icon="i-lucide-settings"
+          class="hidden md:inline-flex"
+          size="sm"
+          color="neutral"
+          :variant="route.path.startsWith('/settings') ? 'soft' : 'ghost'"
+          :aria-label="$t('nav.settings')"
+          :aria-current="route.path.startsWith('/settings') ? 'page' : undefined"
+        />
+        <ThemeToggle />
+      </nav>
+    </div>
+  </header>
+</template>

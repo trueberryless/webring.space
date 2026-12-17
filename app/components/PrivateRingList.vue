@@ -1,0 +1,64 @@
+<script setup lang="ts">
+import type { RingView } from '~~/shared/webring/ring'
+import { privatePath } from '~~/shared/webring/private'
+
+const access = usePrivateAccess()
+const { listPrivateRings } = usePrivateRings()
+const rings = ref<RingView[] | null>(null)
+const failed = ref(false)
+
+async function load() {
+  if (access.value !== 'granted') return
+  try {
+    rings.value = await listPrivateRings()
+  } catch {
+    failed.value = true
+  }
+}
+
+watch(access, () => void load(), { immediate: true })
+
+function pathOf(ring: RingView) {
+  return privatePath({ authority: ring.did, skey: ring.rkey })
+}
+</script>
+
+<template>
+  <section class="space-y-4" aria-labelledby="private-heading">
+    <h2 id="private-heading" class="text-lg font-semibold">{{ $t('private.listTitle') }}</h2>
+    <UAlert
+      v-if="access === 'missing'"
+      color="neutral"
+      variant="subtle"
+      icon="i-lucide-lock"
+      :description="$t('ringForm.privateAccess')"
+      :actions="[
+        {
+          label: $t('ringForm.allowPrivate'),
+          color: 'neutral',
+          variant: 'subtle',
+          onClick: () => void requestPrivateAccess(),
+        },
+      ]"
+    />
+    <p v-else-if="failed" class="text-muted text-sm">{{ $t('profile.error') }}</p>
+    <RingListSkeleton v-else-if="!rings" :rows="1" />
+    <ul v-else-if="rings.length" class="border-default divide-default divide-y rounded-lg border">
+      <li v-for="ring in rings" :key="ring.uri">
+        <NuxtLink :to="pathOf(ring)" class="group flex items-start gap-3 p-4">
+          <UIcon name="i-lucide-lock" class="text-muted mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          <div class="min-w-0 flex-1">
+            <p class="group-hover:text-accent truncate font-medium">{{ ring.name }}</p>
+            <p v-if="ring.description" class="text-muted line-clamp-2 text-sm">{{ ring.description }}</p>
+          </div>
+          <span class="text-muted shrink-0 text-sm leading-6 tabular-nums">{{
+            $t('ring.sites', ring.members.length)
+          }}</span>
+        </NuxtLink>
+      </li>
+    </ul>
+    <p v-else class="empty-state">
+      {{ $t('private.empty') }}
+    </p>
+  </section>
+</template>
