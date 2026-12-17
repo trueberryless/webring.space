@@ -1,0 +1,56 @@
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { describe, expect, it } from 'vitest'
+import MemberList from '~/components/MemberList.vue'
+import RingWidget from '~/components/RingWidget.vue'
+import Developers from '~/pages/developers.vue'
+import '../support/reset'
+
+const RING = { did: 'did:plc:owner', handle: 'owner.test', name: 'Cozy <sites>', rkey: '3ring' }
+
+describe('ring widget', () => {
+  it('links to the previous, random and next site from the member site', async () => {
+    const widget = await mountSuspended(RingWidget, { props: { ring: RING, siteUrl: 'https://me.test/' } })
+    const code = widget.find('code').text()
+    const from = `?from=${encodeURIComponent('https://me.test/')}`
+    for (const direction of ['prev', 'random', 'next']) {
+      expect(code).toContain(`/go/did:plc:owner/3ring/${direction}${from}`)
+    }
+    expect(code).toContain('Cozy &lt;sites&gt;')
+    expect(widget.find('a[href="/developers"]').exists()).toBe(true)
+  })
+
+  it('uses the private links for invite-only rings', async () => {
+    const widget = await mountSuspended(RingWidget, {
+      props: { ring: { ...RING, joinPolicy: 'invite' }, siteUrl: 'https://me.test/' },
+    })
+    expect(widget.find('code').text()).toContain('/go/private/did:plc:owner/3ring/random')
+  })
+})
+
+describe('member list', () => {
+  it('tells screen readers that site links open a new tab', async () => {
+    const list = await mountSuspended(MemberList, {
+      props: {
+        members: [
+          { uri: 'at://x', cid: 'c', did: 'did:plc:a', url: 'https://a.test/', title: 'A', joinedAt: '2026-01-01' },
+        ],
+      },
+    })
+    expect(list.find('a[target="_blank"] .sr-only').text()).toBe('(opens in a new tab)')
+  })
+})
+
+describe('developer docs', () => {
+  it('documents the random link and the JSON endpoints', async () => {
+    const page = await mountSuspended(Developers)
+    const text = page.text()
+    for (const path of [
+      '/go/{owner}/{ring}/random',
+      '/api/rings',
+      '/api/rings/{owner}/{ring}',
+      '/api/actors/{actor}',
+    ]) {
+      expect(text).toContain(`GET ${path}`)
+    }
+  })
+})

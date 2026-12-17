@@ -1,0 +1,129 @@
+import { describe, expect, it } from 'vitest'
+import { createRings } from '~~/server/utils/rings'
+import { createFakeNetwork } from '../support/network'
+
+const OWNER = { did: 'did:plc:owner', handle: 'owner.test', pds: 'https://pds.test' }
+const ALICE = { did: 'did:plc:alice', handle: 'alice.test', pds: 'https://pds.test' }
+const BOB = { did: 'did:plc:bob', pds: 'https://pds.test' }
+const RING = 'at://did:plc:owner/space.webring.ring/r1'
+const REF = { uri: RING, cid: 'cid-r1' }
+
+function siteRecord(did: string, rkey: string, url: string, createdAt: string, ring = REF) {
+  return {
+    uri: `at://${did}/space.webring.site/${rkey}`,
+    cid: `cid-${rkey}`,
+    value: { ring, url, title: rkey, createdAt },
+  }
+}
+
+function network(joinPolicy: 'open' | 'approval' = 'approval') {
+  return createFakeNetwork({
+    identities: [OWNER, ALICE, BOB],
+    records: [
+      {
+        uri: RING,
+        cid: 'cid-r1',
+        value: { name: 'Cozy', joinPolicy, directory: 'https://webring.space', createdAt: '2026-01-01' },
+      },
+      {
+        uri: 'at://did:plc:owner/space.webring.ring/hidden',
+        cid: 'c',
+        value: { name: 'Hidden', joinPolicy, createdAt: '2026-01-01' },
+      },
+      { uri: 'at://did:plc:owner/space.webring.ring/broken', cid: 'c', value: { name: '' } },
+      siteRecord('did:plc:alice', 'a1', 'https://alice.test', '2026-02-01'),
+      siteRecord('did:plc:bob', 'b1', 'https://bob.test', '2026-03-01'),
+      { uri: 'at://did:plc:alice/space.webring.site/a3', cid: 'c', value: { url: 'https://alice.test/x' } },
+      siteRecord('did:plc:alice', 'a2', 'https://alice.test/other', '2026-04-01', {
+        uri: 'at://did:plc:owner/space.webring.ring/gone',
+        cid: 'x',
+      }),
+      {
+        uri: 'at://did:plc:owner/space.webring.accept/x1',
+        cid: 'c',
+        value: { ring: REF, site: { uri: 'at://did:plc:alice/space.webring.site/a1', cid: 'cid-a1' } },
+      },
+    ],
+    backlinks: {
+      [RING]: [
+        { did: 'did:plc:alice', collection: 'space.webring.site', rkey: 'a1' },
+        { did: 'did:plc:bob', collection: 'space.webring.site', rkey: 'b1' },
+        { did: 'did:plc:bob', collection: 'space.webring.site', rkey: 'missing' },
+      ],
+      'https://webring.space': [
+        { did: 'did:plc:owner', collection: 'space.webring.ring', rkey: 'r1' },
+        { did: 'did:plc:owner', collection: 'space.webring.ring', rkey: 'hidden' },
+        { did: 'did:plc:nobody', collection: 'space.webring.ring', rkey: 'x' },
+      ],
+    },
+  })
+}
+
+describe('ring', () => {
+  it('builds the ring with members, pending sites and handles', async () => {
+    const ring = await createRings(network()).ring('owner.test', 'r1')
+    expect(ring).toMatchObject({ uri: RING, cid: 'cid-r1', did: OWNER.did, handle: 'owner.test', name: 'Cozy' })
+    expect(ring!.members).toEqual([expect.objectContaining({ did: ALICE.did, handle: 'alice.test' })])
+    expect(ring!.pending).toEqual([expect.objectContaining({ did: BOB.did, url: 'https://bob.test/' })])
+    expect(ring!.pending[0]!.handle).toBeUndefined()
+  })
+
+  it('returns nothing for unknown owners, missing rings and broken records', async () => {
+    const rings = createRings(network())
+    expect(await rings.ring('nobody.test', 'r1')).toBeNull()
+    expect(await rings.ring('owner.test', 'nope')).toBeNull()
+    expect(await rings.ring('owner.test', 'broken')).toBeNull()
+  })
+
+  it('caches rings until fresh data is asked for', async () => {
+    const net = network()
+    const rings = createRings(net)
+    await rings.ring('owner.test', 'r1')
+    await rings.ring('owner.test', 'r1')
+    const loads = () => net.calls.filter((c) => c === `record ${RING}`).length
+    expect(loads()).toBe(1)
+    await rings.ring('owner.test', 'r1', true)
+    expect(loads()).toBe(2)
+  })
+})
+
+describe('listRings', () => {
+  it('lists the rings that link the directory, newest first', async () => {
+    const rings = await createRings(network('open')).listRings()
+    expect(rings).toEqual([expect.objectContaining({ uri: RING, name: 'Cozy', memberCount: 2, handle: 'owner.test' })])
+  })
+})
+
+describe('actor', () => {
+  it('lists the rings an account runs and the rings its sites joined', async () => {
+    const actor = await createRings(network()).actor('alice.test')
+    expect(actor).toMatchObject({ did: ALICE.did, handle: 'alice.test', rings: [] })
+    expect(actor!.joined).toEqual(
+      expect.arrayContaining([
+        {
+          site: expect.objectContaining({ url: 'https://alice.test/' }),
+          ring: expect.objectContaining({ name: 'Cozy' }),
+        },
+        { site: expect.objectContaining({ url: 'https://alice.test/other' }), ring: null, gone: true },
+      ]),
+    )
+    const owner = await createRings(network()).actor('owner.test')
+    expect(owner!.rings.map((r) => r.name).sort()).toEqual(['Cozy', 'Hidden'])
+  })
+
+  it('keeps sites whose ring could not be read', async () => {
+    const net = network()
+    const getRecord = net.getRecord
+    net.getRecord = async (uri) => {
+      if (uri.endsWith('/gone')) throw new Error('down')
+      return getRecord(uri)
+    }
+    const actor = await createRings(net).actor('alice.test')
+    const other = actor!.joined.find((j) => j.site.url === 'https://alice.test/other')
+    expect(other).toEqual({ site: expect.anything(), ring: null })
+  })
+
+  it('returns nothing for unknown accounts', async () => {
+    expect(await createRings(network()).actor('nobody.test')).toBeNull()
+  })
+})

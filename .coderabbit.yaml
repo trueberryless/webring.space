@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: Be brief. Only comment on problems a real person can run into while using webring.space normally, or on problems this pull request makes worse. Skip theoretical failure modes.
+reviews:
+  profile: quiet
+  poem: false
+  in_progress_fortune: false
+  path_instructions:
+    - path: '**'
+      instructions: |
+        webring.space is a webring appview on ATproto. Rings, sites, accepts and blocks are public records in the accounts of the people who made them. The server in `server/` reads them through Constellation, Slingshot and a relay without a database, and the browser writes them to the user's PDS through airspace.
+
+        Report a problem only if it meets one of these:
+        - A person can trigger it in normal use: creating, joining, editing or leaving a ring, following a ring link, or signing in and out.
+        - This pull request introduces it or makes it worse than the base branch.
+
+        Do not report:
+        - Constellation or Slingshot lagging a few seconds behind a write, which the local overlay on the ring page already covers.
+        - Two owners or members editing the same records within the same few seconds.
+        - Problems that already exist in the same form in code this pull request does not change.
