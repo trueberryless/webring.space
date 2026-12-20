@@ -31,7 +31,7 @@ function languageName(code: string): string {
           target="_blank"
           rel="noopener noreferrer"
           class="text-muted block truncate text-sm hover:underline"
-          >@{{ person.github }}</a
+          >@{{ person.github }} <span class="sr-only">{{ $t('a11y.newTab') }}</span></a
         >
       </div>
       <a
@@ -40,7 +40,7 @@ function languageName(code: string): string {
         target="_blank"
         rel="noopener noreferrer"
         class="text-muted hover:text-highlighted -me-2 grid size-8 shrink-0 place-items-center rounded-md transition-colors"
-        :aria-label="$t('translations.onBluesky', { name: displayName ?? person.github })"
+        :aria-label="`${$t('translations.onBluesky', { name: displayName ?? person.github })} ${$t('a11y.newTab')}`"
         :title="$t('translations.onBluesky', { name: displayName ?? person.github })"
       >
         <UIcon name="i-webring-bluesky" class="size-4" aria-hidden="true" />

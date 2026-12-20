@@ -18,6 +18,7 @@ const rowGap = computed(() => (footer ? 'gap-y-1' : 'gap-y-3'))
     <NuxtLink to="/developers" class="hover:text-accent">{{ $t('footer.developers') }}</NuxtLink>
     <a :href="REPO_URL" target="_blank" rel="noopener noreferrer" class="hover:text-accent">
       {{ $t('footer.source') }}
+      <span class="sr-only">{{ $t('a11y.newTab') }}</span>
     </a>
     <a
       :href="`${REPO_URL}/issues/new/choose`"
@@ -27,6 +28,7 @@ const rowGap = computed(() => (footer ? 'gap-y-1' : 'gap-y-3'))
       :class="secondary"
     >
       {{ $t('footer.issue') }}
+      <span class="sr-only">{{ $t('a11y.newTab') }}</span>
     </a>
     <a
       href="https://atproto.com"
@@ -36,9 +38,11 @@ const rowGap = computed(() => (footer ? 'gap-y-1' : 'gap-y-3'))
       :class="secondary"
     >
       {{ $t('footer.builtOn') }}
+      <span class="sr-only">{{ $t('a11y.newTab') }}</span>
     </a>
     <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent">
       {{ $t('footer.hostedOn') }}
+      <span class="sr-only">{{ $t('a11y.newTab') }}</span>
     </a>
   </nav>
 </template>

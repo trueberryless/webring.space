@@ -42,7 +42,9 @@ const linkClass = 'text-(--accent) underline underline-offset-4 hover:opacity-80
     </h2>
     <i18n-t keypath="translations.codeBody" tag="p" class="text-toned mb-6 leading-relaxed">
       <template #link>
-        <a :href="REPO_URL" target="_blank" rel="noopener noreferrer" :class="linkClass">GitHub</a>
+        <a :href="REPO_URL" target="_blank" rel="noopener noreferrer" :class="linkClass"
+          >GitHub<span class="sr-only">{{ $t('a11y.newTab') }}</span></a
+        >
       </template>
     </i18n-t>
 
@@ -66,6 +68,7 @@ const linkClass = 'text-(--accent) underline underline-offset-4 hover:opacity-80
           target="_blank"
           icon="i-pixelarticons-book-open"
           :label="$t('translations.guideAction')"
+          :aria-label="`${$t('translations.guideAction')} ${$t('a11y.newTab')}`"
           color="neutral"
           variant="subtle"
           size="sm"

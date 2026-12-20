@@ -135,6 +135,7 @@ function openAgain() {
           target="_blank"
           icon="i-pixelarticons-github"
           :label="$t('translations.review.sent.view')"
+          :aria-label="`${$t('translations.review.sent.view')} ${$t('a11y.newTab')}`"
           color="neutral"
           variant="subtle"
         />

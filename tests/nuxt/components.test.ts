@@ -1,9 +1,13 @@
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import { describe, expect, it, vi } from 'vitest'
+import LegalLinks from '~/components/LegalLinks.vue'
 import MemberList from '~/components/MemberList.vue'
 import RingWidget from '~/components/RingWidget.vue'
 import Developers from '~/pages/developers.vue'
 import Explore from '~/pages/index.vue'
+import Privacy from '~/pages/privacy.vue'
+import Terms from '~/pages/terms.vue'
+import Translations from '~/pages/translations/index.vue'
 import '../support/reset'
 
 const RING = { did: 'did:plc:owner', handle: 'owner.test', name: 'Cozy <sites>', rkey: '3ring' }
@@ -94,5 +98,26 @@ describe('explore page', () => {
     const page = await mountSuspended(Explore)
     await vi.waitFor(() => expect(page.find('dd .sr-only').exists()).toBe(true))
     expect(page.findAll('dd .sr-only').map((node) => node.text())).toEqual(['1', '4'])
+  })
+})
+
+describe('links to other sites', () => {
+  it('tell screen readers that they open a new tab', async () => {
+    const pages = [
+      () => mountSuspended(LegalLinks),
+      () => mountSuspended(Developers),
+      () => mountSuspended(Privacy),
+      () => mountSuspended(Terms),
+      () => mountSuspended(Translations),
+    ]
+    for (const mount of pages) {
+      const wrapper = await mount()
+      const links = wrapper.findAll('a[target="_blank"]')
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links) {
+        const name = `${link.text()} ${link.attributes('aria-label') ?? ''}`
+        expect(name, link.attributes('href')).toContain('(opens in a new tab)')
+      }
+    }
   })
 })

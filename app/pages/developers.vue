@@ -74,7 +74,7 @@ const lexiconsUrl = `${REPO_URL}/blob/main/shared/atproto/lexicons.ts`
           target="_blank"
           rel="noopener noreferrer"
           class="text-(--accent) underline underline-offset-4 hover:opacity-80"
-          >{{ $t('developers.lexicons') }}</a
+          >{{ $t('developers.lexicons') }}<span class="sr-only">{{ $t('a11y.newTab') }}</span></a
         >
       </template>
     </i18n-t>

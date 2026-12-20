@@ -28,7 +28,7 @@ const recordsUrl = computed(() => (user.value ? `https://pdsls.dev/at/${user.val
           target="_blank"
           rel="noopener noreferrer"
           class="text-(--accent) underline underline-offset-4 hover:opacity-80"
-          >pdsls.dev</a
+          >pdsls.dev<span class="sr-only">{{ $t('a11y.newTab') }}</span></a
         >
       </template>
     </i18n-t>
