@@ -4,6 +4,10 @@ import { SPRITES, spriteToPaths } from '~/utils/sprites'
 
 const LOGO = spriteToPaths(SPRITES.logo, { k: '#1b1035', a: '#3b82f6', w: '#fff' })
 
+function pngColorType(file: string) {
+  return readFileSync(new URL(`../../public/${file}`, import.meta.url))[25]
+}
+
 function paths(file: string) {
   const svg = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
   return [...svg.matchAll(/<path\s+fill="([^"]+)"\s+d="([^"]+)"/g)].map(([, fill, d]) => ({ d, fill }))
@@ -16,5 +20,10 @@ describe('brand', () => {
 
   it('draws the loading screen from the logo sprite', () => {
     expect(paths('app/spa-loading-template.html')).toEqual(LOGO)
+  })
+
+  it('gives icons that the system crops or fills an opaque background', () => {
+    expect(pngColorType('pwa-maskable-512x512.png')).toBe(2)
+    expect(pngColorType('apple-touch-icon.png')).toBe(2)
   })
 })
