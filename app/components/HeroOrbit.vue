@@ -13,7 +13,7 @@ const SATELLITES: readonly { sprite: SpriteName; body?: string; angle: number }[
 <template>
   <div class="orbit" aria-hidden="true">
     <div class="track" />
-    <Logo :size="104" decorative class="core" />
+    <Logo :size="104" shadow decorative class="core" />
     <div class="spinner">
       <div
         v-for="satellite in SATELLITES"
@@ -49,7 +49,6 @@ const SATELLITES: readonly { sprite: SpriteName; body?: string; angle: number }[
 
 .core {
   position: relative;
-  filter: drop-shadow(6px 6px 0 var(--ink));
   animation: float 1.4s steps(2) infinite alternate;
 }
 

@@ -43,7 +43,7 @@ async function signIn() {
 <template>
   <div class="mx-auto max-w-sm space-y-6 py-12">
     <div class="space-y-3 text-center">
-      <Logo :size="64" class="mx-auto drop-shadow-[4px_4px_0_var(--ink)]" decorative />
+      <Logo :size="64" shadow class="mx-auto" decorative />
       <p class="kicker text-muted justify-center">
         <span class="blink text-accent" aria-hidden="true">▶</span>
         {{ $t('login.kicker') }}

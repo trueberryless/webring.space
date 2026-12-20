@@ -142,6 +142,15 @@ describe('retro components', () => {
     expect(decorative.attributes('aria-hidden')).toBe('true')
   })
 
+  it('draws its shadow as one pixel-aligned silhouette instead of a blurry filter', async () => {
+    const logo = await mountSuspended(Logo, { props: { size: 64, shadow: true, decorative: true } })
+    expect(logo.attributes('viewBox')).toBe('0 0 17 17')
+    expect(logo.attributes('width')).toBe('68')
+    const shadow = logo.find('g[transform="translate(1 1)"]')
+    expect(shadow.findAll('path')).toHaveLength(1)
+    expect(shadow.find('path').attributes('fill')).toBe('var(--ink)')
+  })
+
   it('gives every ring a colored tile with its initial', async () => {
     const list = await mountSuspended(RingList, {
       props: {
