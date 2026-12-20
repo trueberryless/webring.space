@@ -32,6 +32,18 @@ describe('oauth client metadata route', () => {
     expect(set).toHaveBeenCalledWith({}, { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' })
   })
 
+  it('shows the logo, terms and privacy policy on the consent screen', async () => {
+    const { body } = await metadata({ host: 'webring.space' })
+    expect(body.logo_uri).toBe('https://webring.space/pwa-192x192.png')
+    expect(body.tos_uri).toBe('https://webring.space/terms')
+    expect(body.policy_uri).toBe('https://webring.space/privacy')
+  })
+
+  it('leaves the links out for loopback clients', async () => {
+    const { body } = await metadata({ host: '127.0.0.1:3000' })
+    expect(body.logo_uri).toBeUndefined()
+  })
+
   it('uses http for loopback hosts', async () => {
     const { body } = await metadata({ host: '127.0.0.1:3000' })
     expect(JSON.stringify(body)).toContain('http://127.0.0.1:3000')

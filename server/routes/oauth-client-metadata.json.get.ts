@@ -14,5 +14,13 @@ export default defineEventHandler((event) => {
     'cache-control': 'public, max-age=300',
   })
 
-  return clientMetadata(clientMetadataOptions(origin))
+  const metadata = clientMetadata(clientMetadataOptions(origin))
+  if (isLoopback) return metadata
+
+  return {
+    ...metadata,
+    logo_uri: `${origin}/pwa-192x192.png`,
+    policy_uri: `${origin}/privacy`,
+    tos_uri: `${origin}/terms`,
+  }
 })
