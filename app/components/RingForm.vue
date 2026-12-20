@@ -28,6 +28,7 @@ const joinPolicy = ref<RingInput['joinPolicy']>(initial?.joinPolicy ?? 'open')
 const icon = ref<IconChoice | null>(initial?.icon ?? null)
 const visibility = ref<RingVisibility>(mode === 'private' ? 'private' : (initial?.visibility ?? 'listed'))
 const touched = ref(false)
+const form = useTemplateRef('form')
 
 const homepageInvalid = computed(() => Boolean(homepage.value.trim()) && !httpUrl(homepage.value))
 const valid = computed(() => Boolean(name.value.trim()) && !homepageInvalid.value)
@@ -46,9 +47,13 @@ const joinItems = computed(() => [
   { value: 'approval' as const, label: t('ringForm.approval'), description: t('ringForm.approvalHint') },
 ])
 
-function submit() {
+async function submit() {
   touched.value = true
-  if (!valid.value || privateBlocked.value) return
+  if (!valid.value || privateBlocked.value) {
+    await nextTick()
+    form.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    return
+  }
   emit('submit', {
     name: name.value.trim(),
     description: description.value.trim() || undefined,
@@ -61,7 +66,7 @@ function submit() {
 </script>
 
 <template>
-  <form class="space-y-5" novalidate @submit.prevent="submit">
+  <form ref="form" class="space-y-5" novalidate @submit.prevent="submit">
     <UFormField
       :label="$t('ringForm.name')"
       name="name"

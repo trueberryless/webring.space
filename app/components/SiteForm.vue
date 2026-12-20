@@ -17,6 +17,7 @@ const url = ref(initial?.url ?? '')
 const title = ref(initial?.title ?? '')
 const description = ref(initial?.description ?? '')
 const touched = ref(false)
+const form = useTemplateRef('form')
 
 const normalizedUrl = computed(() => httpUrl(url.value.includes('://') ? url.value : `https://${url.value}`))
 const urlError = computed(() => {
@@ -24,9 +25,13 @@ const urlError = computed(() => {
   return normalizedUrl.value ? undefined : 'join.urlInvalid'
 })
 
-function submit() {
+async function submit() {
   touched.value = true
-  if (!normalizedUrl.value || !title.value.trim()) return
+  if (!normalizedUrl.value || !title.value.trim()) {
+    await nextTick()
+    form.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    return
+  }
   emit('submit', {
     url: normalizedUrl.value,
     title: title.value.trim(),
@@ -36,7 +41,7 @@ function submit() {
 </script>
 
 <template>
-  <form class="space-y-5" novalidate @submit.prevent="submit">
+  <form ref="form" class="space-y-5" novalidate @submit.prevent="submit">
     <UFormField
       :label="$t('join.url')"
       name="url"
