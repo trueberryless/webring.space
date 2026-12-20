@@ -1,9 +1,17 @@
+<script setup lang="ts">
+const ARROWS = ['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right'] as const
+</script>
+
 <template>
   <footer class="mt-16 hidden border-t-(length:--edge) border-(--ink) bg-(--surface) md:block">
     <div class="footer-tiles" aria-hidden="true" />
     <div class="page-width flex flex-col items-center gap-3 py-6">
       <LegalLinks footer class="whitespace-nowrap" />
-      <p class="kicker text-muted" aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</p>
+      <p class="kicker text-muted gap-2.5" aria-hidden="true">
+        <UIcon v-for="(arrow, index) in ARROWS" :key="index" :name="`i-pixelarticons-arrow-${arrow}`" class="size-4" />
+        <span>B</span>
+        <span>A</span>
+      </p>
     </div>
   </footer>
 </template>
