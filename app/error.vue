@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 const { error } = defineProps<{ error: { statusCode?: number } }>()
 const notFound = computed(() => error.statusCode === 404)
 
-useHead({ title: 'webring.space' })
+const { t } = useI18n()
+useHead(() => ({ title: `${notFound.value ? t('notFound.title') : t('notFound.errorTitle')} · webring.space` }))
 </script>
 
 <template>
