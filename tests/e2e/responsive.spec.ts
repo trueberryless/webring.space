@@ -65,3 +65,10 @@ test('a right-to-left language flips the page and still fits a phone', async ({ 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })
+
+test('the home page comes in the language of each visitor', async ({ request }) => {
+  await request.get('/')
+  const response = await request.get('/', { headers: { cookie: 'webring-locale=de' } })
+  expect(await response.text()).toMatch(/<html[^>]* lang="de"/)
+  expect(response.headers()['set-cookie'] ?? '').not.toContain('webring-locale=en')
+})

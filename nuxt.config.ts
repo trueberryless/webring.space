@@ -31,7 +31,6 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { swr: 60 },
     '/app-shell': { ...CLIENT_RENDERED, prerender: true },
   },
 
