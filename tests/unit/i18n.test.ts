@@ -1,4 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+import { describe, expect, it, vi } from 'vitest'
+
+import en from '../../i18n/en.json'
 import {
   applyLocaleGlobally,
   bindI18n,
@@ -9,15 +14,6 @@ import {
   localeDir,
   switchLocale,
 } from '~/utils/i18n'
-
-beforeEach(() => {
-  LOCALES.push({ code: 'de', name: 'Deutsch', englishName: 'German', dir: 'ltr' })
-  LOCALES.push({ code: 'ar', name: 'العربية', englishName: 'Arabic', dir: 'rtl' })
-})
-
-afterEach(() => {
-  LOCALES.splice(1)
-})
 
 describe('locales', () => {
   it('lists unique locales with english first', () => {
@@ -30,6 +26,19 @@ describe('locales', () => {
     expect(isSupportedLocale('de')).toBe(true)
     expect(isSupportedLocale('xx')).toBe(false)
     expect(isSupportedLocale(null)).toBe(false)
+  })
+
+  it('ships a complete catalog for every locale', () => {
+    const reference = keysOf(en)
+    for (const { code } of LOCALES) {
+      const path = fileURLToPath(new URL(`../../i18n/${code}.json`, import.meta.url))
+      expect(existsSync(path), code).toBe(true)
+      expect(keysOf(JSON.parse(readFileSync(path, 'utf8'))), code).toEqual(reference)
+    }
+  })
+
+  it('marks the right-to-left scripts', () => {
+    expect(LOCALES.filter((l) => l.dir === 'rtl').map((l) => l.code)).toEqual(['ar', 'ckb', 'fa', 'he', 'ur'])
   })
 
   it('knows the text direction', () => {
@@ -81,3 +90,13 @@ describe('langAttr', () => {
     expect(langAttr('123')).toBeUndefined()
   })
 })
+
+function keysOf(messages: Record<string, unknown>, prefix = ''): string[] {
+  return Object.entries(messages)
+    .flatMap(([key, value]) =>
+      value && typeof value === 'object'
+        ? keysOf(value as Record<string, unknown>, `${prefix}${key}.`)
+        : [`${prefix}${key}`],
+    )
+    .sort()
+}

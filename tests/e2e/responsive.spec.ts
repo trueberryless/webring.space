@@ -47,3 +47,13 @@ test('the background animations can be paused', async ({ page }) => {
   await page.reload()
   await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible()
 })
+
+test('a right-to-left language flips the page and still fits a phone', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'webring-locale', value: 'ar', url: String(baseURL) }])
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
+})
