@@ -106,8 +106,10 @@ function editRing(input: RingInput) {
   const view = ring.value
   if (!view) return
   return run(async () => {
-    await webrings.updateRing(view, input)
+    const icon = await webrings.updateRing(view, input)
     overlay.value.ring = {
+      icon: icon.icon,
+      emblem: icon.emblem,
       name: input.name,
       description: input.description,
       homepage: input.homepage,
@@ -160,6 +162,7 @@ const formInitial = computed(() =>
   ring.value
     ? {
         ...ring.value,
+        icon: iconChoiceOf(ring.value),
         joinPolicy: ring.value.joinPolicy === 'approval' ? ('approval' as const) : ('open' as const),
         visibility: ring.value.directory ? ('listed' as const) : ('unlisted' as const),
       }
@@ -191,6 +194,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
           :initial="formInitial"
           :submit-label="$t('common.save')"
           :busy="busy"
+          :seed="ring.uri"
           @submit="editRing"
         >
           <template #actions>
@@ -201,7 +205,14 @@ const notFound = computed(() => error.value?.statusCode === 404)
 
       <section v-else class="space-y-4">
         <div class="flex items-start gap-5">
-          <RingTile :seed="ring.uri" :name="ring.name" size="lg" class="max-sm:hidden" />
+          <RingTile
+            :seed="ring.uri"
+            :name="ring.name"
+            :did="ring.did"
+            :icon="ring.icon"
+            :emblem="ring.emblem"
+            size="lg"
+          />
           <div class="min-w-0 space-y-2">
             <h1 class="text-3xl text-balance sm:text-4xl">{{ ring.name }}</h1>
             <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">

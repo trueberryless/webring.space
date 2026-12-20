@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from './fixtures'
-import { RING, serveAppview } from './data'
+import { PICTURE_RING, RING, serveAppview } from './data'
 
 test.beforeEach(async ({ page }) => {
   await serveAppview(page)
@@ -50,4 +50,21 @@ test('sends signed out visitors who want to create a ring to sign in', async ({ 
 test('sends signed out visitors of a private ring to sign in', async ({ page }) => {
   await page.goto('/private/did:plc:owner/3ring')
   await expect(page).toHaveURL(/\/login\?redirect=/)
+})
+
+test('shows the icon of every ring', async ({ page }) => {
+  await page.unroute('**/api/rings')
+  await serveAppview(page, [PICTURE_RING])
+  await openExplore(page)
+  const picture = page.getByRole('link', { name: /Snapshots/ }).locator('img')
+  await expect(picture).toHaveAttribute('src', `/icon/did%3Aplc%3Aowner/${PICTURE_RING.icon!.cid}`)
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+})
+
+test('shows the 8-bit emblem on the ring page', async ({ page }) => {
+  await openExplore(page)
+  await page.getByRole('link', { name: /Cozy personal sites/ }).click()
+  const header = page.locator('section').filter({ has: page.getByRole('heading', { name: RING.name, level: 1 }) })
+  await expect(header.locator('.ring-tile svg')).toBeVisible()
+  await expect(header.locator('.ring-tile')).toHaveAttribute('style', /--violet/)
 })

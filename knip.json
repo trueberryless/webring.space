@@ -5,7 +5,6 @@
     "@fontsource-variable/jetbrains-mono",
     "@fontsource-variable/pixelify-sans",
     "@fontsource/press-start-2p",
-    "@iconify-json/pixelarticons",
     "@vueuse/core",
     "vitest-environment-nuxt",
     "vue-tsc"

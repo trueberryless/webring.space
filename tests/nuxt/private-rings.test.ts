@@ -77,6 +77,18 @@ describe('usePrivateRings', () => {
     expect(await rings.listPrivateRings()).toEqual([])
   })
 
+  it('keeps emblems but never pictures in private rings', async () => {
+    const { backend, rings } = setup()
+    const emblem = { name: 'pixel:music', color: 'pink' as const }
+    const ref = await rings.createPrivateRing({ ...INPUT, icon: { kind: 'emblem', emblem } })
+    expect((await rings.loadPrivateRing(ref))!.emblem).toEqual(emblem)
+    const ring = (await rings.loadPrivateRing(ref))!
+    const icon = { cid: 'bafkreibme22gw2h7y2h7tg2fhqotaqjucnbc24deqo72b6mkl2egezxhvy', mimeType: 'image/png' as const }
+    await rings.updatePrivateRing(ring, { ...INPUT, icon: { kind: 'stored', icon } })
+    expect(backend.putRing.mock.calls.at(-1)![1]).not.toHaveProperty('icon')
+    expect(backend.putRing.mock.calls.at(-1)![1]).not.toHaveProperty('emblem')
+  })
+
   it('needs a signed in user to create a ring', async () => {
     _setPrivateBackend(createFakePrivateBackend())
     await expect(usePrivateRings().createPrivateRing(INPUT)).rejects.toThrow('Sign in')

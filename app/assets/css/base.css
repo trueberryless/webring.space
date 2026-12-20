@@ -3,6 +3,7 @@ html {
   --bottom-nav-height: calc(3.75rem + var(--edge) + env(safe-area-inset-bottom));
   background-color: var(--paper);
   color-scheme: light;
+  font-variant-ligatures: no-common-ligatures;
   scrollbar-color: var(--ink) var(--paper);
   scroll-padding-top: calc(var(--header-height) + 1rem);
   scroll-padding-bottom: calc(var(--bottom-nav-height) + 5rem);

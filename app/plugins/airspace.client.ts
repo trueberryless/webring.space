@@ -3,7 +3,8 @@ import { createAirspace } from 'airspace'
 import { createBrowserOAuth } from 'airspace/oauth/browser'
 import { createPrivateBackend } from '~/utils/private-backend'
 import { _setPrivateBackend } from '~/utils/private-rings'
-import { collections, hasPrivateScopes, spaces } from '~~/shared/atproto/collections'
+import { collections, hasBlobScopes, hasPrivateScopes, spaces } from '~~/shared/atproto/collections'
+import { ICON_TYPES } from '~~/shared/webring/icon'
 import { FALLBACK_SCOPES, clientMetadataOptions } from '~~/shared/atproto/oauth'
 
 const RECONNECT_MS = 30 * 1000
@@ -15,6 +16,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   const online = useOnline()
   const toast = useToast()
   const privateAccess = usePrivateAccess()
+  const uploadAccess = useUploadAccess()
   const origin = window.location.origin
   const remembered = rememberedIdentity()
   let oauth: Awaited<ReturnType<typeof createBrowserOAuth>> | null = null
@@ -139,11 +141,13 @@ export default defineNuxtPlugin((nuxtApp) => {
   async function enablePrivateRings(session: OAuthSession) {
     try {
       const info = await session.getTokenInfo()
+      uploadAccess.value = hasBlobScopes(info.scope, ICON_TYPES) ? 'granted' : 'missing'
       privateAccess.value = hasPrivateScopes(info.scope) ? 'granted' : 'missing'
       if (privateAccess.value === 'granted') _setPrivateBackend(await createPrivateBackend(session as never))
     } catch (err) {
       console.error('[webring] could not enable private rings', err)
       privateAccess.value = 'missing'
+      uploadAccess.value = 'missing'
     }
   }
 
@@ -160,6 +164,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     _setAirspace(null)
     _setPrivateBackend(null)
     privateAccess.value = 'unknown'
+    uploadAccess.value = 'unknown'
     connected.value = false
     rememberIdentity(null)
     authUser.value = null

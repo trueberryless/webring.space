@@ -6,6 +6,22 @@ export const lexicons = defineLexicons('space.webring', {
       name: field.text({ max: 100 }),
       description: field.text({ max: 1000 }).optional().describe('What the sites in this ring have in common.'),
       homepage: field.text({ max: 2000, format: 'uri' }).optional().describe('A website about the ring.'),
+      icon: field
+        .image({ accept: ['image/png', 'image/webp'], max: 1_000_000 })
+        .optional()
+        .describe('A square picture of the ring, at most 512 by 512 pixels and without metadata. Wins over emblem.'),
+      emblem: field
+        .object({
+          name: field
+            .text({ max: 64 })
+            .describe('An icon of the webring.space set, as set:id, such as sprite:heart or pixel:music.'),
+          color: field
+            .enum(['pink', 'yellow', 'cyan', 'green', 'orange', 'violet'])
+            .optional()
+            .describe('Background of the icon. Without it the color follows from the ring.'),
+        })
+        .optional()
+        .describe('An icon from the webring.space set, shown when the ring has no picture.'),
       directory: field
         .text({ max: 2000, format: 'uri' })
         .optional()

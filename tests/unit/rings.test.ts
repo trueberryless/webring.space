@@ -7,6 +7,7 @@ const ALICE = { did: 'did:plc:alice', handle: 'alice.test', pds: 'https://pds.te
 const BOB = { did: 'did:plc:bob', pds: 'https://pds.test' }
 const RING = 'at://did:plc:owner/space.webring.ring/r1'
 const REF = { uri: RING, cid: 'cid-r1' }
+const CID = 'bafkreibme22gw2h7y2h7tg2fhqotaqjucnbc24deqo72b6mkl2egezxhvy'
 
 function siteRecord(did: string, rkey: string, url: string, createdAt: string, ring = REF) {
   return {
@@ -23,7 +24,14 @@ function network(joinPolicy: 'open' | 'approval' = 'approval') {
       {
         uri: RING,
         cid: 'cid-r1',
-        value: { name: 'Cozy', joinPolicy, directory: 'https://webring.space', createdAt: '2026-01-01' },
+        value: {
+          name: 'Cozy',
+          joinPolicy,
+          directory: 'https://webring.space',
+          createdAt: '2026-01-01',
+          icon: { $type: 'blob', ref: { $link: CID }, mimeType: 'image/png', size: 4 },
+          emblem: { name: 'sprite:cat' },
+        },
       },
       {
         uri: 'at://did:plc:owner/space.webring.ring/hidden',
@@ -91,6 +99,21 @@ describe('listRings', () => {
   it('lists the rings that link the directory, newest first', async () => {
     const rings = await createRings(network('open')).listRings()
     expect(rings).toEqual([expect.objectContaining({ uri: RING, name: 'Cozy', memberCount: 2, handle: 'owner.test' })])
+  })
+
+  it('carries the icon of each ring', async () => {
+    const [ring] = await createRings(network('open')).listRings()
+    expect(ring?.icon).toEqual({ cid: CID, mimeType: 'image/png', size: 4 })
+    expect(ring?.emblem).toEqual({ name: 'sprite:cat' })
+  })
+})
+
+describe('blob', () => {
+  it('reads a blob from the network', async () => {
+    const bytes = { bytes: new Uint8Array([1]), type: 'image/png' }
+    const net = createFakeNetwork({ blobs: { [`did:plc:owner ${CID}`]: bytes } })
+    expect(await createRings(net).blob(OWNER, CID)).toBe(bytes)
+    expect(await createRings(net).blob(ALICE, CID)).toBeNull()
   })
 })
 

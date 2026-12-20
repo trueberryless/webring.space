@@ -4,6 +4,8 @@ const USER_AGENT = 'webring.space (https://webring.space)'
 const TIMEOUT_MS = 8000
 const PAGE_LIMIT = 100
 const MAX_PAGES = 20
+const BLOB_MAX_BYTES = 1_000_000
+const PRIVATE_HOST_RE = /^(localhost|.*\.local|.*\.internal|\[.*\]|\d+\.\d+\.\d+\.\d+)$/i
 
 export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>
 
@@ -17,6 +19,11 @@ export interface RawRecord {
   uri: string
   cid: string
   value: unknown
+}
+
+export interface BlobBytes {
+  bytes: Uint8Array
+  type: string
 }
 
 export interface Backlink {
@@ -91,7 +98,34 @@ export function createNetwork(fetcher: Fetcher = fetch) {
     return links
   }
 
-  return { backlinks, getRecord, listRecords, resolveIdentity }
+  async function getBlob(identity: Identity, cid: string): Promise<BlobBytes | null> {
+    if (!isPublicService(identity.pds)) return null
+    const url = new URL('/xrpc/com.atproto.sync.getBlob', identity.pds)
+    url.searchParams.set('did', identity.did)
+    url.searchParams.set('cid', cid)
+    const res = await fetcher(url.href, {
+      headers: { 'user-agent': USER_AGENT },
+      redirect: 'error',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    })
+    if (res.status === 400 || res.status === 404) return null
+    if (!res.ok) throw new Error(`${url.pathname} failed with ${res.status}`)
+    if (Number(res.headers.get('content-length') ?? 0) > BLOB_MAX_BYTES) return null
+    const bytes = new Uint8Array(await res.arrayBuffer())
+    if (bytes.byteLength > BLOB_MAX_BYTES) return null
+    return { bytes, type: res.headers.get('content-type') ?? '' }
+  }
+
+  return { backlinks, getBlob, getRecord, listRecords, resolveIdentity }
 }
 
 export type Network = ReturnType<typeof createNetwork>
+
+export function isPublicService(service: string): boolean {
+  try {
+    const url = new URL(service)
+    return url.protocol === 'https:' && !url.username && !url.password && !PRIVATE_HOST_RE.test(url.hostname)
+  } catch {
+    return false
+  }
+}

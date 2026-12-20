@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createNetwork } from '~~/server/utils/network'
+import { createNetwork, isPublicService } from '~~/server/utils/network'
 
 function reply(routes: Record<string, unknown[]>) {
   return vi.fn(async (url: string) => {
@@ -64,5 +64,45 @@ describe('createNetwork', () => {
   it('throws on server errors', async () => {
     const net = createNetwork(reply({ '/xrpc/com.atproto.repo.getRecord': [500] }))
     await expect(net.getRecord('at://a/b/c')).rejects.toThrow('500')
+  })
+
+  it('reads blobs from the PDS of the account', async () => {
+    const fetcher = vi.fn(async (url: string) => {
+      const { searchParams } = new URL(url)
+      if (searchParams.get('cid') === 'missing') return new Response('', { status: 404 })
+      if (searchParams.get('cid') === 'broken') return new Response('', { status: 502 })
+      if (searchParams.get('cid') === 'huge') return new Response(new Uint8Array(1_000_001))
+      return new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'image/png' } })
+    })
+    const net = createNetwork(fetcher)
+    const pds = { did: 'did:plc:a', pds: 'https://pds.test' }
+    expect(await net.getBlob(pds, 'ok')).toEqual({ bytes: new Uint8Array([1, 2, 3]), type: 'image/png' })
+    expect(String(fetcher.mock.calls[0]![0])).toBe(
+      'https://pds.test/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Aa&cid=ok',
+    )
+    expect(await net.getBlob(pds, 'missing')).toBeNull()
+    expect(await net.getBlob(pds, 'huge')).toBeNull()
+    await expect(net.getBlob(pds, 'broken')).rejects.toThrow('502')
+  })
+
+  it('skips blobs announced as too large and services on private addresses', async () => {
+    const fetcher = vi.fn(async () => new Response('x', { headers: { 'content-length': '2000000' } }))
+    const net = createNetwork(fetcher)
+    expect(await net.getBlob({ did: 'did:plc:a', pds: 'https://pds.test' }, 'x')).toBeNull()
+    expect(await net.getBlob({ did: 'did:plc:a', pds: 'http://127.0.0.1:2583' }, 'x')).toBeNull()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('isPublicService', () => {
+  it('only allows https hosts on the public internet', () => {
+    expect(isPublicService('https://bsky.social')).toBe(true)
+    expect(isPublicService('http://pds.test')).toBe(false)
+    expect(isPublicService('https://localhost:2583')).toBe(false)
+    expect(isPublicService('https://10.0.0.1')).toBe(false)
+    expect(isPublicService('https://[::1]')).toBe(false)
+    expect(isPublicService('https://pds.internal')).toBe(false)
+    expect(isPublicService('https://user:pw@pds.test')).toBe(false)
+    expect(isPublicService('not a url')).toBe(false)
   })
 })

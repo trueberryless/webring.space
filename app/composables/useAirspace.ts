@@ -63,14 +63,26 @@ export function usePrivateAccess() {
   return useState<PrivateAccess>('webring-private-access', () => 'unknown')
 }
 
-export async function requestPrivateAccess(): Promise<void> {
+export function useUploadAccess() {
+  return useState<PrivateAccess>('webring-upload-access', () => 'unknown')
+}
+
+export function requestPrivateAccess(): Promise<void> {
+  return reauthorize(true)
+}
+
+export function requestUploadAccess(): Promise<void> {
+  return reauthorize(false)
+}
+
+async function reauthorize(forPrivate: boolean): Promise<void> {
   const user = useAuthUser().value
   if (!_oauth || !user) return
   const identifier = user.handle ?? user.did
   try {
     sessionStorage.setItem(SIGNIN_HANDLE_KEY, identifier)
     sessionStorage.removeItem(SIGNIN_RETRY_KEY)
-    sessionStorage.setItem(SIGNIN_PRIVATE_KEY, '1')
+    if (forPrivate) sessionStorage.setItem(SIGNIN_PRIVATE_KEY, '1')
     sessionStorage.setItem(SIGNIN_REDIRECT_KEY, window.location.pathname + window.location.search)
   } catch {}
   await _oauth.signIn(identifier, { scopes })

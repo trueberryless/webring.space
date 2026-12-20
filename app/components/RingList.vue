@@ -8,7 +8,14 @@ const { rings } = defineProps<{ rings: readonly RingSummary[] }>()
   <ul class="divide-default divide-y border-(length:--edge) border-(--ink)">
     <li v-for="ring in rings" :key="ring.uri">
       <NuxtLink :to="ringPath(ring)" class="level group flex items-start gap-4 p-4">
-        <RingTile :seed="ring.uri" :name="ring.name" class="level-tile" />
+        <RingTile
+          :seed="ring.uri"
+          :name="ring.name"
+          :did="ring.did"
+          :icon="ring.icon"
+          :emblem="ring.emblem"
+          class="level-tile"
+        />
         <div class="min-w-0 flex-1">
           <p class="font-pixel group-hover:text-accent truncate text-lg leading-6 font-semibold">{{ ring.name }}</p>
           <p v-if="ring.description" class="text-muted line-clamp-2 text-sm">{{ ring.description }}</p>

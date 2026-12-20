@@ -1,3 +1,6 @@
+import type { Emblem, IconRef } from './icon'
+import { normalizeEmblem, normalizeIcon } from './icon'
+
 type JoinPolicy = 'open' | 'approval' | 'invite'
 
 export const DIRECTORY_URL = 'https://webring.space'
@@ -11,6 +14,8 @@ export interface RingValue {
   name: string
   description?: string
   homepage?: string
+  icon?: IconRef
+  emblem?: Emblem
   directory?: string
   joinPolicy: JoinPolicy
   createdAt: string
@@ -64,6 +69,8 @@ export interface RingView {
   name: string
   description?: string
   homepage?: string
+  icon?: IconRef
+  emblem?: Emblem
   directory?: string
   joinPolicy: JoinPolicy
   createdAt: string
@@ -79,6 +86,8 @@ export interface RingSummary {
   handle?: string
   name: string
   description?: string
+  icon?: IconRef
+  emblem?: Emblem
   joinPolicy: JoinPolicy
   createdAt: string
   memberCount: number
@@ -115,10 +124,14 @@ export function normalizeRing(raw: unknown): RingValue | null {
   const r = (raw ?? {}) as Record<string, unknown>
   const name = str(r.name)
   if (!name) return null
+  const icon = normalizeIcon(r.icon)
+  const emblem = normalizeEmblem(r.emblem)
   return {
     name,
     ...(str(r.description) ? { description: str(r.description) } : {}),
     ...(httpUrl(r.homepage) ? { homepage: httpUrl(r.homepage) } : {}),
+    ...(icon ? { icon } : {}),
+    ...(emblem ? { emblem } : {}),
     ...(r.directory === DIRECTORY_URL ? { directory: DIRECTORY_URL } : {}),
     joinPolicy: JOIN_POLICIES.find((p) => p === r.joinPolicy) ?? 'open',
     createdAt: str(r.createdAt) ?? EPOCH,

@@ -28,7 +28,12 @@ const me = computed(() => user.value?.did)
 const isOwner = computed(() => Boolean(me.value && ring.value?.did === me.value))
 const ringInitial = computed(() =>
   ring.value
-    ? { name: ring.value.name, description: ring.value.description, homepage: ring.value.homepage }
+    ? {
+        name: ring.value.name,
+        description: ring.value.description,
+        homepage: ring.value.homepage,
+        icon: iconChoiceOf(ring.value),
+      }
     : undefined,
 )
 const mySite = computed(() => ring.value?.members.find((m) => m.did === me.value) ?? null)
@@ -150,6 +155,7 @@ function removeMember(did: string) {
             :initial="ringInitial"
             :submit-label="$t('common.save')"
             :busy="busy"
+            :seed="ring.uri"
             @submit="editRing"
           >
             <template #actions>
@@ -159,11 +165,14 @@ function removeMember(did: string) {
         </section>
 
         <section v-else class="space-y-4">
-          <div class="space-y-2">
-            <h1 class="text-3xl font-bold tracking-tight text-balance">{{ ring.name }}</h1>
-            <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
-              {{ ring.description }}
-            </p>
+          <div class="flex items-start gap-5">
+            <RingTile :seed="ring.uri" :name="ring.name" :emblem="ring.emblem" size="lg" />
+            <div class="min-w-0 space-y-2">
+              <h1 class="text-3xl font-bold tracking-tight text-balance">{{ ring.name }}</h1>
+              <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
+                {{ ring.description }}
+              </p>
+            </div>
           </div>
           <p class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span class="inline-flex items-center gap-1">

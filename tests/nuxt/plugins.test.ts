@@ -183,6 +183,24 @@ describe('private rings', () => {
     expect(privateBackend()).not.toBeNull()
   })
 
+  it('knows whether the session may upload ring pictures', async () => {
+    const granted = { ...createSession(), getTokenInfo: vi.fn(async () => ({ scope: 'atproto blob:image/*' })) }
+    oauth.init.mockResolvedValue({ did: 'did:plc:me', session: granted })
+    await run(airspacePlugin)
+    await vi.waitFor(() => expect(useUploadAccess().value).toBe('granted'))
+  })
+
+  it('signs in again with every scope to allow uploads, without asking for private rings', async () => {
+    oauth.init.mockResolvedValue({ did: 'did:plc:me', session: createSession() })
+    await run(airspacePlugin)
+    await vi.waitFor(() => expect(useUploadAccess().value).toBe('missing'))
+    useAuthUser().value = { did: 'did:plc:me', handle: 'me.test' }
+    await requestUploadAccess()
+    const { scopes } = await import('~~/shared/atproto/collections')
+    expect(oauth.signIn).toHaveBeenCalledWith('me.test', { scopes })
+    expect(sessionStorage.getItem('webring-signin-private')).toBeNull()
+  })
+
   it('asks for permission when the scopes are missing or the check fails', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
     oauth.init.mockResolvedValue({
@@ -191,6 +209,7 @@ describe('private rings', () => {
     })
     await run(airspacePlugin)
     await vi.waitFor(() => expect(usePrivateAccess().value).toBe('missing'))
+    expect(useUploadAccess().value).toBe('missing')
     expect(privateBackend()).toBeNull()
   })
 

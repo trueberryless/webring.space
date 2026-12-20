@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import type { RingInput, RingVisibility } from '~/composables/useWebrings'
+import type { IconChoice } from '~/utils/ring-icon'
 import { httpUrl } from '~~/shared/webring/ring'
 
 const {
   busy = false,
   initial,
   mode = 'new',
+  seed = 'new ring',
   submitLabel,
 } = defineProps<{
   busy?: boolean
   initial?: Partial<RingInput>
   mode?: 'new' | 'public' | 'private'
+  seed?: string
   submitLabel: string
 }>()
 const emit = defineEmits<{ submit: [input: RingInput] }>()
@@ -22,11 +25,13 @@ const name = ref(initial?.name ?? '')
 const description = ref(initial?.description ?? '')
 const homepage = ref(initial?.homepage ?? '')
 const joinPolicy = ref<RingInput['joinPolicy']>(initial?.joinPolicy ?? 'open')
+const icon = ref<IconChoice | null>(initial?.icon ?? null)
 const visibility = ref<RingVisibility>(mode === 'private' ? 'private' : (initial?.visibility ?? 'listed'))
 const touched = ref(false)
 
 const homepageInvalid = computed(() => Boolean(homepage.value.trim()) && !httpUrl(homepage.value))
 const valid = computed(() => Boolean(name.value.trim()) && !homepageInvalid.value)
+const allowUpload = computed(() => visibility.value !== 'private')
 const privateBlocked = computed(() => visibility.value === 'private' && privateAccess.value !== 'granted')
 const visibilityItems = computed(() => [
   { value: 'listed', label: t('ringForm.listed'), description: t('ringForm.listedHint') },
@@ -48,6 +53,7 @@ function submit() {
     name: name.value.trim(),
     description: description.value.trim() || undefined,
     homepage: httpUrl(homepage.value),
+    icon: allowUpload.value || icon.value?.kind === 'emblem' ? icon.value : null,
     joinPolicy: joinPolicy.value,
     visibility: visibility.value,
   })
@@ -68,6 +74,14 @@ function submit() {
     <UFormField :label="$t('ringForm.description')" name="description" :hint="$t('common.optional')">
       <UTextarea v-model="description" class="w-full" :rows="3" autoresize :maxlength="1000" />
     </UFormField>
+
+    <RingIconPicker
+      v-model="icon"
+      :name="name.trim()"
+      :description="description"
+      :seed="seed"
+      :allow-upload="allowUpload"
+    />
 
     <UFormField
       :label="$t('ringForm.homepage')"

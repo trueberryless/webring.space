@@ -16,6 +16,7 @@ function ringRecord(input: RingInput, createdAt: string, updatedAt?: string) {
     name: input.name,
     description: input.description,
     homepage: input.homepage,
+    emblem: input.icon?.kind === 'emblem' ? input.icon.emblem : undefined,
     joinPolicy: 'invite',
     createdAt,
     updatedAt,

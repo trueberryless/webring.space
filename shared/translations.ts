@@ -97,7 +97,7 @@ export const UI_PARTS = [
   },
   {
     id: 'webrings',
-    groups: ['explore', 'ring', 'ringForm', 'join', 'members', 'widget', 'profile', 'private'],
+    groups: ['explore', 'ring', 'ringForm', 'icon', 'emblems', 'join', 'members', 'widget', 'profile', 'private'],
   },
   { id: 'settings', groups: ['settings'] },
   { id: 'translations', groups: ['translations', 'languages'] },

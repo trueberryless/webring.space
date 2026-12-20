@@ -27,6 +27,7 @@ export function parsePrivateUri(uri: string): PrivateRef | null {
 export function privateRingView(ref: PrivateRef, data: PrivateRingData): RingView | null {
   const ring = normalizeRing(data.ring)
   if (!ring) return null
+  delete ring.icon
   const sites = data.sites.flatMap((record) => {
     const value = normalizeSite(record.value, { private: true })
     if (!value) return []

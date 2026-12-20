@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Member } from '~~/shared/webring/ring'
+import { png } from '../support/images'
 
 interface FakeEvent {
   params: Record<string, string>
@@ -13,6 +14,7 @@ const appview = vi.hoisted(() => ({
   listRings: vi.fn(),
   actor: vi.fn(),
   identity: vi.fn(),
+  blob: vi.fn(),
 }))
 const privateRing = vi.hoisted(() => vi.fn())
 
@@ -168,5 +170,42 @@ describe('identity route', () => {
     expect(await handler(event({ actor: 'did:plc:y' }))).toEqual({ did: 'did:plc:y' })
     appview.identity.mockResolvedValueOnce(null)
     await expect(handler(event({ actor: 'nobody.test' }))).rejects.toMatchObject({ status: 404 })
+  })
+})
+
+describe('icon route', () => {
+  const CID = 'bafkreibme22gw2h7y2h7tg2fhqotaqjucnbc24deqo72b6mkl2egezxhvy'
+  const icon = () => load('../../server/routes/icon/[did]/[cid].get')
+
+  it('serves ring pictures from the PDS with long caching', async () => {
+    const bytes = png()
+    appview.blob.mockResolvedValueOnce({ bytes, type: 'application/octet-stream' })
+    const e = event({ did: 'did:plc:x', cid: CID })
+    expect(await (await icon())(e)).toBe(bytes)
+    expect(appview.blob).toHaveBeenCalledWith(expect.objectContaining({ did: 'did:plc:x' }), CID)
+    expect(e.response).toMatchObject({
+      'content-type': 'image/png',
+      'cache-control': 'public, max-age=31536000, immutable',
+      'x-content-type-options': 'nosniff',
+    })
+    expect(e.response['content-security-policy']).toContain("default-src 'none'")
+  })
+
+  it('refuses anything that is not a PNG or WebP picture', async () => {
+    const handler = await icon()
+    appview.blob.mockResolvedValueOnce({ bytes: new TextEncoder().encode('<svg onload=alert(1)>'), type: 'image/png' })
+    await expect(handler(event({ did: 'did:plc:x', cid: CID }))).rejects.toMatchObject({ status: 404 })
+    appview.blob.mockResolvedValueOnce(null)
+    await expect(handler(event({ did: 'did:plc:x', cid: CID }))).rejects.toMatchObject({ status: 404 })
+    appview.identity.mockResolvedValueOnce(null)
+    await expect(handler(event({ did: 'did:plc:x', cid: CID }))).rejects.toMatchObject({ status: 404 })
+    appview.blob.mockRejectedValueOnce(new Error('down'))
+    await expect(handler(event({ did: 'did:plc:x', cid: CID }))).rejects.toMatchObject({ status: 404 })
+  })
+
+  it('rejects malformed DIDs and CIDs', async () => {
+    const handler = await icon()
+    await expect(handler(event({ did: 'did:plc:x', cid: '../secret' }))).rejects.toMatchObject({ status: 400 })
+    await expect(handler(event({ did: 'nobody', cid: CID }))).rejects.toThrow('DID')
   })
 })

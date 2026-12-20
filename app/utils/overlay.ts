@@ -7,7 +7,7 @@ export interface RingOverlay {
   accepted: string[]
   removed: string[]
   unblocked: string[]
-  ring?: Pick<RingView, 'name' | 'description' | 'homepage' | 'joinPolicy' | 'directory'>
+  ring?: Pick<RingView, 'name' | 'description' | 'homepage' | 'icon' | 'emblem' | 'joinPolicy' | 'directory'>
 }
 
 export function emptyOverlay(): RingOverlay {

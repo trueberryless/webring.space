@@ -168,6 +168,49 @@
   animation-play-state: paused !important;
 }
 
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--edge) solid #1b1035;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.swatch[data-checked] {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.swatch:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.swatch-check {
+  width: 1rem;
+  height: 1rem;
+  color: #1b1035;
+}
+
+.swatch-none {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #c9c2dd 25%, transparent 25%), linear-gradient(-45deg, #c9c2dd 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c9c2dd 75%), linear-gradient(-45deg, transparent 75%, #c9c2dd 75%);
+  background-size: 0.5rem 0.5rem;
+  background-position:
+    0 0,
+    0 0.25rem,
+    0.25rem -0.25rem,
+    -0.25rem 0;
+}
+
+.swatch-custom {
+  background-color: #ffffff;
+}
+
 @keyframes retro-blink {
   50% {
     opacity: 0;

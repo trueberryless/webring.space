@@ -19,6 +19,8 @@ interface FakeRecord {
 
 let counter = 0
 
+export const FAKE_CID = 'bafkreibme22gw2h7y2h7tg2fhqotaqjucnbc24deqo72b6mkl2egezxhvy'
+
 function fakeCollection(did: string, nsid: string) {
   const rows = new Map<string, unknown>()
   const record = (rkey: string): FakeRecord => ({
@@ -101,6 +103,14 @@ export function createFakeAirspace(did = 'did:plc:me') {
       },
     },
     identity: vi.fn(async () => ({ did, handle: 'me.test', service: 'https://pds.test' })),
+    blobs: {
+      upload: vi.fn(async (bytes: Uint8Array, options: { mimeType: string }) => ({
+        blob: { $type: 'blob', ref: { $link: FAKE_CID }, mimeType: options.mimeType, size: bytes.length },
+        cid: FAKE_CID,
+        mimeType: options.mimeType,
+        size: bytes.length,
+      })),
+    },
   }
   return airspace
 }

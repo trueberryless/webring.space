@@ -16,7 +16,7 @@ const recordsUrl = computed(() => (user.value ? `https://pdsls.dev/at/${user.val
     <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('privacy.s1Title') }}
     </h2>
-    <i18n-t keypath="privacy.s1Body" tag="p" class="text-toned mb-6 leading-relaxed">
+    <i18n-t keypath="privacy.s1Body" tag="p" class="text-toned mb-4 leading-relaxed">
       <template #link>
         <a
           :href="recordsUrl"
@@ -27,6 +27,7 @@ const recordsUrl = computed(() => (user.value ? `https://pdsls.dev/at/${user.val
         >
       </template>
     </i18n-t>
+    <p class="text-toned mb-6 leading-relaxed">{{ $t('privacy.s1Icons') }}</p>
 
     <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('privacy.s2Title') }}

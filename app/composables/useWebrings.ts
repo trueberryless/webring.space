@@ -1,3 +1,5 @@
+import type { IconChoice, ResolvedIcon } from '~/utils/ring-icon'
+import { iconFields, resolveIcon } from '~/utils/ring-icon'
 import type { ActorView, JoinedRing, RingSummary, RingView, StrongRef } from '~~/shared/webring/ring'
 import { DIRECTORY_URL, normalizeAccept, normalizeBlock, rkeyOf } from '~~/shared/webring/ring'
 
@@ -7,6 +9,7 @@ export interface RingInput {
   name: string
   description?: string
   homepage?: string
+  icon?: IconChoice | null
   joinPolicy: 'open' | 'approval'
   visibility: RingVisibility
 }
@@ -31,8 +34,13 @@ function now(): string {
   return new Date().toISOString()
 }
 
-function ringRecord({ visibility, ...input }: RingInput) {
-  return { ...input, directory: visibility === 'listed' ? DIRECTORY_URL : undefined }
+function ringRecord({ visibility, icon: _icon, ...input }: RingInput, icon: ResolvedIcon) {
+  return { ...input, ...iconFields(icon), directory: visibility === 'listed' ? DIRECTORY_URL : undefined }
+}
+
+function uploadIcon(input: RingInput): Promise<ResolvedIcon> {
+  const airspace = requireAirspace()
+  return resolveIcon(input.icon, (bytes, options) => airspace.blobs.upload(bytes, options))
 }
 
 export function ringPath(ring: { did: string; handle?: string; rkey: string }): string {
@@ -70,13 +78,19 @@ async function ownRefs<T extends { ring: StrongRef }>(
 export function useWebrings() {
   async function createRing(input: RingInput) {
     const airspace = requireAirspace()
-    const created = await airspace.ring.create(compact({ ...ringRecord(input), createdAt: now() }))
-    return { uri: created.uri, cid: created.cid, rkey: created.rkey }
+    const icon = await uploadIcon(input)
+    const created = await airspace.ring.create(compact({ ...ringRecord(input, icon), createdAt: now() }))
+    return { uri: created.uri, cid: created.cid, rkey: created.rkey, ...icon }
   }
 
-  async function updateRing(ring: RingView, input: RingInput) {
+  async function updateRing(ring: RingView, input: RingInput): Promise<ResolvedIcon> {
     const airspace = requireAirspace()
-    await airspace.ring.put(ring.rkey, compact({ ...ringRecord(input), createdAt: ring.createdAt, updatedAt: now() }))
+    const icon = await uploadIcon(input)
+    await airspace.ring.put(
+      ring.rkey,
+      compact({ ...ringRecord(input, icon), createdAt: ring.createdAt, updatedAt: now() }),
+    )
+    return icon
   }
 
   async function deleteRing(ring: RingView) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { baseScopes, hasPrivateScopes, privateScopes, scopes } from '~~/shared/atproto/collections'
+import { baseScopes, hasBlobScopes, hasPrivateScopes, privateScopes, scopes } from '~~/shared/atproto/collections'
 import { FALLBACK_SCOPES } from '~~/shared/atproto/oauth'
 import { parsePrivateUri, privatePath, privateRingView } from '~~/shared/webring/private'
 import { nextTid } from '~~/shared/webring/tid'
@@ -82,6 +82,26 @@ describe('private scopes', () => {
       false,
     )
     expect(hasPrivateScopes(null)).toBe(false)
+  })
+})
+
+describe('blob scopes', () => {
+  const TYPES = ['image/png', 'image/webp']
+
+  it('asks to upload ring pictures, also without private spaces', () => {
+    expect(scopes).toEqual(expect.arrayContaining(['blob:image/png', 'blob:image/webp']))
+    expect(baseScopes).toEqual(expect.arrayContaining(['blob:image/png', 'blob:image/webp']))
+    expect(hasBlobScopes(scopes.join(' '), TYPES)).toBe(true)
+  })
+
+  it('accepts wildcards and the accept spelling', () => {
+    expect(hasBlobScopes('atproto blob:image/*', TYPES)).toBe(true)
+    expect(hasBlobScopes('atproto blob:*/*', TYPES)).toBe(true)
+    expect(hasBlobScopes('atproto blob?accept=image/png&accept=image/webp', TYPES)).toBe(true)
+    expect(hasBlobScopes('atproto blob:image/png', TYPES)).toBe(false)
+    expect(hasBlobScopes('atproto blob:video/*', TYPES)).toBe(false)
+    expect(hasBlobScopes('atproto repo:space.webring.ring', TYPES)).toBe(false)
+    expect(hasBlobScopes(undefined, TYPES)).toBe(false)
   })
 })
 

@@ -2,6 +2,8 @@ import { registerEndpoint } from '@nuxt/test-utils/runtime'
 import { describe, expect, it, vi } from 'vitest'
 import type { RingView } from '~~/shared/webring/ring'
 import { _setPrivateBackend } from '~/utils/private-rings'
+import { FAKE_CID } from '../support/airspace'
+import { png } from '../support/images'
 import { createFakePrivateBackend } from '../support/private-backend'
 import { signIn } from '../support/session'
 import '../support/reset'
@@ -35,6 +37,50 @@ describe('useWebrings', () => {
     await updateRing(ring({ rkey: created.rkey }), { name: 'Cozier', joinPolicy: 'open', visibility: 'unlisted' })
     expect(airspace.ring.rows.get(created.rkey)).toMatchObject({ name: 'Cozier', createdAt: ring().createdAt })
     expect(airspace.ring.rows.get(created.rkey)).not.toHaveProperty('directory')
+  })
+
+  it('saves an emblem and uploads a cleaned picture', async () => {
+    const airspace = signIn('did:plc:owner')
+    const { createRing, updateRing } = useWebrings()
+    const emblem = { name: 'sprite:cat', color: 'violet' as const }
+    const created = await createRing({
+      name: 'Cats',
+      joinPolicy: 'open',
+      visibility: 'listed',
+      icon: { kind: 'emblem', emblem },
+    })
+    expect(created.emblem).toEqual(emblem)
+    expect(airspace.ring.rows.get(created.rkey)).toMatchObject({ emblem })
+    expect(airspace.blobs.upload).not.toHaveBeenCalled()
+
+    const blob = new Blob([png('eXIf')], { type: 'image/png' })
+    const resolved = await updateRing(ring({ rkey: created.rkey }), {
+      name: 'Cats',
+      joinPolicy: 'open',
+      visibility: 'listed',
+      icon: { kind: 'upload', blob, preview: 'blob:cat' },
+    })
+    const stored = airspace.ring.rows.get(created.rkey) as Record<string, unknown>
+    expect(stored.icon).toEqual({ $type: 'blob', ref: { $link: FAKE_CID }, mimeType: 'image/png', size: png().length })
+    expect(stored).not.toHaveProperty('emblem')
+    expect(resolved).toEqual({ icon: { cid: FAKE_CID, mimeType: 'image/png', size: png().length } })
+
+    await updateRing(ring({ rkey: created.rkey }), {
+      name: 'Cats',
+      joinPolicy: 'open',
+      visibility: 'listed',
+      icon: { kind: 'stored', icon: resolved.icon! },
+    })
+    expect(airspace.blobs.upload).toHaveBeenCalledTimes(1)
+    expect((airspace.ring.rows.get(created.rkey) as Record<string, unknown>).icon).toEqual(stored.icon)
+
+    await updateRing(ring({ rkey: created.rkey }), {
+      name: 'Cats',
+      joinPolicy: 'open',
+      visibility: 'listed',
+      icon: null,
+    })
+    expect(airspace.ring.rows.get(created.rkey)).not.toHaveProperty('icon')
   })
 
   it('joins a ring with a strong reference and accepts the owner right away', async () => {

@@ -46,9 +46,12 @@ function pathOf(ring: RingView) {
     <ul v-else-if="rings.length" class="divide-default divide-y border-(length:--edge) border-(--ink)">
       <li v-for="ring in rings" :key="ring.uri">
         <NuxtLink :to="pathOf(ring)" class="group flex items-start gap-3 p-4">
-          <UIcon name="i-pixelarticons-lock" class="text-muted mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          <RingTile :seed="ring.uri" :name="ring.name" :emblem="ring.emblem" />
           <div class="min-w-0 flex-1">
-            <p class="group-hover:text-accent truncate font-medium">{{ ring.name }}</p>
+            <p class="group-hover:text-accent flex items-center gap-1.5 truncate font-medium">
+              <UIcon name="i-pixelarticons-lock" class="text-muted size-4 shrink-0" aria-hidden="true" />
+              {{ ring.name }}
+            </p>
             <p v-if="ring.description" class="text-muted line-clamp-2 text-sm">{{ ring.description }}</p>
           </div>
           <span class="text-muted shrink-0 text-sm leading-6 tabular-nums">{{

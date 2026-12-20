@@ -44,6 +44,8 @@ function summarize(ring: RingView): RingSummary {
     ...(ring.handle ? { handle: ring.handle } : {}),
     name: ring.name,
     ...(ring.description ? { description: ring.description } : {}),
+    ...(ring.icon ? { icon: ring.icon } : {}),
+    ...(ring.emblem ? { emblem: ring.emblem } : {}),
     joinPolicy: ring.joinPolicy,
     createdAt: ring.createdAt,
     memberCount: ring.members.length,
@@ -160,5 +162,9 @@ export function createRings(network: Network) {
     }
   }
 
-  return { actor: getActor, identity, listRings, ring: getRing }
+  function getBlob(id: Identity, cid: string) {
+    return network.getBlob(id, cid)
+  }
+
+  return { actor: getActor, blob: getBlob, identity, listRings, ring: getRing }
 }

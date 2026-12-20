@@ -1,9 +1,10 @@
-import type { Backlink, Identity, Network, RawRecord } from '~~/server/utils/network'
+import type { Backlink, BlobBytes, Identity, Network, RawRecord } from '~~/server/utils/network'
 
 export interface FakeNetworkData {
   identities?: Identity[]
   records?: RawRecord[]
   backlinks?: Record<string, Backlink[]>
+  blobs?: Record<string, BlobBytes>
 }
 
 export function createFakeNetwork(data: FakeNetworkData = {}): Network & { calls: string[] } {
@@ -16,6 +17,10 @@ export function createFakeNetwork(data: FakeNetworkData = {}): Network & { calls
     async resolveIdentity(identifier) {
       calls.push(`identity ${identifier}`)
       return identities.find((i) => i.did === identifier || i.handle === identifier) ?? null
+    },
+    async getBlob(identity, cid) {
+      calls.push(`blob ${identity.did} ${cid}`)
+      return data.blobs?.[`${identity.did} ${cid}`] ?? null
     },
     async getRecord(uri) {
       calls.push(`record ${uri}`)

@@ -1,6 +1,8 @@
 import { defineCollections, defineSpace, scopesFor } from 'airspace'
 import { lexicons } from './lexicons'
 
+const BLOB_SCOPE_RE = /^blob(:|(?=\?))/
+
 export const collections = defineCollections(lexicons)
 
 const vault = defineSpace(lexicons.vault, {
@@ -50,6 +52,21 @@ export function hasPrivateScopes(granted: string | null | undefined): boolean {
   }
   const writesSites = writable.has('*') || writable.has(collections.site.nsid)
   return ['create', 'update', 'delete'].every((m) => manages.has(m)) && authorities.has('*') && writesSites
+}
+
+export function hasBlobScopes(granted: string | null | undefined, types: readonly string[]): boolean {
+  if (!granted) return false
+  const patterns = granted
+    .split(/\s+/)
+    .filter((scope) => BLOB_SCOPE_RE.test(scope))
+    .flatMap((scope) => {
+      const [base = '', query = ''] = scope.replace(BLOB_SCOPE_RE, '').split('?')
+      return [base, ...new URLSearchParams(query).getAll('accept')].flatMap((value) => value.split(','))
+    })
+    .filter(Boolean)
+  return types.every((type) =>
+    patterns.some((pattern) => pattern === type || pattern === '*/*' || pattern === `${type.split('/')[0]}/*`),
+  )
 }
 
 function withSpaceCollections(scope: string, spaceType: string, nsids: string[]): string {
