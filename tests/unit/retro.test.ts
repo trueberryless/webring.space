@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { KONAMI_LENGTH, nextKonamiProgress } from '~/utils/konami'
 import { PALETTE, formatScore, paletteColor } from '~/utils/palette'
-import { SPRITES, spritePalette, spriteToPaths, spriteToTilePaths } from '~/utils/sprites'
+import {
+  SPRITES,
+  mirrorSprite,
+  spritePalette,
+  spriteToOutlinePath,
+  spriteToPaths,
+  spriteToTilePaths,
+  spriteToTrailPath,
+} from '~/utils/sprites'
 
 const CODE = [
   'ArrowUp',
@@ -51,6 +59,37 @@ describe('sprites', () => {
     ])
   })
 
+  it('mirrors a sprite row by row', () => {
+    expect(mirrorSprite(['kw.', '.pk'])).toEqual(['.wk', 'kp.'])
+  })
+
+  it('outlines the silhouette one pixel wide, corners included', () => {
+    expect(spriteToOutlinePath(['k.', '..', '.k'])).toBe(
+      'M-1 -1h3v1h-3zM-1 0h3v1h-3zM-1 1h4v1h-4zM0 2h3v1h-3zM0 3h3v1h-3z',
+    )
+  })
+
+  it('draws speed lines behind every sprite without touching its outline or shadow', () => {
+    for (const [name, rows] of Object.entries(SPRITES)) {
+      const outline = pathCells(spriteToOutlinePath(rows))
+      const taken = new Set([...outline, ...[...outline].map((cell) => shiftCell(cell, 1, 1))])
+      for (const side of ['left', 'right'] as const) {
+        const trail = spriteToTrailPath(rows, side)
+        const cells = pathCells(trail.d)
+        expect(cells.size, `${name} ${side}`).toBeGreaterThan(0)
+        for (const cell of cells) expect(taken.has(cell), `${name} ${side} ${cell}`).toBe(false)
+        for (const cell of cells) {
+          const [x, y] = cell.split(',').map(Number)
+          const pixels = [...rows[y!]!].flatMap((char, index) => (char === '.' ? [] : [index]))
+          if (side === 'left') expect(x).toBeLessThan(Math.min(...pixels))
+          else expect(x).toBeGreaterThan(Math.max(...pixels))
+          expect(x).toBeGreaterThanOrEqual(trail.minX)
+          expect(x).toBeLessThan(trail.maxX)
+        }
+      }
+    }
+  })
+
   it('tints the body color and its shade', () => {
     const palette = spritePalette('red')
     expect(palette.b).toBe('red')
@@ -83,3 +122,16 @@ describe('konami code', () => {
     expect(play(['ArrowUp', 'ArrowDown', 'ArrowUp'])).toBe(1)
   })
 })
+
+function pathCells(d: string): Set<string> {
+  const cells = new Set<string>()
+  for (const [, x, y, length] of d.matchAll(/M(-?\d+) (-?\d+)h(\d+)/g)) {
+    for (let offset = 0; offset < Number(length); offset++) cells.add(`${Number(x) + offset},${y}`)
+  }
+  return cells
+}
+
+function shiftCell(cell: string, dx: number, dy: number) {
+  const [x, y] = cell.split(',').map(Number)
+  return `${x! + dx},${y! + dy}`
+}

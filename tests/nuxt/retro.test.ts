@@ -122,6 +122,13 @@ describe('retro components', () => {
     expect(backdrop.findAll('svg[aria-hidden="true"]').length).toBe(backdrop.findAll('svg').length)
     expect(backdrop.findAll('.mural').length).toBeGreaterThan(3)
     expect(backdrop.find('.walker svg').exists()).toBe(true)
+    expect(backdrop.findAll('.pixel-outline')).toHaveLength(backdrop.findAll('.flyer').length + 1)
+    expect(backdrop.findAll('.pixel-shadow')).toHaveLength(backdrop.findAll('.flyer').length + 1)
+    expect(backdrop.findAll('.mural .pixel-outline')).toHaveLength(0)
+    expect(backdrop.findAll('.walker .pixel-trail')).toHaveLength(0)
+    const trails = backdrop.findAll('.flyer .pixel-trail').length
+    expect(trails).toBeGreaterThan(0)
+    expect(trails).toBeLessThan(backdrop.findAll('.flyer').length)
   })
 
   it('names the pause button after what it does', async () => {

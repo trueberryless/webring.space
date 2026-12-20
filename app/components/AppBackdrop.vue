@@ -1,56 +1,8 @@
 <script setup lang="ts">
-import type { SpriteName } from '~/utils/sprites'
+import type { StackedMural } from '~/utils/backdrop'
 
-const FLYERS: readonly Flyer[] = [
-  { sprite: 'smileCloud', scale: 6, top: 8, duration: 120, delay: -20, rest: 8, sky: 'day' },
-  { sprite: 'controller', body: 'var(--pink)', scale: 5, top: 15, duration: 42, delay: -6, rest: 78, move: 'tilt' },
-  { sprite: 'note', scale: 4, top: 22, duration: 46, delay: -27, rest: 40, move: 'sway', reverse: true },
-  { sprite: 'butterfly', scale: 3, top: 31, duration: 58, delay: -36, rest: 22, move: 'flap' },
-  { sprite: 'ufo', scale: 4, top: 41, duration: 72, delay: -51, rest: 64, move: 'hover', reverse: true },
-  { sprite: 'coin', scale: 4, top: 27, duration: 28, delay: -15, rest: 4, move: 'spin', reverse: true },
-  { sprite: 'star', scale: 4, top: 36, duration: 64, delay: -44, rest: 90, reverse: true },
-  {
-    sprite: 'controller',
-    body: 'var(--cyan)',
-    scale: 4,
-    top: 46,
-    duration: 50,
-    delay: -31,
-    rest: 6,
-    move: 'tilt',
-    reverse: true,
-  },
-  { sprite: 'smileCloud', scale: 5, top: 52, duration: 150, delay: -95, rest: 86, sky: 'day', reverse: true },
-  { sprite: 'logo', scale: 3, top: 58, duration: 80, delay: -12, rest: 93 },
-  { sprite: 'note', scale: 3, top: 63, duration: 38, delay: -9, rest: 60, move: 'sway' },
-  { sprite: 'heart', scale: 5, top: 67, duration: 36, delay: -22, rest: 3 },
-  { sprite: 'butterfly', scale: 3, top: 72, duration: 52, delay: -14, rest: 48, move: 'flap', reverse: true },
-  { sprite: 'coin', scale: 4, top: 85, duration: 32, delay: -3, rest: 12, move: 'spin', reverse: true },
-  {
-    sprite: 'controller',
-    body: 'var(--green)',
-    scale: 4,
-    top: 91,
-    duration: 54,
-    delay: -18,
-    rest: 70,
-    move: 'tilt',
-    reverse: true,
-  },
-]
-
-const MURALS: readonly Mural[] = [
-  { sprite: 'smileCloud', side: 'start', column: 1, row: 6, size: 'lg' },
-  { sprite: 'heart', side: 'start', column: 2, row: 21, size: 'sm' },
-  { sprite: 'buddy', body: 'var(--green)', side: 'start', column: 3, row: 33, size: 'lg' },
-  { sprite: 'flower', side: 'start', column: 2, row: 47, size: 'sm' },
-  { sprite: 'tree', body: 'var(--green)', side: 'start', column: 6, row: 58, size: 'lg' },
-  { sprite: 'sun', side: 'end', column: 3, row: 5, size: 'lg' },
-  { sprite: 'note', side: 'end', column: 1, row: 19, size: 'sm' },
-  { sprite: 'rainbow', side: 'end', column: 1, row: 34, size: 'lg' },
-  { sprite: 'heart', side: 'end', column: 2, row: 45, size: 'sm' },
-  { sprite: 'cat', body: 'var(--orange)', side: 'end', column: 4, row: 55, size: 'lg' },
-]
+const flyers = createFlyers(LANES)
+const murals = stackMurals(MURALS)
 
 const STAR_COUNT = 42
 const stars = createStars(STAR_COUNT)
@@ -70,35 +22,19 @@ function createStars(count: number): Star[] {
   }))
 }
 
-function muralStyle(mural: Mural) {
-  const width = SPRITES[mural.sprite][0]!.length
-  return {
+function muralClasses({ mural, slots }: StackedMural) {
+  return [`mural-${mural.side}`, ...Object.keys(slots).map((layout) => `in-${layout}`)]
+}
+
+function muralStyle({ mural, slots }: StackedMural) {
+  const style: Record<string, string> = {
     '--column': String(mural.column),
-    '--row': String(mural.row),
-    '--width': String(width),
+    '--width': String(SPRITES[mural.sprite][0]?.length ?? 0),
   }
-}
-
-interface Flyer {
-  body?: string
-  delay: number
-  duration: number
-  move?: 'flap' | 'hover' | 'spin' | 'sway' | 'tilt'
-  rest: number
-  reverse?: boolean
-  scale: number
-  sky?: 'day'
-  sprite: SpriteName
-  top: number
-}
-
-interface Mural {
-  body?: string
-  column: number
-  row: number
-  side: 'end' | 'start'
-  size: 'lg' | 'sm'
-  sprite: SpriteName
+  for (const [layout, slot] of Object.entries(slots)) {
+    for (const [key, value] of Object.entries(slot)) style[`--${key}-${layout}`] = String(value)
+  }
+  return style
 }
 
 interface Star {
@@ -125,16 +61,16 @@ interface Star {
       }"
     />
     <div
-      v-for="(mural, index) in MURALS"
+      v-for="(stacked, index) in murals"
       :key="`mural-${index}`"
       class="mural"
-      :class="[`mural-${mural.side}`, `mural-${mural.size}`]"
-      :style="muralStyle(mural)"
+      :class="muralClasses(stacked)"
+      :style="muralStyle(stacked)"
     >
-      <PixelArt :sprite="mural.sprite" :body="mural.body" tiled />
+      <PixelArt :sprite="stacked.mural.sprite" :body="stacked.mural.body" tiled />
     </div>
     <div
-      v-for="(flyer, index) in FLYERS"
+      v-for="(flyer, index) in flyers"
       :key="index"
       class="flyer"
       :class="{ 'flyer-reverse': flyer.reverse, 'flyer-day': flyer.sky === 'day' }"
@@ -147,13 +83,20 @@ interface Star {
     >
       <div class="bob" :style="{ animationDelay: `${index * -0.37}s` }">
         <div :class="flyer.move" :style="{ animationDelay: `${index * -0.21}s` }">
-          <PixelArt :sprite="flyer.sprite" :scale="flyer.scale" :body="flyer.body" />
+          <PixelArt
+            :sprite="flyer.sprite"
+            :scale="flyer.scale"
+            :body="flyer.body"
+            :mirrored="flyer.reverse"
+            :trail="flyer.trail !== false"
+            outline
+          />
         </div>
       </div>
     </div>
     <div class="walker">
       <div class="hop">
-        <PixelArt sprite="buddy" body="var(--cyan)" :scale="3" />
+        <PixelArt sprite="buddy" body="var(--cyan)" :scale="3" outline />
       </div>
     </div>
   </div>
@@ -190,41 +133,85 @@ interface Star {
 }
 
 .mural {
+  --gap: calc((100cqh - var(--header-height) - var(--total) * var(--tile)) / (var(--count) + 1));
+  --y: calc(var(--header-height) + var(--gap) * (var(--slot) + var(--shift)) + var(--before) * var(--tile));
+
   position: absolute;
-  top: calc(var(--row) * var(--tile));
+  top: var(--y);
   display: none;
   line-height: 0;
 }
 
 .mural-start {
+  --shift: -0.15;
+
   left: calc(var(--column) * var(--tile));
 }
 
 .mural-end {
+  --shift: 0.15;
+
   right: calc(var(--column) * var(--tile));
 }
 
 @supports (left: round(down, 10px, 3px)) {
+  .mural {
+    top: round(down, var(--y), var(--tile));
+  }
+
   .mural-end {
     right: auto;
     left: round(down, 100cqw - (var(--column) + var(--width)) * var(--tile), var(--tile));
   }
 }
 
-@media (min-width: 82rem) {
-  .mural-sm {
+@media (82rem <= width < 90rem) and (height < 60rem) {
+  .in-sm {
+    --before: var(--before-sm);
+    --count: var(--count-sm);
+    --slot: var(--slot-sm);
+    --total: var(--total-sm);
+
     display: block;
   }
 }
 
-@media (min-width: 90rem) {
-  .mural-lg {
+@media (82rem <= width < 90rem) and (height >= 60rem) {
+  .in-sm-tall {
+    --before: var(--before-sm-tall);
+    --count: var(--count-sm-tall);
+    --slot: var(--slot-sm-tall);
+    --total: var(--total-sm-tall);
+
+    display: block;
+  }
+}
+
+@media (width >= 90rem) and (height < 60rem) {
+  .in-lg {
+    --before: var(--before-lg);
+    --count: var(--count-lg);
+    --slot: var(--slot-lg);
+    --total: var(--total-lg);
+
+    display: block;
+  }
+}
+
+@media (width >= 90rem) and (height >= 60rem) {
+  .in-lg-tall {
+    --before: var(--before-lg-tall);
+    --count: var(--count-lg-tall);
+    --slot: var(--slot-lg-tall);
+    --total: var(--total-lg-tall);
+
     display: block;
   }
 }
 
 .flyer {
   position: absolute;
+  z-index: 1;
   left: 0;
   animation: fly linear infinite;
   will-change: transform;
@@ -234,8 +221,8 @@ interface Star {
   animation-direction: reverse;
 }
 
-.flyer-reverse :deep(svg) {
-  transform: scaleX(-1);
+.flyer :deep(.pixel-trail) {
+  animation: streak 0.3s steps(2) infinite alternate;
 }
 
 .bob {
@@ -264,6 +251,7 @@ interface Star {
 
 .walker {
   position: absolute;
+  z-index: 1;
   bottom: calc(var(--tile) * 2);
   left: 0;
   display: none;
@@ -338,6 +326,12 @@ interface Star {
   }
 }
 
+@keyframes streak {
+  to {
+    opacity: 0.4;
+  }
+}
+
 @keyframes twinkle {
   50% {
     opacity: 0.25;
@@ -353,6 +347,10 @@ interface Star {
   .walker {
     animation: none;
     transform: translateX(8vw);
+  }
+
+  .flyer :deep(.pixel-trail) {
+    display: none;
   }
 
   .bob,

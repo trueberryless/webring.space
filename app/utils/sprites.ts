@@ -297,6 +297,7 @@ export const SPRITES = {
 export type SpriteName = keyof typeof SPRITES
 
 const SPRITE_INK = '#1b1035'
+const TRAIL_DASHES = [2, 3, 2]
 
 export function spritePalette(body = 'var(--cyan)'): Record<string, string> {
   return {
@@ -347,7 +348,71 @@ export function spriteToTilePaths(rows: readonly string[], palette: Record<strin
   return [...paths].map(([fill, d]) => ({ fill, d }))
 }
 
+export function mirrorSprite(rows: readonly string[]): string[] {
+  return rows.map((row) => [...row].reverse().join(''))
+}
+
+export function spriteToOutlinePath(rows: readonly string[]): string {
+  const width = rows[0]?.length ?? 0
+  let d = ''
+
+  for (let y = -1; y <= rows.length; y++) {
+    let x = -1
+    while (x <= width) {
+      if (!isNearPixel(rows, x, y)) {
+        x++
+        continue
+      }
+      let end = x + 1
+      while (end <= width && isNearPixel(rows, end, y)) end++
+      d += `M${x} ${y}h${end - x}v1h${x - end}z`
+      x = end
+    }
+  }
+
+  return d
+}
+
+export function spriteToTrailPath(rows: readonly string[], side: 'left' | 'right'): SpriteTrail {
+  const last = rows.length - 1
+  let d = ''
+  let minX = 0
+  let maxX = rows[0]?.length ?? 0
+
+  for (const [index, length] of TRAIL_DASHES.entries()) {
+    const y = Math.round((last * (index + 1)) / (TRAIL_DASHES.length + 1))
+    const near = rows
+      .slice(Math.max(0, y - 1), y + 2)
+      .flatMap((row) => [...row].flatMap((char, x) => (char === '.' ? [] : [x])))
+    if (near.length === 0) continue
+    const x = side === 'left' ? Math.min(...near) - 2 - length : Math.max(...near) + 4
+    d += `M${x} ${y}h${length}v1h${-length}z`
+    minX = Math.min(minX, x)
+    maxX = Math.max(maxX, x + length)
+  }
+
+  return { d, maxX, minX }
+}
+
+function isNearPixel(rows: readonly string[], x: number, y: number) {
+  for (let dy = -1; dy <= 1; dy++) {
+    const row = rows[y + dy]
+    if (!row) continue
+    for (let dx = -1; dx <= 1; dx++) {
+      const char = row[x + dx]
+      if (char && char !== '.') return true
+    }
+  }
+  return false
+}
+
 export interface SpritePath {
   d: string
   fill: string
+}
+
+export interface SpriteTrail {
+  d: string
+  maxX: number
+  minX: number
 }

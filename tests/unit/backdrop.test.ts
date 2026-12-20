@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'vitest'
+import { LANES, MURALS, MURAL_LAYOUTS, createFlyers, stackMurals } from '~/utils/backdrop'
+import type { Flyer, MuralLayout, StackedMural } from '~/utils/backdrop'
+import { SPRITES, mirrorSprite, spriteToTrailPath } from '~/utils/sprites'
+
+const TILE = 12
+const HEADER = 59
+const CONTENT = 1000
+const MIN_WIDTH = { sm: 1312, lg: 1440 }
+const SHORT_HEIGHTS = Array.from({ length: 7 }, (_, index) => 720 + index * 40)
+const TALL_HEIGHTS = Array.from({ length: 17 }, (_, index) => 960 + index * 40)
+const flyers = createFlyers(LANES)
+const stacked = stackMurals(MURALS)
+
+describe('createFlyers', () => {
+  it('spreads every lane evenly so its sprites never catch up with each other', () => {
+    for (const lane of LANES) {
+      const gap = (124 / lane.sprites.length) * 3.75
+      for (const sprite of lane.sprites) {
+        expect(flyerSize({ ...sprite, reverse: lane.reverse ?? false }).width, sprite.sprite).toBeLessThan(gap)
+      }
+      const rests = flyers.filter((flyer) => flyer.top === lane.top).map((flyer) => flyer.rest)
+      for (const [index, rest] of rests.entries()) {
+        for (const other of rests.slice(index + 1)) expect(Math.abs(rest - other)).toBeGreaterThanOrEqual(20)
+      }
+    }
+  })
+
+  it('keeps the lanes and the walker on separate rows', () => {
+    for (const height of [...SHORT_HEIGHTS, ...TALL_HEIGHTS]) {
+      const rows = [...LANES.map((lane) => laneRow(lane.top, height)), [height - 65, height - 24] as const]
+      for (const [index, row] of rows.entries()) {
+        for (const other of rows.slice(index + 1)) {
+          expect(overlaps(row, other), `${height}px: ${row} and ${other}`).toBe(false)
+        }
+      }
+    }
+  })
+})
+
+describe('stackMurals', () => {
+  it('numbers each side of every layout from the top', () => {
+    const lgStart = stacked.filter(({ mural, slots }) => mural.side === 'start' && slots.lg)
+    expect(lgStart.map(({ mural }) => mural.sprite)).toEqual(['smileCloud', 'buddy', 'flower', 'tree'])
+    expect(lgStart.map(({ slots }) => slots.lg?.slot)).toEqual([1, 2, 3, 4])
+    expect(lgStart.map(({ slots }) => slots.lg?.before)).toEqual([0, 10, 21, 30])
+    expect(lgStart[0]?.slots.lg).toMatchObject({ count: 4, total: 40 })
+    expect(stacked.filter(({ slots }) => slots['lg-tall'])).toHaveLength(MURALS.length)
+    expect(stacked.filter(({ slots }) => slots.sm).map(({ mural }) => mural.sprite)).toEqual(['flower', 'note'])
+  })
+
+  it('stacks each side below the header without overlaps', () => {
+    for (const layout of MURAL_LAYOUTS) {
+      for (const height of layout.endsWith('tall') ? TALL_HEIGHTS : SHORT_HEIGHTS) {
+        for (const side of ['start', 'end'] as const) {
+          const rows = stacked
+            .filter(({ mural, slots }) => mural.side === side && slots[layout])
+            .map((entry) => muralRow(entry, layout, height))
+          expect(rows[0]?.[0]).toBeGreaterThanOrEqual(HEADER - TILE)
+          expect(rows.at(-1)?.[1]).toBeLessThanOrEqual(height)
+          for (const [index, row] of rows.slice(1).entries()) {
+            expect(row[0], `${layout} ${height}px ${side}`).toBeGreaterThanOrEqual(rows[index]![1] + TILE / 2)
+          }
+        }
+      }
+    }
+  })
+
+  it('staggers the end side a little lower than the start side', () => {
+    for (const layout of MURAL_LAYOUTS) {
+      const height = layout.endsWith('tall') ? 1080 : 800
+      const [start, end] = (['start', 'end'] as const).map((side) =>
+        stacked.find(({ mural, slots }) => mural.side === side && slots[layout]),
+      )
+      expect(muralRow(end!, layout, height)[0]).toBeGreaterThan(muralRow(start!, layout, height)[0])
+    }
+  })
+
+  it('leaves as much room above the murals as below them', () => {
+    for (const layout of MURAL_LAYOUTS) {
+      for (const height of layout.endsWith('tall') ? TALL_HEIGHTS : SHORT_HEIGHTS) {
+        const [start, end] = (['start', 'end'] as const).map((side) =>
+          stacked.filter(({ mural, slots }) => mural.side === side && slots[layout]),
+        )
+        const above = muralRow(start![0]!, layout, height)[0] - HEADER
+        const below = height - muralRow(end!.at(-1)!, layout, height)[1]
+        expect(Math.abs(above - below), `${layout} ${height}px`).toBeLessThanOrEqual(2 * TILE)
+      }
+    }
+  })
+
+  it('fits each mural into the space beside the page', () => {
+    for (const { column, size, sprite } of MURALS) {
+      expect((column + spriteSize(sprite).width) * TILE).toBeLessThanOrEqual((MIN_WIDTH[size] - CONTENT) / 2)
+    }
+  })
+})
+
+function laneRow(top: number, height: number): Row {
+  const y = (top * height) / 100
+  const inLane = flyers.filter((flyer) => flyer.top === top)
+  return [
+    Math.min(...inLane.map((flyer) => y - 8 - flyer.scale - flyerSize(flyer).width * 0.07)),
+    Math.max(
+      ...inLane.map((flyer) => {
+        const { height: tall, width } = flyerSize(flyer)
+        return y + tall + (flyer.move === 'hover' ? 12 : 0) + width * 0.07
+      }),
+    ),
+  ]
+}
+
+function muralRow({ mural, slots }: StackedMural, layout: MuralLayout, height: number): Row {
+  const { before, count, slot, total } = slots[layout]!
+  const gap = (height - HEADER - total * TILE) / (count + 1)
+  const shift = mural.side === 'start' ? -0.15 : 0.15
+  const top = Math.floor((HEADER + gap * (slot + shift) + before * TILE) / TILE) * TILE
+  return [top, top + spriteSize(mural.sprite).height * TILE]
+}
+
+function flyerSize(flyer: Pick<Flyer, 'reverse' | 'scale' | 'sprite' | 'trail'>) {
+  const { height, width } = spriteSize(flyer.sprite)
+  const trail =
+    flyer.trail === false
+      ? null
+      : flyer.reverse
+        ? spriteToTrailPath(mirrorSprite(SPRITES[flyer.sprite]), 'right')
+        : spriteToTrailPath(SPRITES[flyer.sprite], 'left')
+  const columns = Math.max(width + 2, trail?.maxX ?? 0) - Math.min(-1, trail?.minX ?? 0)
+  return { height: (height + 2) * flyer.scale, width: columns * flyer.scale }
+}
+
+function spriteSize(sprite: keyof typeof SPRITES) {
+  const rows = SPRITES[sprite]
+  return { height: rows.length, width: rows[0]?.length ?? 0 }
+}
+
+function overlaps([start, end]: Row, [otherStart, otherEnd]: Row) {
+  return start < otherEnd && otherStart < end
+}
+
+type Row = readonly [number, number]
