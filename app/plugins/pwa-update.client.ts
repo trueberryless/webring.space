@@ -39,7 +39,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       id: OFFER_ID,
       title: t('update.title'),
       description: t('update.body'),
-      icon: 'i-lucide-refresh-cw',
+      icon: 'i-pixelarticons-reload',
       duration: 0,
       actions: [{ label: t('update.action'), onClick: () => applyUpdate(registration) }],
     })
@@ -51,7 +51,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     toast.add({
       id: PROGRESS_ID,
       title: t('update.updating'),
-      icon: 'i-lucide-loader-circle',
+      icon: 'i-pixelarticons-loader',
       duration: 0,
       close: false,
       ui: { icon: 'animate-spin' },

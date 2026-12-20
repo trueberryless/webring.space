@@ -25,7 +25,7 @@ function onConfirm() {
     <template #content>
       <div class="w-72 max-w-[calc(100vw-2rem)] space-y-3 p-4">
         <div class="flex items-start gap-2">
-          <UIcon name="i-lucide-triangle-alert" class="text-error mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <UIcon name="i-pixelarticons-warning-box" class="text-error mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <div class="min-w-0 space-y-1">
             <p :id="titleId" class="text-sm font-medium">{{ props.title }}</p>
             <p v-if="props.description" :id="descriptionId" class="text-muted text-sm">

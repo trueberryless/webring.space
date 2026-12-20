@@ -18,23 +18,50 @@ const rings = computed(() => {
   )
 })
 const loading = computed(() => status.value === 'pending' && !data.value.rings.length)
+const siteCount = computed(() => data.value.rings.reduce((sum, ring) => sum + ring.memberCount, 0))
+const hud = computed(() => [
+  { label: t('explore.hudRings'), value: loading.value ? '---' : formatScore(data.value.rings.length) },
+  { label: t('explore.hudSites'), value: loading.value ? '---' : formatScore(siteCount.value) },
+])
 </script>
 
 <template>
-  <div class="w-full space-y-10">
-    <section class="space-y-4">
-      <h1 class="text-3xl font-bold tracking-tight text-balance">{{ $t('explore.headline') }}</h1>
-      <p class="text-muted text-pretty">{{ $t('explore.intro') }}</p>
-      <UButton to="/new" icon="i-lucide-plus" :label="$t('explore.create')" />
+  <div class="w-full space-y-12">
+    <section class="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
+      <div class="space-y-5">
+        <div class="parade flex items-end gap-4 sm:hidden" aria-hidden="true">
+          <PixelArt sprite="controller" body="var(--pink)" :scale="3" />
+          <PixelArt sprite="coin" :scale="3" />
+          <PixelArt sprite="heart" :scale="3" />
+          <PixelArt sprite="controller" body="var(--cyan)" :scale="3" />
+          <PixelArt sprite="star" :scale="3" />
+        </div>
+        <p class="kicker text-muted">
+          <span class="blink text-accent" aria-hidden="true">▶</span>
+          {{ $t('explore.kicker') }}
+        </p>
+        <h1 class="text-4xl leading-[1.05] text-balance sm:text-5xl">{{ $t('explore.headline') }}</h1>
+        <p class="text-muted max-w-xl text-pretty">{{ $t('explore.intro') }}</p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <UButton to="/new" size="lg" icon="i-pixelarticons-plus" :label="$t('explore.create')" />
+          <dl class="flex gap-5">
+            <div v-for="item in hud" :key="item.label" class="flex flex-col-reverse">
+              <dt class="kicker text-muted">{{ item.label }}</dt>
+              <dd class="font-arcade text-base leading-6 tabular-nums">{{ item.value }}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="hidden justify-center sm:flex"><HeroOrbit /></div>
     </section>
 
     <section class="space-y-4" aria-labelledby="rings-heading">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="rings-heading" class="text-lg font-semibold">{{ $t('explore.allRings') }}</h2>
+        <h2 id="rings-heading" class="text-xl">{{ $t('explore.allRings') }}</h2>
         <UInput
           v-model="query"
           type="search"
-          icon="i-lucide-search"
+          icon="i-pixelarticons-search"
           class="w-full sm:w-72"
           :placeholder="$t('explore.search')"
           :aria-label="$t('explore.search')"
@@ -46,7 +73,7 @@ const loading = computed(() => status.value === 'pending' && !data.value.rings.l
         v-else-if="error"
         color="error"
         variant="subtle"
-        icon="i-lucide-triangle-alert"
+        icon="i-pixelarticons-warning-box"
         :title="$t('explore.error')"
         :actions="[{ label: $t('common.retry'), color: 'neutral', variant: 'subtle', onClick: () => void refresh() }]"
       />
@@ -57,3 +84,25 @@ const loading = computed(() => status.value === 'pending' && !data.value.rings.l
     </section>
   </div>
 </template>
+
+<style scoped>
+.parade > :nth-child(odd) {
+  animation: bob 0.9s steps(2) infinite alternate;
+}
+
+.parade > :nth-child(even) {
+  animation: bob 0.9s steps(2) -0.45s infinite alternate;
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-0.375rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parade > * {
+    animation: none;
+  }
+}
+</style>

@@ -1,6 +1,11 @@
 <script setup lang="ts">
 const { restoreAccent } = useAccent()
-onMounted(restoreAccent)
+const { restoreAnimations } = useAnimations()
+onMounted(() => {
+  restoreAccent()
+  restoreAnimations()
+})
+useKonamiCode()
 
 const { current, dir } = useLocale()
 

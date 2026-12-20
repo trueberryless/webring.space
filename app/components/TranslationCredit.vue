@@ -22,7 +22,7 @@ function languageName(code: string): string {
         size="lg"
       />
       <div class="min-w-0 flex-1">
-        <p class="truncate font-semibold text-neutral-900 dark:text-white">
+        <p class="truncate font-semibold">
           {{ displayName ?? `@${person.github}` }}
         </p>
         <a

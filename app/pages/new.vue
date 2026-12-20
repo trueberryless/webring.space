@@ -23,12 +23,12 @@ async function create(input: RingInput) {
   try {
     if (input.visibility === 'private') {
       const ref = await createPrivateRing(input)
-      toast.add({ title: t('ringForm.created'), color: 'success', icon: 'i-lucide-circle-check' })
+      toast.add({ title: t('ringForm.created'), color: 'success', icon: 'i-pixelarticons-checkbox-on' })
       await navigateTo(privatePath(ref))
       return
     }
     const ring = await createRing(input)
-    toast.add({ title: t('ringForm.created'), color: 'success', icon: 'i-lucide-circle-check' })
+    toast.add({ title: t('ringForm.created'), color: 'success', icon: 'i-pixelarticons-checkbox-on' })
     await navigateTo(ringPath({ did: user.value!.did, handle: user.value!.handle ?? undefined, rkey: ring.rkey }))
   } catch (err) {
     toast.add({ title: t('common.saveFailed'), description: String(err), color: 'error' })

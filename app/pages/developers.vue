@@ -22,15 +22,15 @@ const lexiconsUrl = `${REPO_URL}/blob/main/shared/atproto/lexicons.ts`
 
 <template>
   <div class="max-w-2xl py-8">
-    <h1 class="mb-2 text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
+    <h1 class="mb-2 text-3xl font-bold tracking-tight">
       {{ $t('developers.title') }}
     </h1>
     <p class="text-muted mb-12 text-sm">{{ $t('developers.intro') }}</p>
 
-    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('developers.linksTitle') }}
     </h2>
-    <i18n-t keypath="developers.linksBody" tag="p" class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <i18n-t keypath="developers.linksBody" tag="p" class="text-toned mb-6 leading-relaxed">
       <template #owner><code class="code">{owner}</code></template>
       <template #ring><code class="code">{ring}</code></template>
     </i18n-t>
@@ -42,22 +42,18 @@ const lexiconsUrl = `${REPO_URL}/blob/main/shared/atproto/lexicons.ts`
         <dd class="text-muted text-sm">{{ link.description }}</dd>
       </div>
     </dl>
-    <i18n-t keypath="developers.fromBody" tag="p" class="mb-4 leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <i18n-t keypath="developers.fromBody" tag="p" class="text-toned mb-4 leading-relaxed">
       <template #from><code class="code">?from=</code></template>
       <template #referer><code class="code">Referer</code></template>
     </i18n-t>
-    <i18n-t
-      keypath="developers.privateBody"
-      tag="p"
-      class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300"
-    >
+    <i18n-t keypath="developers.privateBody" tag="p" class="text-toned mb-6 leading-relaxed">
       <template #path><code class="code">/go/private/</code></template>
     </i18n-t>
 
-    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('developers.apiTitle') }}
     </h2>
-    <p class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300">{{ $t('developers.apiBody') }}</p>
+    <p class="text-toned mb-6 leading-relaxed">{{ $t('developers.apiBody') }}</p>
     <dl class="border-default divide-default mb-6 divide-y rounded-lg border">
       <div v-for="endpoint in endpoints" :key="endpoint.path" class="space-y-1 p-4">
         <dt>
@@ -67,14 +63,10 @@ const lexiconsUrl = `${REPO_URL}/blob/main/shared/atproto/lexicons.ts`
       </div>
     </dl>
 
-    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('developers.recordsTitle') }}
     </h2>
-    <i18n-t
-      keypath="developers.recordsBody"
-      tag="p"
-      class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300"
-    >
+    <i18n-t keypath="developers.recordsBody" tag="p" class="text-toned mb-6 leading-relaxed">
       <template #nsid><code class="code">space.webring.*</code></template>
       <template #link>
         <a

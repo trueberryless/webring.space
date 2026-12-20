@@ -20,9 +20,9 @@ const theme = computed({
   },
 })
 const themeItems = computed(() => [
-  { label: t('theme.system'), value: 'system', icon: 'i-lucide-monitor' },
-  { label: t('theme.light'), value: 'light', icon: 'i-lucide-sun' },
-  { label: t('theme.dark'), value: 'dark', icon: 'i-lucide-moon' },
+  { label: t('theme.system'), value: 'system', icon: 'i-pixelarticons-monitor' },
+  { label: t('theme.light'), value: 'light', icon: 'i-pixelarticons-sun' },
+  { label: t('theme.dark'), value: 'dark', icon: 'i-pixelarticons-moon' },
 ])
 
 const localAccent = ref(accent.value)
@@ -44,7 +44,7 @@ async function deleteAllData() {
       <span class="brand-slot">
         <UButton
           to="/"
-          icon="i-lucide-arrow-left"
+          icon="i-pixelarticons-arrow-left"
           color="neutral"
           variant="ghost"
           size="sm"
@@ -58,7 +58,7 @@ async function deleteAllData() {
       <p class="brand-line text-muted -mt-6 text-sm">
         <span class="brand-slot">
           <UIcon
-            :name="syncsSettings ? 'i-lucide-cloud-check' : 'i-lucide-hard-drive'"
+            :name="syncsSettings ? 'i-pixelarticons-cloud-done' : 'i-pixelarticons-database'"
             class="size-4"
             aria-hidden="true"
           />
@@ -98,6 +98,11 @@ async function deleteAllData() {
         </p>
       </div>
       <div class="space-y-2">
+        <p class="text-sm font-medium">{{ $t('motion.title') }}<DeviceOnly /></p>
+        <p class="text-muted text-sm">{{ $t('motion.body') }}</p>
+        <AnimationToggle label />
+      </div>
+      <div class="space-y-2">
         <p id="settings-accent" class="text-sm font-medium">{{ $t('settings.accentColor') }}</p>
         <AccentPicker v-model="localAccent" role="group" aria-labelledby="settings-accent" />
       </div>
@@ -130,7 +135,7 @@ async function deleteAllData() {
             <UButton
               color="error"
               variant="subtle"
-              icon="i-lucide-trash-2"
+              icon="i-pixelarticons-trash"
               :label="$t('settings.deleteAll')"
               :loading="deletingAll"
             />

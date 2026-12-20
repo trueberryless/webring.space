@@ -16,14 +16,14 @@ const badge = computed(() => {
     case 'full':
       return {
         label: 'translations.checked',
-        icon: 'i-lucide-badge-check',
+        icon: 'i-pixelarticons-shield',
         color: 'success',
         variant: 'subtle',
       } as const
     case 'partly':
       return {
         label: 'translations.partlyChecked',
-        icon: 'i-lucide-badge-alert',
+        icon: 'i-pixelarticons-alert',
         color: 'warning',
         variant: 'subtle',
       } as const

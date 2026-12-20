@@ -30,3 +30,20 @@ test('a ring page fits a phone', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })
+
+test('dark mode shows the page on its night sky', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('main')).toBeVisible()
+})
+
+test('the background animations can be paused', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Pause animations' }).click()
+  await expect(page.locator('html')).toHaveClass(/motion-paused/)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible()
+})

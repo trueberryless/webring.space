@@ -40,7 +40,8 @@
     "agreeEnd": ".",
     "terms": "Terms",
     "privacyPolicy": "Privacy Policy",
-    "expired": "Your session expired. Sign in again to manage your webrings."
+    "expired": "Your session expired. Sign in again to manage your webrings.",
+    "kicker": "Player select"
   },
   "footer": {
     "terms": "Terms",
@@ -87,7 +88,10 @@
     "search": "Search webrings",
     "empty": "There are no webrings yet. Be the first to start one.",
     "noMatches": "No webring matches your search.",
-    "error": "Could not load the webrings."
+    "error": "Could not load the webrings.",
+    "kicker": "Player 1, press start",
+    "hudRings": "Rings",
+    "hudSites": "Sites"
   },
   "ring": {
     "title": "Webring",
@@ -365,7 +369,8 @@
     "body": "The link may be broken, or the page was moved.",
     "errorTitle": "Something went wrong",
     "errorBody": "Please try again in a moment.",
-    "home": "Go to the start page"
+    "home": "Go to the start page",
+    "gameOver": "Game over"
   },
   "private": {
     "title": "Private webring",
@@ -407,5 +412,15 @@
     "recordsTitle": "Records",
     "recordsBody": "Everything lives in the {nsid} collections of each person's repository, so you can also read the records straight from their PDS. The {link} describe every field.",
     "lexicons": "lexicons"
+  },
+  "motion": {
+    "pause": "Pause animations",
+    "play": "Play animations",
+    "title": "Animations",
+    "body": "Controllers, coins and stars float in the background. Pause them if they distract you."
+  },
+  "konami": {
+    "title": "Extra life!",
+    "body": "You found the secret code. Have some coins."
   }
 }

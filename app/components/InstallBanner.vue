@@ -18,7 +18,7 @@ const { showBanner, dismiss } = useInstallApp()
         </div>
         <InstallAppButton size="sm" />
         <UButton
-          icon="i-lucide-x"
+          icon="i-pixelarticons-close"
           color="neutral"
           variant="ghost"
           size="sm"

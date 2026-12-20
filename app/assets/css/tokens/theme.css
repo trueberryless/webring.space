@@ -3,31 +3,61 @@
   --accent-dark: #5895f7;
   --accent: var(--accent-light);
   --accent-contrast: #ffffff;
+
+  --pink: #ff5fa8;
+  --yellow: #ffd23f;
+  --cyan: #3fc9ff;
+  --green: #3fdc7c;
+  --orange: #ff8c42;
+  --violet: #a27bff;
+
+  --ink: #1b1035;
+  --paper: #fff7e3;
+  --surface: #ffffff;
+  --grid-line: #1b10350f;
+  --pixel: 0.25rem;
+  --edge: 3px;
+  --lift: 4px;
+  --lift-lg: 8px;
+
   --ui-primary: var(--accent);
-  --ui-bg: white;
-  --empty-border: var(--color-neutral-300);
-  --ui-bg-muted: var(--color-neutral-50);
-  --ui-border: var(--color-neutral-200);
-  --ui-border-accented: var(--ui-color-neutral-500);
+  --ui-bg: var(--surface);
+  --ui-bg-muted: #f6efdc;
+  --ui-bg-elevated: var(--surface);
+  --ui-bg-accented: #ece2c6;
+  --ui-text: var(--ink);
+  --ui-text-highlighted: var(--ink);
+  --ui-text-toned: #3a2e58;
+  --ui-text-muted: #514470;
   --ui-text-dimmed: var(--ui-text-muted);
-  --ui-success: var(--ui-color-success-800);
-  --ui-warning: var(--ui-color-warning-800);
-  --ui-error: var(--ui-color-error-700);
-  --ui-info: var(--ui-color-info-700);
+  --ui-border: var(--ink);
+  --ui-border-muted: #1b103533;
+  --ui-border-accented: var(--ink);
+  --empty-border: var(--ink);
+  --ui-success: #11713b;
+  --ui-warning: #8a4b00;
+  --ui-error: #b3123f;
+  --ui-info: #1d5fa8;
 }
 
 .dark {
   --accent: var(--accent-dark);
   --accent-contrast: #000000;
-  --ui-primary: var(--accent);
-  --ui-bg: #000000;
-  --empty-border: var(--color-neutral-700);
-  --ui-bg-muted: #0a0a0a;
-  --ui-border: #1a1a1a;
-  --ui-border-accented: var(--ui-color-neutral-500);
-  --ui-text-dimmed: var(--ui-text-muted);
-  --ui-success: var(--ui-color-success-400);
-  --ui-warning: var(--ui-color-warning-400);
-  --ui-error: var(--ui-color-error-400);
-  --ui-info: var(--ui-color-info-400);
+
+  --ink: #f3eeff;
+  --paper: #0c0920;
+  --surface: #150f2e;
+  --grid-line: #f3eeff0d;
+
+  --ui-bg: var(--surface);
+  --ui-bg-muted: #1d1640;
+  --ui-bg-elevated: var(--surface);
+  --ui-bg-accented: #2a2152;
+  --ui-text-toned: #ddd5f7;
+  --ui-text-muted: #bcb2de;
+  --ui-border-muted: #f3eeff33;
+  --ui-success: #5fe29a;
+  --ui-warning: #ffc552;
+  --ui-error: #ff7a9e;
+  --ui-info: #7cc3ff;
 }

@@ -20,7 +20,7 @@ function dismiss() {
   <ClientOnly>
     <div v-if="show" class="border-default bg-muted border-b py-2" role="region" :aria-label="$t('translations.title')">
       <div class="bar-width flex items-center gap-3">
-        <UIcon name="i-lucide-languages" class="text-muted size-4 shrink-0" aria-hidden="true" />
+        <UIcon name="i-pixelarticons-languages" class="text-muted size-4 shrink-0" aria-hidden="true" />
         <p class="min-w-0 flex-1 text-xs">
           {{ uiVerifications(current).length ? $t('translations.bannerPartial') : $t('translations.banner') }}
           <NuxtLink
@@ -31,7 +31,7 @@ function dismiss() {
           </NuxtLink>
         </p>
         <UButton
-          icon="i-lucide-x"
+          icon="i-pixelarticons-close"
           color="neutral"
           variant="ghost"
           size="xs"

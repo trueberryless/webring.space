@@ -7,7 +7,7 @@ const isDark = computed(() => colorMode.value === 'dark')
 <template>
   <ClientOnly>
     <UButton
-      :icon="isDark ? 'i-lucide-moon' : 'i-lucide-sun'"
+      :icon="isDark ? 'i-pixelarticons-moon' : 'i-pixelarticons-sun'"
       color="neutral"
       variant="ghost"
       size="sm"
@@ -15,7 +15,7 @@ const isDark = computed(() => colorMode.value === 'dark')
       @click="colorMode.preference = isDark ? 'light' : 'dark'"
     />
     <template #fallback>
-      <div class="size-7" />
+      <div class="size-[2.125rem]" />
     </template>
   </ClientOnly>
 </template>
