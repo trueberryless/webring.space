@@ -67,4 +67,32 @@ describe('explore page', () => {
     answer({ rings: [] })
     await vi.waitFor(() => expect(page.find('.empty-state').exists()).toBe(true))
   })
+
+  it('does not count zero rings when they fail to load', async () => {
+    registerEndpoint('/api/rings', () => {
+      throw createError({ statusCode: 502 })
+    })
+    const page = await mountSuspended(Explore)
+    await vi.waitFor(() => expect(page.text()).toContain('Could not load the webrings.'))
+    expect(page.find('dl').text()).not.toContain('000')
+  })
+
+  it('reads the counts as plain numbers', async () => {
+    registerEndpoint('/api/rings', () => ({
+      rings: [
+        {
+          uri: 'at://did:plc:a/space.webring.ring/r',
+          did: 'did:plc:a',
+          rkey: 'r',
+          name: 'A',
+          joinPolicy: 'open',
+          createdAt: '2026-01-01T00:00:00.000Z',
+          memberCount: 4,
+        },
+      ],
+    }))
+    const page = await mountSuspended(Explore)
+    await vi.waitFor(() => expect(page.find('dd .sr-only').exists()).toBe(true))
+    expect(page.findAll('dd .sr-only').map((node) => node.text())).toEqual(['1', '4'])
+  })
 })

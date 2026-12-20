@@ -20,9 +20,10 @@ const rings = computed(() => {
 })
 const loading = computed(() => (status.value === 'pending' || status.value === 'idle') && !data.value.rings.length)
 const siteCount = computed(() => data.value.rings.reduce((sum, ring) => sum + ring.memberCount, 0))
+const counted = computed(() => !loading.value && !error.value)
 const hud = computed(() => [
-  { label: t('explore.hudRings'), value: loading.value ? '---' : formatScore(data.value.rings.length) },
-  { label: t('explore.hudSites'), value: loading.value ? '---' : formatScore(siteCount.value) },
+  { label: t('explore.hudRings'), count: data.value.rings.length },
+  { label: t('explore.hudSites'), count: siteCount.value },
 ])
 </script>
 
@@ -48,7 +49,13 @@ const hud = computed(() => [
           <dl class="flex gap-5">
             <div v-for="item in hud" :key="item.label" class="flex flex-col-reverse">
               <dt class="kicker text-muted">{{ item.label }}</dt>
-              <dd class="font-arcade text-base leading-6 tabular-nums">{{ item.value }}</dd>
+              <dd class="font-arcade text-base leading-6 tabular-nums">
+                <template v-if="counted">
+                  <span aria-hidden="true">{{ formatScore(item.count) }}</span>
+                  <span class="sr-only">{{ item.count }}</span>
+                </template>
+                <span v-else aria-hidden="true">---</span>
+              </dd>
             </div>
           </dl>
         </div>
