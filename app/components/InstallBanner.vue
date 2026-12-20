@@ -11,7 +11,7 @@ const { showBanner, dismiss } = useInstallApp()
       :aria-label="$t('install.title')"
     >
       <div class="mx-auto flex max-w-5xl items-center gap-3">
-        <img src="/pwa-192x192.png" alt="" class="size-9 shrink-0 rounded-lg" />
+        <Logo :size="36" decorative class="shrink-0" />
         <div class="min-w-0 flex-1">
           <p class="text-sm font-medium">{{ $t('install.title') }}</p>
           <p class="text-muted truncate text-xs">{{ $t('install.body') }}</p>

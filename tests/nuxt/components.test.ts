@@ -1,5 +1,6 @@
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import { describe, expect, it, vi } from 'vitest'
+import InstallBanner from '~/components/InstallBanner.vue'
 import LegalLinks from '~/components/LegalLinks.vue'
 import MemberList from '~/components/MemberList.vue'
 import RingWidget from '~/components/RingWidget.vue'
@@ -119,5 +120,18 @@ describe('links to other sites', () => {
         expect(name, link.attributes('href')).toContain('(opens in a new tab)')
       }
     }
+  })
+})
+
+describe('install banner', () => {
+  it('shows the pixel logo', async () => {
+    Object.assign((useNuxtApp() as unknown as { $pwa: object }).$pwa, {
+      isPWAInstalled: false,
+      showInstallPrompt: true,
+    })
+    const banner = await mountSuspended(InstallBanner)
+    await vi.waitFor(() => expect(banner.find('[role="region"]').exists()).toBe(true))
+    expect(banner.find('img').exists()).toBe(false)
+    expect(banner.find('svg[shape-rendering="crispEdges"]').exists()).toBe(true)
   })
 })
