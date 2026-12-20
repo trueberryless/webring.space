@@ -18,8 +18,8 @@ const activeName = computed(() => locales.find((l) => l.code === current.value)?
     <UButton
       color="neutral"
       variant="subtle"
-      icon="i-lucide-languages"
-      trailing-icon="i-lucide-chevron-down"
+      icon="i-pixelarticons-languages"
+      trailing-icon="i-pixelarticons-chevron-down"
       :label="activeName"
       :aria-label="`${$t('language.change')}: ${activeName}`"
     />

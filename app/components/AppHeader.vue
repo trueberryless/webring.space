@@ -6,16 +6,18 @@ const isMine = computed(() => route.path === '/me')
 </script>
 
 <template>
-  <header class="border-default sticky top-0 z-40 border-b bg-(--ui-bg)/80 pt-[env(safe-area-inset-top)] backdrop-blur">
+  <header
+    class="sticky top-0 z-40 border-b-(length:--edge) border-(--ink) bg-(--surface) pt-[env(safe-area-inset-top)]"
+  >
     <div class="bar-width flex h-14 items-center gap-2">
-      <NuxtLink to="/" class="brand flex items-center rounded-md font-semibold tracking-tight">
-        <Logo :size="26" decorative />
-        <span>webring.space</span>
+      <NuxtLink to="/" class="brand group flex items-center">
+        <Logo :size="28" decorative class="brand-logo" />
+        <span class="font-pixel text-lg leading-none font-bold">webring.space</span>
       </NuxtLink>
 
       <div class="flex-1" />
 
-      <nav class="flex items-center gap-1" :aria-label="$t('a11y.mainNav')">
+      <nav class="flex items-center gap-1.5" :aria-label="$t('a11y.mainNav')">
         <UButton
           to="/"
           :label="$t('nav.explore')"
@@ -39,7 +41,7 @@ const isMine = computed(() => route.path === '/me')
           v-if="!isLoggedIn"
           to="/login"
           :label="$t('common.signIn')"
-          icon="i-lucide-log-in"
+          icon="i-pixelarticons-login"
           size="sm"
           color="neutral"
           :variant="route.path === '/login' ? 'soft' : 'ghost'"
@@ -47,7 +49,7 @@ const isMine = computed(() => route.path === '/me')
         />
         <UButton
           to="/settings"
-          icon="i-lucide-settings"
+          icon="i-pixelarticons-settings-cog"
           class="hidden md:inline-flex"
           size="sm"
           color="neutral"
@@ -55,8 +57,23 @@ const isMine = computed(() => route.path === '/me')
           :aria-label="$t('nav.settings')"
           :aria-current="route.path.startsWith('/settings') ? 'page' : undefined"
         />
+        <span class="hidden md:inline-flex"><AnimationToggle /></span>
         <ThemeToggle />
       </nav>
     </div>
   </header>
 </template>
+
+<style scoped>
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand:hover .brand-logo {
+    animation: hop 360ms steps(3);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-0.25rem);
+  }
+}
+</style>

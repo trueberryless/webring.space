@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import i18nPlugin from '~/plugins/i18n'
 import { LOCALES, switchLocale } from '~/utils/i18n'
 import '../support/reset'
@@ -11,12 +11,9 @@ async function boot() {
   return { use, i18n: result.provide.i18n }
 }
 
-beforeEach(() => {
-  LOCALES.push({ code: 'de', name: 'Deutsch', englishName: 'German', dir: 'ltr' })
-})
-
 afterEach(() => {
-  LOCALES.splice(1)
+  const added = LOCALES.findIndex((l) => l.code === 'qq')
+  if (added !== -1) LOCALES.splice(added, 1)
   document.cookie = 'webring-locale=; path=/; max-age=0'
 })
 
@@ -28,10 +25,18 @@ describe('i18n plugin', () => {
     expect(i18n.t('common.cancel')).toBeTypeOf('string')
   })
 
-  it('starts in a stored language even before its catalog exists', async () => {
+  it('starts in a stored language with its catalog loaded', async () => {
     document.cookie = 'webring-locale=de; path=/'
     const { i18n } = await boot()
     expect(i18n.locale.value).toBe('de')
+    expect(i18n.t('common.cancel')).toBe('Abbrechen')
+  })
+
+  it('falls back to english for a language without a catalog', async () => {
+    LOCALES.push({ code: 'qq', name: 'Test', englishName: 'Test', dir: 'ltr' })
+    document.cookie = 'webring-locale=qq; path=/'
+    const { i18n } = await boot()
+    expect(i18n.locale.value).toBe('qq')
     expect(i18n.t('common.cancel')).toBe('Cancel')
   })
 

@@ -80,7 +80,20 @@ export interface TranslationReview {
 export const UI_PARTS = [
   {
     id: 'basics',
-    groups: ['common', 'nav', 'a11y', 'language', 'offline', 'login', 'footer', 'theme', 'install', 'update'],
+    groups: [
+      'common',
+      'nav',
+      'a11y',
+      'language',
+      'offline',
+      'login',
+      'footer',
+      'theme',
+      'motion',
+      'install',
+      'update',
+      'konami',
+    ],
   },
   {
     id: 'webrings',

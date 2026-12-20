@@ -50,7 +50,7 @@ async function run(action: () => Promise<void>, done?: string) {
   busy.value = true
   try {
     await action()
-    if (done) toast.add({ title: done, color: 'success', icon: 'i-lucide-circle-check' })
+    if (done) toast.add({ title: done, color: 'success', icon: 'i-pixelarticons-checkbox-on' })
   } catch (err) {
     toast.add({ title: t('common.saveFailed'), description: String(err), color: 'error' })
   } finally {
@@ -200,11 +200,14 @@ const notFound = computed(() => error.value?.statusCode === 404)
       </section>
 
       <section v-else class="space-y-4">
-        <div class="space-y-2">
-          <h1 class="text-3xl font-bold tracking-tight text-balance">{{ ring.name }}</h1>
-          <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
-            {{ ring.description }}
-          </p>
+        <div class="flex items-start gap-5">
+          <RingTile :seed="ring.uri" :name="ring.name" size="lg" class="max-sm:hidden" />
+          <div class="min-w-0 space-y-2">
+            <h1 class="text-3xl text-balance sm:text-4xl">{{ ring.name }}</h1>
+            <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
+              {{ ring.description }}
+            </p>
+          </div>
         </div>
         <p class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           <NuxtLink :to="`/u/${ring.handle ?? ring.did}`" class="hover:text-accent">
@@ -221,7 +224,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
             class="hover:text-accent inline-flex items-center gap-1"
           >
             {{ $t('ring.homepage') }}
-            <UIcon name="i-lucide-arrow-up-right" class="size-4" aria-hidden="true" />
+            <UIcon name="i-pixelarticons-external-link" class="size-4" aria-hidden="true" />
             <span class="sr-only">{{ $t('a11y.newTab') }}</span>
           </a>
         </p>
@@ -229,13 +232,13 @@ const notFound = computed(() => error.value?.statusCode === 404)
           <div class="flex flex-wrap gap-2">
             <UButton
               v-if="isLoggedIn && !mySite && !joining"
-              icon="i-lucide-plus"
+              icon="i-pixelarticons-plus"
               :label="ring.joinPolicy === 'approval' && !isOwner ? $t('join.request') : $t('join.button')"
               @click="joining = true"
             />
             <UButton
               v-else-if="!isLoggedIn"
-              icon="i-lucide-log-in"
+              icon="i-pixelarticons-login"
               :to="{ path: '/login', query: { redirect: route.fullPath } }"
               :label="$t('join.signIn')"
             />
@@ -243,14 +246,14 @@ const notFound = computed(() => error.value?.statusCode === 404)
               v-if="ring.members.length"
               :to="randomLink"
               external
-              icon="i-lucide-shuffle"
+              icon="i-pixelarticons-shuffle"
               color="neutral"
               variant="subtle"
               :label="$t('ring.random')"
             />
             <template v-if="isOwner">
               <UButton
-                icon="i-lucide-pencil"
+                icon="i-pixelarticons-pencil"
                 color="neutral"
                 variant="subtle"
                 :label="$t('ring.edit')"
@@ -263,7 +266,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
                 :disabled="busy"
                 @confirm="deleteRing"
               >
-                <UButton icon="i-lucide-trash-2" color="error" variant="subtle" :label="$t('ring.delete')" />
+                <UButton icon="i-pixelarticons-trash" color="error" variant="subtle" :label="$t('ring.delete')" />
               </ConfirmPopover>
             </template>
           </div>
@@ -305,7 +308,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
             <p v-else class="text-muted text-sm">{{ $t('join.pendingBody') }}</p>
             <div class="flex flex-wrap gap-2">
               <UButton
-                icon="i-lucide-pencil"
+                icon="i-pixelarticons-pencil"
                 color="neutral"
                 variant="subtle"
                 :label="$t('join.edit')"
@@ -317,7 +320,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
                 :disabled="busy"
                 @confirm="leave"
               >
-                <UButton icon="i-lucide-log-out" color="error" variant="subtle" :label="$t('join.leave')" />
+                <UButton icon="i-pixelarticons-logout" color="error" variant="subtle" :label="$t('join.leave')" />
               </ConfirmPopover>
             </div>
           </template>
@@ -329,7 +332,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
           </h2>
           <MemberList :members="ring.pending">
             <template #actions="{ member }">
-              <UButton size="sm" icon="i-lucide-check" :label="$t('members.accept')" @click="accept(member)" />
+              <UButton size="sm" icon="i-pixelarticons-check" :label="$t('members.accept')" @click="accept(member)" />
               <ConfirmPopover
                 :title="$t('members.declineConfirm')"
                 :confirm-label="$t('members.decline')"
@@ -339,7 +342,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
                   size="sm"
                   color="neutral"
                   variant="ghost"
-                  icon="i-lucide-x"
+                  icon="i-pixelarticons-close"
                   :aria-label="$t('members.decline')"
                 />
               </ConfirmPopover>
@@ -363,7 +366,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
                 size="sm"
                 color="neutral"
                 variant="ghost"
-                icon="i-lucide-user-x"
+                icon="i-pixelarticons-user-x"
                 :aria-label="$t('members.removeNamed', { title: member.title })"
               />
             </ConfirmPopover>
@@ -378,7 +381,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
         <section v-if="isOwner && ring.blocked.length" class="space-y-4" aria-labelledby="blocked-heading">
           <h2 id="blocked-heading" class="text-lg font-semibold">{{ $t('members.blocked') }}</h2>
           <p class="text-muted text-sm">{{ $t('members.blockedBody') }}</p>
-          <ul class="border-default divide-default divide-y rounded-lg border">
+          <ul class="divide-default divide-y border-(length:--edge) border-(--ink)">
             <li v-for="did in ring.blocked" :key="did" class="flex items-center justify-between gap-3 p-4">
               <NuxtLink :to="`/u/${did}`" class="hover:text-accent truncate text-sm">{{ did }}</NuxtLink>
               <UButton

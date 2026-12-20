@@ -32,39 +32,39 @@ const linkClass = 'text-(--accent) underline underline-offset-4 hover:opacity-80
 
 <template>
   <div class="max-w-3xl py-8">
-    <h1 class="mb-4 text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight">
       {{ $t('translations.title') }}
     </h1>
-    <p class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300">{{ $t('translations.intro') }}</p>
+    <p class="text-toned mb-6 leading-relaxed">{{ $t('translations.intro') }}</p>
 
-    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('translations.codeTitle') }}
     </h2>
-    <i18n-t keypath="translations.codeBody" tag="p" class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <i18n-t keypath="translations.codeBody" tag="p" class="text-toned mb-6 leading-relaxed">
       <template #link>
         <a :href="REPO_URL" target="_blank" rel="noopener noreferrer" :class="linkClass">GitHub</a>
       </template>
     </i18n-t>
 
-    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+    <h2 class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('translations.draftTitle') }}
     </h2>
-    <p class="mb-4 leading-relaxed text-neutral-700 dark:text-neutral-300">{{ $t('translations.draftBody') }}</p>
-    <p class="mb-6 leading-relaxed text-neutral-700 dark:text-neutral-300">{{ $t('translations.draftBody2') }}</p>
+    <p class="text-toned mb-4 leading-relaxed">{{ $t('translations.draftBody') }}</p>
+    <p class="text-toned mb-6 leading-relaxed">{{ $t('translations.draftBody2') }}</p>
 
     <section id="help" class="border-default bg-muted mt-10 rounded-lg border p-5">
-      <h2 class="mb-2 text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
+      <h2 class="mb-2 text-lg font-semibold tracking-tight">
         {{ $t('translations.helpTitle') }}
       </h2>
-      <p class="mb-4 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+      <p class="text-toned mb-4 text-sm leading-relaxed">
         {{ $t('translations.helpBody') }}
       </p>
       <div class="flex flex-wrap gap-2">
-        <UButton :to="reviewLink" icon="i-lucide-badge-check" :label="$t('translations.reviewAction')" size="sm" />
+        <UButton :to="reviewLink" icon="i-pixelarticons-shield" :label="$t('translations.reviewAction')" size="sm" />
         <UButton
           :to="guideUrl"
           target="_blank"
-          icon="i-lucide-book-open"
+          icon="i-pixelarticons-book-open"
           :label="$t('translations.guideAction')"
           color="neutral"
           variant="subtle"
@@ -73,7 +73,7 @@ const linkClass = 'text-(--accent) underline underline-offset-4 hover:opacity-80
       </div>
     </section>
 
-    <h2 id="status" class="mt-10 mb-4 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+    <h2 id="status" class="mt-10 mb-4 text-xl font-semibold tracking-tight">
       {{ $t('translations.statusTitle') }}
     </h2>
     <div class="border-default hidden rounded-lg border sm:block">
@@ -126,10 +126,10 @@ const linkClass = 'text-(--accent) underline underline-offset-4 hover:opacity-80
     </ul>
 
     <section id="credits" class="mt-10">
-      <h2 class="mb-2 text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+      <h2 class="mb-2 text-xl font-semibold tracking-tight">
         {{ $t('translations.creditsTitle') }}
       </h2>
-      <p class="mb-4 leading-relaxed text-neutral-700 dark:text-neutral-300">{{ $t('translations.creditsBody') }}</p>
+      <p class="text-toned mb-4 leading-relaxed">{{ $t('translations.creditsBody') }}</p>
       <ul v-if="credits.length" class="grid gap-3 sm:grid-cols-2">
         <TranslationCredit v-for="person in credits" :key="person.github" :person="person" />
       </ul>

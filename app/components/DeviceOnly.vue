@@ -7,7 +7,7 @@ const syncs = computed(() => loggedIn.value && supported.value !== false)
 <template>
   <ClientOnly>
     <span v-if="syncs" class="device-only">
-      <UIcon name="i-lucide-monitor-smartphone" class="size-3.5 shrink-0" aria-hidden="true" />
+      <UIcon name="i-pixelarticons-devices" class="size-3.5 shrink-0" aria-hidden="true" />
       {{ $t('settings.thisDevice') }}
     </span>
   </ClientOnly>

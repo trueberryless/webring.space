@@ -30,7 +30,7 @@ function pathOf(ring: RingView) {
       v-if="access === 'missing'"
       color="neutral"
       variant="subtle"
-      icon="i-lucide-lock"
+      icon="i-pixelarticons-lock"
       :description="$t('ringForm.privateAccess')"
       :actions="[
         {
@@ -43,10 +43,10 @@ function pathOf(ring: RingView) {
     />
     <p v-else-if="failed" class="text-muted text-sm">{{ $t('profile.error') }}</p>
     <RingListSkeleton v-else-if="!rings" :rows="1" />
-    <ul v-else-if="rings.length" class="border-default divide-default divide-y rounded-lg border">
+    <ul v-else-if="rings.length" class="divide-default divide-y border-(length:--edge) border-(--ink)">
       <li v-for="ring in rings" :key="ring.uri">
         <NuxtLink :to="pathOf(ring)" class="group flex items-start gap-3 p-4">
-          <UIcon name="i-lucide-lock" class="text-muted mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          <UIcon name="i-pixelarticons-lock" class="text-muted mt-0.5 size-5 shrink-0" aria-hidden="true" />
           <div class="min-w-0 flex-1">
             <p class="group-hover:text-accent truncate font-medium">{{ ring.name }}</p>
             <p v-if="ring.description" class="text-muted line-clamp-2 text-sm">{{ ring.description }}</p>

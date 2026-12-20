@@ -2,10 +2,12 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["tests/**/*.test.ts", "tests/e2e/**/*.spec.ts", "tests/*/setup.ts"],
   "ignoreDependencies": [
-    "@fontsource-variable/inter",
+    "@fontsource-variable/jetbrains-mono",
+    "@fontsource-variable/pixelify-sans",
+    "@fontsource/press-start-2p",
+    "@iconify-json/pixelarticons",
     "@vueuse/core",
-    "@iconify-json/lucide",
-    "vue-tsc",
-    "vitest-environment-nuxt"
+    "vitest-environment-nuxt",
+    "vue-tsc"
   ]
 }

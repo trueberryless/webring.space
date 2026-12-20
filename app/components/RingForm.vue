@@ -84,7 +84,7 @@ function submit() {
         v-if="privateBlocked"
         color="neutral"
         variant="subtle"
-        icon="i-lucide-lock"
+        icon="i-pixelarticons-lock"
         :description="$t('ringForm.privateAccess')"
         :actions="[
           {

@@ -42,8 +42,12 @@ async function signIn() {
 
 <template>
   <div class="mx-auto max-w-sm space-y-6 py-12">
-    <div class="space-y-2 text-center">
-      <Logo :size="44" class="mx-auto" decorative />
+    <div class="space-y-3 text-center">
+      <Logo :size="64" shadow class="mx-auto" decorative />
+      <p class="kicker text-muted justify-center">
+        <span class="blink text-accent" aria-hidden="true">▶</span>
+        {{ $t('login.kicker') }}
+      </p>
       <h1 class="text-2xl font-bold tracking-tight">{{ $t('login.title') }}</h1>
       <p class="text-muted text-sm">{{ $t('login.subtitle') }}</p>
     </div>
@@ -57,7 +61,7 @@ async function signIn() {
           autocapitalize="none"
           autocorrect="off"
           spellcheck="false"
-          icon="i-lucide-at-sign"
+          icon="i-pixelarticons-at-sign"
           size="lg"
           class="w-full"
           :disabled="loading"
@@ -70,7 +74,7 @@ async function signIn() {
         :description="$t('offline.signIn')"
         color="neutral"
         variant="subtle"
-        icon="i-lucide-cloud-off"
+        icon="i-pixelarticons-cellular-signal-off"
       />
 
       <UAlert
@@ -79,7 +83,7 @@ async function signIn() {
         :description="error"
         color="error"
         variant="subtle"
-        icon="i-lucide-triangle-alert"
+        icon="i-pixelarticons-warning-box"
       />
 
       <UButton
@@ -89,7 +93,7 @@ async function signIn() {
         block
         :loading="loading"
         :disabled="!identifier.trim() || !online"
-        trailing-icon="i-lucide-arrow-right"
+        trailing-icon="i-pixelarticons-arrow-right"
       />
     </form>
 

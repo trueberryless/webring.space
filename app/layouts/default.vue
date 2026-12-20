@@ -3,7 +3,6 @@ import { useI18n } from 'vue-i18n'
 
 const route = useRoute()
 const centered = computed(() => route.meta.centered === true)
-const gutter = computed(() => route.meta.gutter !== false)
 
 const main = ref<HTMLElement | null>(null)
 
@@ -27,7 +26,7 @@ onMounted(() => {
     title: t('settings.deleteAllDone'),
     description: t('settings.deleteAllDoneBody'),
     color: 'success',
-    icon: 'i-lucide-circle-check',
+    icon: 'i-pixelarticons-checkbox-on',
     duration: 10000,
   })
 })
@@ -35,9 +34,10 @@ onMounted(() => {
 
 <template>
   <div
-    class="bg-default isolate flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-neutral-900 dark:text-neutral-100"
+    class="isolate flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-(--ink)"
   >
     <a href="#main-content" class="skip-link" @click="skipToContent">{{ $t('a11y.skipToContent') }}</a>
+    <AppBackdrop />
     <AppHeader />
     <InstallBanner />
     <TranslationBanner />
@@ -46,14 +46,15 @@ onMounted(() => {
       id="main-content"
       ref="main"
       tabindex="-1"
-      class="flex flex-1 flex-col px-(--page-pad) pt-6 pb-[calc(var(--bottom-nav-height)+1.5rem)] focus:outline-none md:pb-12"
+      class="flex flex-1 flex-col px-(--page-pad) pt-6 pb-[calc(var(--bottom-nav-height)+1.75rem)] focus:outline-none md:pt-10 md:pb-4"
     >
-      <div class="page-content" :class="{ 'my-auto': centered, 'page-gutter': gutter }">
+      <div class="page-content screen" :class="{ 'my-auto': centered }">
         <slot />
       </div>
     </main>
 
     <AppFooter />
     <AppBottomNav />
+    <CoinRain />
   </div>
 </template>

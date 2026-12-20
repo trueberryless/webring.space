@@ -47,20 +47,20 @@ const snippet = computed(() =>
       class="border-default flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-lg border p-4 text-sm"
     >
       <span class="text-accent">← {{ $t('widget.prev') }}</span>
-      <span class="font-medium">{{ ring.name }}</span>
+      <span class="font-pixel font-semibold">{{ ring.name }}</span>
       <span class="text-accent">{{ $t('widget.random') }}</span>
       <span class="text-accent">{{ $t('widget.next') }} →</span>
     </div>
     <div class="relative">
       <pre
-        class="border-default bg-muted overflow-x-auto rounded-lg border p-4 pe-14 text-xs leading-5"
+        class="border-default bg-muted overflow-x-auto rounded-lg border p-4 pe-16 text-xs leading-5"
       ><code>{{ snippet }}</code></pre>
       <UButton
-        class="absolute end-3 top-[13px]"
+        class="absolute end-3 top-[11px]"
         color="neutral"
         variant="ghost"
         size="sm"
-        :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+        :icon="copied ? 'i-pixelarticons-check' : 'i-pixelarticons-copy'"
         :aria-label="copied ? $t('widget.copied') : $t('widget.copy')"
         @click="copy(snippet)"
       />

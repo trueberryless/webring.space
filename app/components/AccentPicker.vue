@@ -19,7 +19,7 @@ const model = defineModel<string>({ required: true })
       <label
         class="border-accented ring-offset-bg grid size-8 cursor-pointer place-items-center rounded-full border ring-offset-2 focus-within:ring-2 focus-within:ring-(--ui-text-highlighted)"
       >
-        <UIcon name="i-lucide-pipette" class="text-muted size-4" aria-hidden="true" />
+        <UIcon name="i-pixelarticons-pipette" class="text-muted size-4" aria-hidden="true" />
         <input v-model="model" type="color" class="sr-only" :aria-label="$t('settings.customColor')" />
       </label>
     </div>

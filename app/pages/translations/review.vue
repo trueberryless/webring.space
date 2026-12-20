@@ -363,22 +363,22 @@ async function send(approve: boolean) {
 <template>
   <div class="max-w-5xl py-8">
     <NuxtLink to="/translations" class="text-muted mb-4 inline-flex items-center gap-1 text-sm hover:underline">
-      <UIcon name="i-lucide-arrow-left" class="size-4 rtl:rotate-180" aria-hidden="true" />
+      <UIcon name="i-pixelarticons-arrow-left" class="size-4 rtl:rotate-180" aria-hidden="true" />
       {{ $t('translations.title') }}
     </NuxtLink>
-    <h1 class="mb-4 text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight">
       {{ $t('translations.review.title') }}
     </h1>
-    <p class="mb-4 max-w-3xl leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <p class="text-toned mb-4 max-w-3xl leading-relaxed">
       {{ $t('translations.review.intro') }}
     </p>
     <ul class="text-muted mb-6 max-w-3xl space-y-1.5 text-sm">
       <li class="flex items-start gap-2">
-        <UIcon name="i-lucide-github" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <UIcon name="i-pixelarticons-github" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         {{ $t('translations.review.account') }}
       </li>
       <li class="flex items-start gap-2">
-        <UIcon name="i-lucide-save" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <UIcon name="i-pixelarticons-save" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         {{ $t('translations.review.saved') }}
       </li>
     </ul>
@@ -401,7 +401,7 @@ async function send(approve: boolean) {
     <ClientOnly>
       <p v-if="!language" class="text-muted">{{ $t('translations.review.chooseLanguage') }}</p>
       <div v-else-if="loading || !scope" class="text-muted flex items-center gap-2">
-        <UIcon name="i-lucide-loader-circle" class="size-4 animate-spin" aria-hidden="true" />
+        <UIcon name="i-pixelarticons-loader" class="size-4 animate-spin" aria-hidden="true" />
       </div>
       <template v-else-if="loaded">
         <UAlert
@@ -410,7 +410,9 @@ async function send(approve: boolean) {
           :color="sent.submission.value.state || sent.submission.value.manual ? 'success' : 'primary'"
           variant="subtle"
           :icon="
-            sent.submission.value.state || sent.submission.value.manual ? 'i-lucide-circle-check' : 'i-lucide-send'
+            sent.submission.value.state || sent.submission.value.manual
+              ? 'i-pixelarticons-checkbox-on'
+              : 'i-pixelarticons-send'
           "
           :title="sent.title.value"
           :actions="[
@@ -424,7 +426,7 @@ async function send(approve: boolean) {
         />
         <div v-if="hasChecks" class="mb-6 space-y-3">
           <p v-if="pending.size === 0" class="text-success flex items-center gap-2 text-sm">
-            <UIcon name="i-lucide-badge-check" class="size-4 shrink-0" aria-hidden="true" />
+            <UIcon name="i-pixelarticons-shield" class="size-4 shrink-0" aria-hidden="true" />
             {{ $t('translations.review.upToDate') }}
           </p>
           <div class="flex flex-wrap gap-2">
@@ -473,7 +475,7 @@ async function send(approve: boolean) {
             <header class="flex flex-wrap items-center gap-3 px-4 py-3">
               <UIcon
                 v-if="progress.confirmed.includes(section.id)"
-                name="i-lucide-circle-check"
+                name="i-pixelarticons-checkbox-on"
                 class="text-success size-5 shrink-0"
                 aria-hidden="true"
               />
@@ -525,7 +527,7 @@ async function send(approve: boolean) {
                       />
                       <UButton
                         v-if="progress.edits[row.key] !== undefined"
-                        icon="i-lucide-undo-2"
+                        icon="i-pixelarticons-undo"
                         color="neutral"
                         variant="ghost"
                         size="sm"
@@ -545,7 +547,7 @@ async function send(approve: boolean) {
                         ? $t('translations.review.keepReading', { seconds: remainingSeconds(section) })
                         : $t('translations.review.confirm')
                     "
-                    icon="i-lucide-check"
+                    icon="i-pixelarticons-check"
                     :disabled="remainingSeconds(section) > 0"
                     @click="confirm(section)"
                   />
@@ -578,13 +580,13 @@ async function send(approve: boolean) {
           />
           <div class="flex flex-wrap gap-2">
             <UButton
-              icon="i-lucide-badge-check"
+              icon="i-pixelarticons-shield"
               :label="$t('translations.review.approve')"
               :disabled="!allConfirmed || !fluency || hasErrors || !commit"
               @click="send(true)"
             />
             <UButton
-              icon="i-lucide-send"
+              icon="i-pixelarticons-send"
               :label="$t('translations.review.sendChanges')"
               color="neutral"
               variant="subtle"

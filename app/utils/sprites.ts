@@ -1,0 +1,208 @@
+export const SPRITES = {
+  logo: [
+    '..kkkkkkkkkkkk..',
+    '.kaaaaaaaaaaaak.',
+    'kaaaaaawwaaaaaak',
+    'kaaaaaawwaaaaaak',
+    'kaaawwaaaawwaaak',
+    'kaaawaaaaaawaaak',
+    'kaawaaaaaaaawaak',
+    'kaawaaaaaaaawaak',
+    'kaaaaaaaaaaaaaak',
+    'kaawwaaaaaawwaak',
+    'kaawwaaaaaawwaak',
+    'kaaaaaaaaaaaaaak',
+    'kaaaaawwwwaaaaak',
+    'kaaaaaaaaaaaaaak',
+    '.kaaaaaaaaaaaak.',
+    '..kkkkkkkkkkkk..',
+  ],
+  controller: [
+    '...kkkkkkkkkk...',
+    '..kwbbbbbbbbbk..',
+    '.kbbkbbbbbbbbbk.',
+    'kbbkkkbssbbbpbbk',
+    'kbbbkbbbbbybbbbk',
+    'kbbbbbbbbbbbbbbk',
+    'kbbbbkkkkkkbbbbk',
+    '.kbbbk....kbbbk.',
+    '..kkk......kkk..',
+  ],
+  coin: ['..kkkk..', '.kyyyyk.', 'kyywyyok', 'kywyyyok', 'kyyyyyok', 'kyyyyook', '.kooook.', '..kkkk..'],
+  heart: ['.kk.kk.', 'kwpkppk', 'kpppppk', 'kpppppk', '.kpppk.', '..kpk..', '...k...'],
+  star: [
+    '....k....',
+    '...kyk...',
+    'kkkyyykkk',
+    'kywyyyyyk',
+    '.kyyyyyk.',
+    '..kyyyk..',
+    '.kyykyyk.',
+    '.kyk.kyk.',
+    '.kk...kk.',
+  ],
+  smileCloud: [
+    '.....kkkk.......',
+    '...kkwwwwkkkk...',
+    '..kwwwwwwwwwwk..',
+    '.kwwkwwwwwwkwwk.',
+    'kwwwkwwwwwwkwwwk',
+    'kwwwwwwwwwwwwwwk',
+    'kwpkwwwwwwwwkpwk',
+    'kwwwkkkkkkkkwwwk',
+    '.kwwwwwwwwwwwwk.',
+    '..kkkkkkkkkkkk..',
+  ],
+  note: [
+    '....kk...',
+    '....kvk..',
+    '....kvvk.',
+    '....kvkvk',
+    '....kvk.k',
+    '....kvk..',
+    '....kvk..',
+    '.kkkkvk..',
+    'kvvvvvk..',
+    'kvwvvvk..',
+    '.kkkkk...',
+  ],
+  buddy: [
+    '....kkkk....',
+    '..kkbbbbkk..',
+    '.kbbbbbbbbk.',
+    'kbbwwbbwwbbk',
+    'kbbwkbbwkbbk',
+    'kbbbbbbbbbbk',
+    'kbpbbbbbbpbk',
+    'kbbbbkkbbbbk',
+    '.kbbbbbbbbk.',
+    '..kkbbbbkk..',
+    '..kk....kk..',
+  ],
+  flower: ['.kk.kk.', 'kppkppk', '.kpypk.', 'kppkppk', '.kkgkk.', '..kgk..', '.kggk..', '..kgk..', '..kkk..'],
+  butterfly: [
+    '.kk.....kk.',
+    'kppk.k.kppk',
+    'kpppkkkpppk',
+    'kpwppkppwpk',
+    '.kpppkpppk.',
+    '..kkpkpkk..',
+    '.kyykkkyyk.',
+    'kyyyk.kyyyk',
+    '.kkk...kkk.',
+  ],
+  ufo: [
+    '.....kkk.....',
+    '....kcwck....',
+    '..kkkkkkkkk..',
+    '.kvvvvvvvvvk.',
+    'kvvyvvyvvyvvk',
+    '.kkkkkkkkkkk.',
+    '...k.....k...',
+  ],
+  rainbow: [
+    '....pppppp....',
+    '..ppoooooopp..',
+    '.pooyyyyyyoop.',
+    'pooyyggggyyoop',
+    'poyyg....gyyop',
+    'poyg......gyop',
+    'poyg......gyop',
+  ],
+  tree: [
+    '...kkk...',
+    '.kkbbbkk.',
+    'kbbbbbbbk',
+    'kbsbbbpbk',
+    'kbbbbbsbk',
+    '.kbbsbbk.',
+    '..kkokk..',
+    '...kok...',
+    '...kok...',
+    '..kkokk..',
+  ],
+  sun: [
+    '.....o.....',
+    '.o..kkk..o.',
+    '...kyyyk...',
+    '..kyyyyyk..',
+    '.kykyyykyk.',
+    'okyyyyyyyko',
+    '.kypyyypyk.',
+    '..kykkkyk..',
+    '...kyyyk...',
+    '.o..kkk..o.',
+    '.....o.....',
+  ],
+  cat: [
+    '.k.......k.',
+    'kbk.....kbk',
+    'kbbkkkkkbbk',
+    'kbbbbbbbbbk',
+    'kbwkbbbwkbk',
+    'kbpbbpbbpbk',
+    'kbbbkbkbbbk',
+    '.kbbbbbbbk.',
+    '.kbbbbbbbk.',
+    '.kbbkkkbbk.',
+    '.kkk...kkk.',
+  ],
+} as const satisfies Record<string, readonly string[]>
+
+export type SpriteName = keyof typeof SPRITES
+
+const SPRITE_INK = '#1b1035'
+
+export function spritePalette(body = 'var(--cyan)'): Record<string, string> {
+  return {
+    a: 'var(--accent)',
+    b: body,
+    c: 'var(--cyan)',
+    g: 'var(--green)',
+    k: SPRITE_INK,
+    o: 'var(--orange)',
+    p: 'var(--pink)',
+    s: `color-mix(in srgb, ${body} 60%, ${SPRITE_INK})`,
+    v: 'var(--violet)',
+    w: '#ffffff',
+    y: 'var(--yellow)',
+  }
+}
+
+export function spriteToPaths(rows: readonly string[], palette: Record<string, string>): SpritePath[] {
+  const paths = new Map<string, string>()
+
+  for (const [y, row] of rows.entries()) {
+    let x = 0
+    while (x < row.length) {
+      const char = row[x]!
+      let end = x + 1
+      while (row[end] === char) end++
+      const fill = palette[char]
+      if (fill) paths.set(fill, `${paths.get(fill) ?? ''}M${x} ${y}h${end - x}v1h${x - end}z`)
+      x = end
+    }
+  }
+
+  return [...paths].map(([fill, d]) => ({ d, fill }))
+}
+
+export function spriteToTilePaths(rows: readonly string[], palette: Record<string, string>, gap = 1 / 6): SpritePath[] {
+  const paths = new Map<string, string>()
+  const face = 1 - gap
+
+  for (const [y, row] of rows.entries()) {
+    for (const [x, char] of [...row].entries()) {
+      const fill = palette[char]
+      if (!fill) continue
+      paths.set(fill, `${paths.get(fill) ?? ''}M${x + gap} ${y + gap}h${face}v${face}h${-face}z`)
+    }
+  }
+
+  return [...paths].map(([fill, d]) => ({ fill, d }))
+}
+
+export interface SpritePath {
+  d: string
+  fill: string
+}

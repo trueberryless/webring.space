@@ -26,7 +26,7 @@ watchEffect(() => {
           <UButton
             color="neutral"
             variant="subtle"
-            icon="i-lucide-log-out"
+            icon="i-pixelarticons-logout"
             :label="$t('common.signOut')"
             @click="signOut"
           />

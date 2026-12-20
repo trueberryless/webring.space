@@ -52,7 +52,12 @@ export default defineNuxtPlugin((nuxtApp) => {
       safeRemove(SIGNIN_RETRY_KEY)
       history.replaceState(null, '', window.location.pathname)
       const t = nuxtApp.vueApp.config.globalProperties.$t as (key: string) => string
-      toast.add({ id: 'private-access', title: t('private.accessFailed'), icon: 'i-lucide-lock', color: 'warning' })
+      toast.add({
+        id: 'private-access',
+        title: t('private.accessFailed'),
+        icon: 'i-pixelarticons-lock',
+        color: 'warning',
+      })
       return { ...(await restoreSession(client, did)), state: 'private' }
     }
   }
@@ -164,7 +169,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     toast.add({
       id: 'session-expired',
       title: t('login.expired'),
-      icon: 'i-lucide-log-in',
+      icon: 'i-pixelarticons-login',
       color: 'warning',
       actions: [{ label: t('common.signIn'), onClick: () => void router.push('/login') }],
     })

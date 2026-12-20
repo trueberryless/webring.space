@@ -15,9 +15,9 @@ const { t } = useI18n()
 const waiting = computed(() => ['searching', 'notFound', 'unreachable'].includes(props.status))
 
 const tone = computed(() => {
-  if (waiting.value) return { color: 'text-primary', icon: 'i-lucide-external-link' }
-  if (props.status === 'closed') return { color: 'text-muted', icon: 'i-lucide-circle-slash' }
-  return { color: 'text-success', icon: 'i-lucide-circle-check' }
+  if (waiting.value) return { color: 'text-primary', icon: 'i-pixelarticons-external-link' }
+  if (props.status === 'closed') return { color: 'text-muted', icon: 'i-pixelarticons-cancel' }
+  return { color: 'text-success', icon: 'i-pixelarticons-checkbox-on' }
 })
 
 const body = computed(() => {
@@ -70,7 +70,7 @@ function openAgain() {
       <ol class="mt-4 space-y-3">
         <li v-for="(step, i) in steps" :key="i" class="flex items-start gap-3 text-sm leading-relaxed">
           <span
-            class="border-default flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums"
+            class="border-default flex size-6 shrink-0 items-center justify-center border text-xs font-semibold tabular-nums"
             aria-hidden="true"
           >
             {{ i + 1 }}
@@ -80,7 +80,7 @@ function openAgain() {
       </ol>
       <p class="text-muted mt-4 flex items-start gap-2 text-sm">
         <UIcon
-          :name="status === 'unreachable' ? 'i-lucide-cloud-off' : 'i-lucide-loader-circle'"
+          :name="status === 'unreachable' ? 'i-pixelarticons-cellular-signal-off' : 'i-pixelarticons-loader'"
           class="mt-0.5 size-4 shrink-0"
           :class="status === 'unreachable' ? '' : 'animate-spin'"
           aria-hidden="true"
@@ -95,7 +95,7 @@ function openAgain() {
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
         <UButton
-          icon="i-lucide-external-link"
+          icon="i-pixelarticons-external-link"
           :label="$t('translations.review.sent.openAgain')"
           color="neutral"
           variant="subtle"
@@ -103,7 +103,7 @@ function openAgain() {
         />
         <UButton
           v-if="submission.review"
-          :icon="copiedAgain ? 'i-lucide-clipboard-check' : 'i-lucide-clipboard'"
+          :icon="copiedAgain ? 'i-pixelarticons-clipboard-note' : 'i-pixelarticons-clipboard'"
           :label="$t('translations.review.sent.copyAgain')"
           color="neutral"
           variant="subtle"
@@ -111,7 +111,7 @@ function openAgain() {
         />
         <UButton
           v-if="status !== 'searching'"
-          icon="i-lucide-check"
+          icon="i-pixelarticons-check"
           :label="$t('translations.review.sent.markCreated')"
           color="neutral"
           variant="subtle"
@@ -127,13 +127,13 @@ function openAgain() {
     </template>
 
     <template v-else>
-      <p class="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{{ body }}</p>
+      <p class="text-toned mt-2 text-sm leading-relaxed">{{ body }}</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <UButton
           v-if="submission.issueUrl"
           :to="submission.issueUrl"
           target="_blank"
-          icon="i-lucide-github"
+          icon="i-pixelarticons-github"
           :label="$t('translations.review.sent.view')"
           color="neutral"
           variant="subtle"

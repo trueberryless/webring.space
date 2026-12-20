@@ -25,9 +25,9 @@ describe('useSpacesSupport', () => {
 
 describe('useLocale', () => {
   it('lists locales and switches the interface language', async () => {
-    LOCALES.push({ code: 'ar', name: 'العربية', englishName: 'Arabic', dir: 'rtl' })
     const { current, dir, setLocale, applyLocale, locales } = await inSetup(() => useLocale())
-    expect(locales.map((l) => l.code)).toEqual(['en', 'ar'])
+    expect(locales.map((l) => l.code)).toEqual(LOCALES.map((l) => l.code))
+    expect(locales).toHaveLength(40)
     expect(current.value).toBe('en')
     await applyLocale('ar')
     expect(current.value).toBe('ar')
@@ -38,7 +38,6 @@ describe('useLocale', () => {
     expect(current.value).toBe('ar')
     setLocale('en')
     await vi.waitFor(() => expect(current.value).toBe('en'))
-    LOCALES.splice(1)
   })
 })
 

@@ -55,7 +55,7 @@ async function run(action: (view: RingView) => Promise<unknown>, done?: string) 
   busy.value = true
   try {
     await action(view)
-    if (done) toast.add({ title: done, color: 'success', icon: 'i-lucide-circle-check' })
+    if (done) toast.add({ title: done, color: 'success', icon: 'i-pixelarticons-checkbox-on' })
     await load()
   } catch (err) {
     toast.add({ title: t('common.saveFailed'), description: String(err), color: 'error' })
@@ -127,7 +127,7 @@ function removeMember(did: string) {
       <div v-if="access === 'missing'" class="space-y-4 py-12 text-center">
         <h1 class="text-2xl font-bold tracking-tight">{{ $t('private.title') }}</h1>
         <p class="text-muted text-sm">{{ $t('ringForm.privateAccess') }}</p>
-        <UButton :label="$t('ringForm.allowPrivate')" icon="i-lucide-lock" @click="requestPrivateAccess()" />
+        <UButton :label="$t('ringForm.allowPrivate')" icon="i-pixelarticons-lock" @click="requestPrivateAccess()" />
       </div>
 
       <RingSkeleton v-else-if="status === 'loading'" />
@@ -167,16 +167,21 @@ function removeMember(did: string) {
           </div>
           <p class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span class="inline-flex items-center gap-1">
-              <UIcon name="i-lucide-lock" class="size-4" aria-hidden="true" />
+              <UIcon name="i-pixelarticons-lock" class="size-4" aria-hidden="true" />
               {{ $t('private.badge') }}
             </span>
             <span>{{ $t('ring.sites', ring.members.length) }}</span>
           </p>
           <div class="flex flex-wrap gap-2">
-            <UButton v-if="!mySite && !adding" icon="i-lucide-plus" :label="$t('join.button')" @click="adding = true" />
+            <UButton
+              v-if="!mySite && !adding"
+              icon="i-pixelarticons-plus"
+              :label="$t('join.button')"
+              @click="adding = true"
+            />
             <template v-if="isOwner">
               <UButton
-                icon="i-lucide-pencil"
+                icon="i-pixelarticons-pencil"
                 color="neutral"
                 variant="subtle"
                 :label="$t('ring.edit')"
@@ -189,7 +194,7 @@ function removeMember(did: string) {
                 :disabled="busy"
                 @confirm="deleteRing"
               >
-                <UButton icon="i-lucide-trash-2" color="error" variant="subtle" :label="$t('ring.delete')" />
+                <UButton icon="i-pixelarticons-trash" color="error" variant="subtle" :label="$t('ring.delete')" />
               </ConfirmPopover>
             </template>
             <ConfirmPopover
@@ -199,7 +204,7 @@ function removeMember(did: string) {
               :disabled="busy"
               @confirm="leaveRing"
             >
-              <UButton icon="i-lucide-log-out" color="neutral" variant="subtle" :label="$t('private.leave')" />
+              <UButton icon="i-pixelarticons-logout" color="neutral" variant="subtle" :label="$t('private.leave')" />
             </ConfirmPopover>
           </div>
         </section>
@@ -225,7 +230,7 @@ function removeMember(did: string) {
             <p v-else class="text-muted text-sm">{{ $t('private.linksUnavailable') }}</p>
             <div class="flex flex-wrap gap-2">
               <UButton
-                icon="i-lucide-pencil"
+                icon="i-pixelarticons-pencil"
                 color="neutral"
                 variant="subtle"
                 :label="$t('join.edit')"
@@ -237,7 +242,12 @@ function removeMember(did: string) {
                 :disabled="busy"
                 @confirm="removeSite"
               >
-                <UButton icon="i-lucide-trash-2" color="error" variant="subtle" :label="$t('private.removeSite')" />
+                <UButton
+                  icon="i-pixelarticons-trash"
+                  color="error"
+                  variant="subtle"
+                  :label="$t('private.removeSite')"
+                />
               </ConfirmPopover>
             </div>
           </template>
@@ -258,7 +268,7 @@ function removeMember(did: string) {
             <UInput
               v-model="invitee"
               class="min-w-0 flex-1"
-              icon="i-lucide-at-sign"
+              icon="i-pixelarticons-at-sign"
               autocapitalize="none"
               autocomplete="off"
               spellcheck="false"
@@ -267,7 +277,7 @@ function removeMember(did: string) {
             />
             <UButton type="submit" :label="$t('private.invite')" :disabled="busy || !invitee.trim()" />
           </form>
-          <ul v-if="members.length" class="border-default divide-default divide-y rounded-lg border">
+          <ul v-if="members.length" class="divide-default divide-y border-(length:--edge) border-(--ink)">
             <li v-for="member in members" :key="member.did" class="flex items-center justify-between gap-3 p-4">
               <NuxtLink :to="`/u/${member.did}`" class="hover:text-accent truncate text-sm">{{ member.did }}</NuxtLink>
               <ConfirmPopover
@@ -279,7 +289,7 @@ function removeMember(did: string) {
                   size="sm"
                   color="neutral"
                   variant="ghost"
-                  icon="i-lucide-user-x"
+                  icon="i-pixelarticons-user-x"
                   :aria-label="$t('members.removeNamed', { title: member.did })"
                 />
               </ConfirmPopover>

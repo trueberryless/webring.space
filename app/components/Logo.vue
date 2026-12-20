@@ -1,32 +1,33 @@
 <script setup lang="ts">
-const { size = 28, decorative = false } = defineProps<{ size?: number | string; decorative?: boolean }>()
-const mask = useId()
+const {
+  size = 28,
+  decorative = false,
+  shadow = false,
+} = defineProps<{ size?: number | string; decorative?: boolean; shadow?: boolean }>()
+
+const GRID = SPRITES.logo.length
+const paths = spriteToPaths(SPRITES.logo, { ...spritePalette(), w: 'var(--accent-contrast)' })
+const silhouette = spriteToPaths(SPRITES.logo, { a: 'var(--ink)', k: 'var(--ink)', w: 'var(--ink)' })
+
+const extent = computed(() => (shadow ? GRID + 1 : GRID))
+const pixels = computed(() => (Number(size) / GRID) * extent.value)
 </script>
 
 <template>
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 320 320"
-    fill="none"
-    :width="size"
-    :height="size"
+    :viewBox="`0 0 ${extent} ${extent}`"
+    :width="pixels"
+    :height="pixels"
+    shape-rendering="crispEdges"
     :role="decorative ? undefined : 'img'"
     :aria-label="decorative ? undefined : 'webring.space'"
     :aria-hidden="decorative ? 'true' : undefined"
     focusable="false"
   >
-    <defs>
-      <mask :id="mask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="320">
-        <rect width="320" height="320" fill="#fff" />
-        <circle cx="160" cy="88" r="38" fill="#000" />
-        <circle cx="222.4" cy="196" r="38" fill="#000" />
-        <circle cx="97.6" cy="196" r="38" fill="#000" />
-      </mask>
-    </defs>
-    <rect x="24" y="24" width="272" height="272" rx="76" fill="var(--accent)" />
-    <circle cx="160" cy="160" r="72" stroke="var(--accent-contrast)" stroke-width="24" :mask="`url(#${mask})`" />
-    <circle cx="160" cy="88" r="26" fill="var(--accent-contrast)" />
-    <circle cx="222.4" cy="196" r="26" fill="var(--accent-contrast)" />
-    <circle cx="97.6" cy="196" r="26" fill="var(--accent-contrast)" />
+    <g v-if="shadow" transform="translate(1 1)">
+      <path v-for="path in silhouette" :key="path.fill" :d="path.d" :fill="path.fill" />
+    </g>
+    <path v-for="path in paths" :key="path.fill" :d="path.d" :fill="path.fill" />
   </svg>
 </template>
