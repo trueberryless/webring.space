@@ -1,6 +1,7 @@
 # webring.space
 
 [![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/e64d7b56-ae82-44ad-9367-f4ac67c090f2/deploy-status)](https://app.netlify.com/projects/webring-space/deploys)
 
 webring.space lets anyone with an atmosphere account start a webring or put their website into one. A webring is a circle of personal websites that link to each other, so visitors can hop from one site to the next. Every ring, every site in it and every decision of a ring's owner is a record in the account of the person who made it, built on [ATproto](https://atproto.com). Private rings live in [atproto spaces](https://atproto.com/guides/spaces) that only their members can read. There is no database: webring.space reads those records from the network and turns them into ring pages and prev/next links. Try it at [webring.space](https://webring.space).
 
