@@ -22,6 +22,14 @@ test('phones get a bottom navigation instead of the footer', async ({ page }) =>
   await expect(page.getByRole('contentinfo')).toBeHidden()
 })
 
+test('signed out, the my webrings tab opens sign in and stays highlighted', async ({ page }) => {
+  await page.goto('/')
+  const tab = page.locator('[data-bottom-nav]').getByRole('link', { name: 'My webrings' })
+  await tab.click()
+  await expect(page).toHaveURL(/\/login\?redirect=(%2F|\/)me$/)
+  await expect(tab).toHaveAttribute('aria-current', 'page')
+})
+
 test('a ring page fits a phone', async ({ page }) => {
   await page.goto('/login')
   await page.locator('[data-bottom-nav]').getByRole('link', { name: 'Explore' }).click()
