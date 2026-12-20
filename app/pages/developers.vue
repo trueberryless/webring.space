@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { REPO_URL } from '~~/shared/translations'
 
 const { t } = useI18n()
-useHead(() => ({ title: `${t('developers.title')} | webring.space` }))
+useHead(() => ({ title: `${t('developers.title')} · webring.space` }))
 
 const links = computed(() => [
   { path: '/go/{owner}/{ring}/next', description: t('developers.next') },

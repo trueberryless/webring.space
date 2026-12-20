@@ -4,7 +4,7 @@ import { REPO_URL, SOURCE_LANGUAGE } from '~~/shared/translations'
 
 const { t, te } = useI18n()
 const { current } = useLocale()
-useHead(() => ({ title: `${t('translations.title')} | webring.space` }))
+useHead(() => ({ title: `${t('translations.title')} · webring.space` }))
 
 function languageName(code: string): string {
   return LOCALES.find((l) => l.code === code)?.name ?? (te(`languages.${code}`) ? t(`languages.${code}`) : code)

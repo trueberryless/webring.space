@@ -31,7 +31,7 @@ const route = useRoute()
 const router = useRouter()
 const { current } = useLocale()
 const commit = useRuntimeConfig().public.commit as string
-useHead(() => ({ title: `${t('translations.review.title')} | webring.space` }))
+useHead(() => ({ title: `${t('translations.review.title')} · webring.space` }))
 
 function languageName(code: string): string {
   return LOCALES.find((l) => l.code === code)?.name ?? (te(`languages.${code}`) ? t(`languages.${code}`) : code)

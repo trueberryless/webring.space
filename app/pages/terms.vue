@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 const user = useAuthUser()
 const { t } = useI18n()
-useHead(() => ({ title: `${t('terms.title')} | webring.space` }))
+useHead(() => ({ title: `${t('terms.title')} · webring.space` }))
 
 const recordsUrl = computed(() => (user.value ? `https://pdsls.dev/at/${user.value.did}` : 'https://pdsls.dev'))
 </script>

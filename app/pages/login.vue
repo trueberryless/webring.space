@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 definePageMeta({ centered: true })
 const { t } = useI18n()
-useHead(() => ({ title: `${t('login.title')} · webring.space` }))
+useHead(() => ({ title: `${t('common.signIn')} · webring.space` }))
 
 const route = useRoute()
 const user = useAuthUser()
