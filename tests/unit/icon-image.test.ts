@@ -3,6 +3,7 @@ import {
   ARCADE_PALETTE,
   MAX_ZOOM,
   MIN_ZOOM,
+  PICTURE_BACKGROUNDS,
   checkUpload,
   getSvgSize,
   getSvgViewBox,
@@ -16,6 +17,15 @@ import {
   quantize,
   zoomCrop,
 } from '~/utils/icon-image'
+
+describe('PICTURE_BACKGROUNDS', () => {
+  it('keeps every background apart from the tile border and shadow', () => {
+    const ink = luminanceOf('#1b1035')
+    for (const [name, hex] of Object.entries(PICTURE_BACKGROUNDS)) {
+      expect((luminanceOf(hex) + 0.05) / (ink + 0.05), name).toBeGreaterThanOrEqual(1.4)
+    }
+  })
+})
 
 describe('checkUpload', () => {
   it('accepts pictures up to 20 MB', () => {
@@ -141,3 +151,11 @@ describe('lumaOf', () => {
     ])
   })
 })
+
+function luminanceOf(hex: string) {
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((start) => {
+    const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}

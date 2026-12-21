@@ -12,7 +12,7 @@ export const PICTURE_BACKGROUNDS = {
   orange: '#ff8c42',
   violet: '#a27bff',
   white: '#ffffff',
-  dark: '#1b1035',
+  dark: '#352a6e',
 } as const
 
 export const ARCADE_PALETTE: readonly Rgb[] = [
