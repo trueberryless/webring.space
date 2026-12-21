@@ -73,6 +73,14 @@ test('menus open right to left in a right-to-left language', async ({ page, cont
   await expect(page.getByRole('menu')).toHaveAttribute('dir', 'rtl')
 })
 
+test('code reads left to right inside right-to-left text', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'webring-locale', value: 'ar', url: String(baseURL) }])
+  await page.goto('/developers')
+  const code = page.getByText('GET /api/rings', { exact: true })
+  await expect(code).toHaveCSS('direction', 'ltr')
+  await expect(code).toHaveCSS('unicode-bidi', 'isolate')
+})
+
 test('the home page comes in the language of each visitor', async ({ request }) => {
   await request.get('/')
   const response = await request.get('/', { headers: { cookie: 'webring-locale=de' } })

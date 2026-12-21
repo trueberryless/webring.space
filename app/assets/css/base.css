@@ -50,6 +50,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+code,
+kbd,
+pre,
+samp {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 ::selection {
   background-color: var(--yellow);
   color: #1b1035;
