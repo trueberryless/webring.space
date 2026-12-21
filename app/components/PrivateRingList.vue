@@ -50,9 +50,9 @@ function pathOf(ring: RingView) {
           <div class="min-w-0 flex-1">
             <p class="group-hover:text-accent flex items-center gap-1.5 truncate font-medium">
               <UIcon name="i-pixelarticons-lock" class="text-muted size-4 shrink-0" aria-hidden="true" />
-              {{ ring.name }}
+              <span class="truncate" dir="auto">{{ ring.name }}</span>
             </p>
-            <p v-if="ring.description" class="text-muted line-clamp-2 text-sm">{{ ring.description }}</p>
+            <p v-if="ring.description" class="text-muted line-clamp-2 text-sm" dir="auto">{{ ring.description }}</p>
           </div>
           <span class="text-muted shrink-0 text-sm leading-6 tabular-nums">{{
             $t('ring.sites', ring.members.length)

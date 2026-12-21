@@ -214,15 +214,15 @@ const notFound = computed(() => error.value?.statusCode === 404)
             size="lg"
           />
           <div class="min-w-0 space-y-2">
-            <h1 class="text-3xl text-balance sm:text-4xl">{{ ring.name }}</h1>
-            <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
+            <h1 class="text-3xl text-balance sm:text-4xl" dir="auto">{{ ring.name }}</h1>
+            <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line" dir="auto">
               {{ ring.description }}
             </p>
           </div>
         </div>
         <p class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           <NuxtLink :to="`/u/${ring.handle ?? ring.did}`" class="hover:text-accent">
-            {{ $t('ring.byline', { handle: ring.handle ?? ring.did }) }}
+            {{ $t('ring.byline', { handle: isolate(ring.handle ?? ring.did) }) }}
           </NuxtLink>
           <span>{{ $t('ring.sites', ring.members.length) }}</span>
           <span>{{ ring.joinPolicy === 'approval' ? $t('ring.approvalBadge') : $t('ring.openBadge') }}</span>

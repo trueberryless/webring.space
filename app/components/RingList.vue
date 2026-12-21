@@ -17,10 +17,12 @@ const { rings } = defineProps<{ rings: readonly RingSummary[] }>()
           class="level-tile"
         />
         <div class="min-w-0 flex-1">
-          <p class="font-pixel group-hover:text-accent truncate text-lg leading-6 font-semibold">{{ ring.name }}</p>
-          <p v-if="ring.description" class="text-muted line-clamp-2 text-sm">{{ ring.description }}</p>
+          <p class="font-pixel group-hover:text-accent truncate text-lg leading-6 font-semibold" dir="auto">
+            {{ ring.name }}
+          </p>
+          <p v-if="ring.description" class="text-muted line-clamp-2 text-sm" dir="auto">{{ ring.description }}</p>
           <p class="text-muted mt-1 text-xs">
-            {{ $t('ring.byline', { handle: ring.handle ?? ring.did }) }}
+            {{ $t('ring.byline', { handle: isolate(ring.handle ?? ring.did) }) }}
           </p>
         </div>
         <span class="font-pixel text-muted shrink-0 text-sm leading-6 tabular-nums">

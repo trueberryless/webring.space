@@ -8,6 +8,7 @@ import {
   applyLocaleGlobally,
   bindI18n,
   DEFAULT_LOCALE,
+  isolate,
   isSupportedLocale,
   langAttr,
   LOCALES,
@@ -107,3 +108,9 @@ function keysOf(messages: Record<string, unknown>, prefix = ''): string[] {
     )
     .sort()
 }
+
+describe('isolate', () => {
+  it('wraps text in first strong isolate marks so it keeps its own direction', () => {
+    expect(isolate('@alice.test')).toBe('\u2068@alice.test\u2069')
+  })
+})

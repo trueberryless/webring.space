@@ -7,7 +7,9 @@ useHead(() => ({ title: `@${actor.value} · webring.space` }))
 
 <template>
   <div class="w-full space-y-10">
-    <h1 class="truncate text-2xl font-bold tracking-tight">@{{ actor }}</h1>
+    <h1 class="truncate text-2xl font-bold tracking-tight">
+      <bdi>@{{ actor }}</bdi>
+    </h1>
     <ProfileRings :key="actor" :actor="actor" />
   </div>
 </template>

@@ -26,15 +26,15 @@ function host(url: string): string {
           rel="noopener"
           class="font-pixel hover:text-accent inline-flex max-w-full items-center gap-1 text-lg leading-6 font-semibold"
         >
-          <span class="truncate">{{ member.title }}</span>
+          <span class="truncate" dir="auto">{{ member.title }}</span>
           <UIcon name="i-pixelarticons-external-link" class="text-muted size-4 shrink-0" aria-hidden="true" />
           <span class="sr-only">{{ $t('a11y.newTab') }}</span>
         </a>
-        <p v-if="member.description" class="text-muted line-clamp-2 text-sm">{{ member.description }}</p>
+        <p v-if="member.description" class="text-muted line-clamp-2 text-sm" dir="auto">{{ member.description }}</p>
         <p class="text-muted mt-1 truncate text-xs">
-          {{ host(member.url) }} ·
+          <bdi>{{ host(member.url) }}</bdi> ·
           <NuxtLink :to="`/u/${member.handle ?? member.did}`" class="hover:text-accent"
-            >@{{ member.handle ?? member.did }}</NuxtLink
+            ><bdi>@{{ member.handle ?? member.did }}</bdi></NuxtLink
           >
         </p>
       </div>

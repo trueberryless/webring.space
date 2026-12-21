@@ -86,6 +86,10 @@ export async function applyLocaleGlobally(code: string) {
   }
 }
 
+export function isolate(text: string): string {
+  return `\u2068${text}\u2069`
+}
+
 export function langAttr(code: string | null | undefined): string | undefined {
   const value = code?.trim()
   if (!value || !/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(value)) return undefined

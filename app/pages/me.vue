@@ -20,7 +20,7 @@ watchEffect(() => {
           <div class="min-w-0 space-y-1">
             <h1 class="text-2xl font-bold tracking-tight">{{ $t('profile.mine') }}</h1>
             <NuxtLink :to="`/u/${user.handle ?? user.did}`" class="text-muted hover:text-accent block truncate text-sm">
-              @{{ user.handle ?? user.did }}
+              <bdi>@{{ user.handle ?? user.did }}</bdi>
             </NuxtLink>
           </div>
           <UButton

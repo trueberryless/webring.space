@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import InstallBanner from '~/components/InstallBanner.vue'
 import LegalLinks from '~/components/LegalLinks.vue'
 import MemberList from '~/components/MemberList.vue'
+import RingList from '~/components/RingList.vue'
 import RingWidget from '~/components/RingWidget.vue'
 import Developers from '~/pages/developers.vue'
 import Explore from '~/pages/index.vue'
@@ -66,6 +67,26 @@ describe('member list', () => {
       },
     })
     expect(list.find('a[target="_blank"] .sr-only').text()).toBe('(opens in a new tab)')
+  })
+
+  it('lets each site title and handle keep its own direction', async () => {
+    const list = await mountSuspended(MemberList, {
+      props: {
+        members: [
+          {
+            uri: 'at://x',
+            cid: 'c',
+            did: 'did:plc:a',
+            handle: 'a.test',
+            url: 'https://a.test/',
+            title: 'موقعي',
+            joinedAt: '2026-01-01',
+          },
+        ],
+      },
+    })
+    expect(list.find('a[target="_blank"] [dir="auto"]').text()).toBe('موقعي')
+    expect(list.findAll('bdi').map((node) => node.text())).toEqual(['a.test', '@a.test'])
   })
 })
 
@@ -165,5 +186,23 @@ describe('direction icons', () => {
     expect(login.find('.i-pixelarticons\\:arrow-right').classes()).toContain('rtl:-scale-x-100')
     const settings = await mountSuspended(Settings)
     expect(settings.find('.i-pixelarticons\\:arrow-left').classes()).toContain('rtl:-scale-x-100')
+  })
+})
+
+describe('ring list', () => {
+  it('keeps the owner handle in its own direction inside the byline', async () => {
+    const ring = {
+      uri: 'at://did:plc:a/space.webring.ring/r',
+      did: 'did:plc:a',
+      rkey: 'r',
+      handle: 'owner.test',
+      name: 'حلقة',
+      joinPolicy: 'open' as const,
+      createdAt: '2026-01-01T00:00:00.000Z',
+      memberCount: 1,
+    }
+    const list = await mountSuspended(RingList, { props: { rings: [ring] } })
+    expect(list.text()).toContain('\u2068owner.test\u2069')
+    expect(list.find('[dir="auto"]').text()).toBe('حلقة')
   })
 })

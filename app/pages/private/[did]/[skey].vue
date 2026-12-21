@@ -168,8 +168,8 @@ function removeMember(did: string) {
           <div class="flex items-start gap-5">
             <RingTile :seed="ring.uri" :name="ring.name" :emblem="ring.emblem" size="lg" />
             <div class="min-w-0 space-y-2">
-              <h1 class="text-3xl font-bold tracking-tight text-balance">{{ ring.name }}</h1>
-              <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line">
+              <h1 class="text-3xl font-bold tracking-tight text-balance" dir="auto">{{ ring.name }}</h1>
+              <p v-if="ring.description" class="text-muted max-w-2xl text-pretty whitespace-pre-line" dir="auto">
                 {{ ring.description }}
               </p>
             </div>
@@ -294,7 +294,9 @@ function removeMember(did: string) {
           </form>
           <ul v-if="members.length" class="divide-default divide-y border-(length:--edge) border-(--ink)">
             <li v-for="member in members" :key="member.did" class="flex items-center justify-between gap-3 p-4">
-              <NuxtLink :to="`/u/${member.did}`" class="hover:text-accent truncate text-sm">{{ member.did }}</NuxtLink>
+              <NuxtLink :to="`/u/${member.did}`" class="hover:text-accent truncate text-sm" dir="ltr">{{
+                member.did
+              }}</NuxtLink>
               <ConfirmPopover
                 :title="$t('private.removeMemberConfirm')"
                 :confirm-label="$t('members.remove')"

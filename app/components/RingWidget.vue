@@ -49,7 +49,7 @@ const snippet = computed(() =>
       class="border-default flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-lg border p-4 text-sm"
     >
       <span class="text-accent">{{ arrows.prev }} {{ $t('widget.prev') }}</span>
-      <span class="font-pixel font-semibold">{{ ring.name }}</span>
+      <span class="font-pixel font-semibold" dir="auto">{{ ring.name }}</span>
       <span class="text-accent">{{ $t('widget.random') }}</span>
       <span class="text-accent">{{ $t('widget.next') }} {{ arrows.next }}</span>
     </div>

@@ -59,7 +59,12 @@ watch(
         <li v-for="entry in joined" :key="entry.site.uri" class="flex items-start gap-3 p-4">
           <UIcon name="i-pixelarticons-globe" class="text-muted mt-0.5 size-5 shrink-0" aria-hidden="true" />
           <div class="min-w-0 flex-1">
-            <NuxtLink v-if="entry.ring" :to="ringPath(entry.ring)" class="hover:text-accent block truncate font-medium">
+            <NuxtLink
+              v-if="entry.ring"
+              :to="ringPath(entry.ring)"
+              class="hover:text-accent block truncate font-medium"
+              dir="auto"
+            >
               {{ entry.ring.name }}
             </NuxtLink>
             <p v-else class="text-muted font-medium">{{ $t('profile.ringUnavailable') }}</p>
@@ -68,6 +73,7 @@ watch(
               target="_blank"
               rel="noopener"
               class="text-muted hover:text-accent block truncate text-sm"
+              dir="auto"
             >
               {{ entry.site.title }}
               <span class="sr-only">{{ $t('a11y.newTab') }}</span>

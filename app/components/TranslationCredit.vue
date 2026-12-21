@@ -31,7 +31,7 @@ function languageName(code: string): string {
           target="_blank"
           rel="noopener noreferrer"
           class="text-muted block truncate text-sm hover:underline"
-          >@{{ person.github }} <span class="sr-only">{{ $t('a11y.newTab') }}</span></a
+          ><bdi>@{{ person.github }}</bdi> <span class="sr-only">{{ $t('a11y.newTab') }}</span></a
         >
       </div>
       <a
