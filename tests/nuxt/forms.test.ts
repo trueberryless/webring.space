@@ -2,6 +2,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import RingForm from '~/components/RingForm.vue'
 import SiteForm from '~/components/SiteForm.vue'
+import Login from '~/pages/login.vue'
 import '../support/reset'
 
 describe('site form', () => {
@@ -19,5 +20,14 @@ describe('ring form', () => {
     await form.find('form').trigger('submit')
     await expect.poll(() => document.activeElement?.getAttribute('name')).toBe('name')
     form.unmount()
+  })
+})
+
+describe('sign in form', () => {
+  it('labels the handle field', async () => {
+    const page = await mountSuspended(Login)
+    const label = page.get('label')
+    expect(label.text()).toBe('Handle or PDS')
+    expect(page.get('input[name="identifier"]').attributes('id')).toBe(label.attributes('for'))
   })
 })
