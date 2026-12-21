@@ -280,16 +280,18 @@ function removeMember(did: string) {
           <h2 id="invited-heading" class="text-lg font-semibold">{{ $t('private.invitedTitle') }}</h2>
           <p class="text-muted text-sm">{{ $t('private.invitedBody') }}</p>
           <form class="flex gap-2" @submit.prevent="invite">
-            <UInput
-              v-model="invitee"
-              class="min-w-0 flex-1"
-              icon="i-pixelarticons-at-sign"
-              autocapitalize="none"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="alice.bsky.social"
-              :aria-label="$t('private.handle')"
-            />
+            <div dir="ltr" class="min-w-0 flex-1">
+              <UInput
+                v-model="invitee"
+                class="w-full"
+                icon="i-pixelarticons-at-sign"
+                autocapitalize="none"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="alice.bsky.social"
+                :aria-label="$t('private.handle')"
+              />
+            </div>
             <UButton type="submit" :label="$t('private.invite')" :disabled="busy || !invitee.trim()" />
           </form>
           <ul v-if="members.length" class="divide-default divide-y border-(length:--edge) border-(--ink)">

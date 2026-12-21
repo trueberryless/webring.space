@@ -54,18 +54,20 @@ async function signIn() {
 
     <form class="space-y-3" @submit.prevent="signIn">
       <UFormField :label="$t('login.handleLabel')" name="identifier">
-        <UInput
-          v-model="identifier"
-          placeholder="alice.bsky.social"
-          autocomplete="username"
-          autocapitalize="none"
-          autocorrect="off"
-          spellcheck="false"
-          icon="i-pixelarticons-at-sign"
-          size="lg"
-          class="w-full"
-          :disabled="loading"
-        />
+        <div dir="ltr">
+          <UInput
+            v-model="identifier"
+            placeholder="alice.bsky.social"
+            autocomplete="username"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            icon="i-pixelarticons-at-sign"
+            size="lg"
+            class="w-full"
+            :disabled="loading"
+          />
+        </div>
       </UFormField>
 
       <UAlert

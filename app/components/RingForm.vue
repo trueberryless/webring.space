@@ -94,7 +94,7 @@ async function submit() {
       :hint="$t('common.optional')"
       :error="homepageInvalid ? $t('join.urlInvalid') : undefined"
     >
-      <UInput v-model="homepage" type="url" class="w-full" inputmode="url" placeholder="https://" />
+      <UInput v-model="homepage" type="url" class="w-full" inputmode="url" dir="ltr" placeholder="https://" />
     </UFormField>
 
     <div v-if="mode !== 'private'" class="space-y-2">

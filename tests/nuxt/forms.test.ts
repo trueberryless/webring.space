@@ -31,3 +31,14 @@ describe('sign in form', () => {
     expect(page.get('input[name="identifier"]').attributes('id')).toBe(label.attributes('for'))
   })
 })
+
+describe('address fields', () => {
+  it('stay left to right in every language', async () => {
+    const site = await mountSuspended(SiteForm, { props: { submitLabel: 'Join' } })
+    expect(site.get('input[name="url"]').attributes('dir')).toBe('ltr')
+    const ring = await mountSuspended(RingForm, { props: { submitLabel: 'Create' } })
+    expect(ring.get('input[name="homepage"]').attributes('dir')).toBe('ltr')
+    const login = await mountSuspended(Login)
+    expect(login.get('input[name="identifier"]').element.closest('[dir]')?.getAttribute('dir')).toBe('ltr')
+  })
+})

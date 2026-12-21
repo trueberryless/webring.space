@@ -53,6 +53,7 @@ async function submit() {
         v-model="url"
         type="url"
         inputmode="url"
+        dir="ltr"
         autocomplete="url"
         autocapitalize="none"
         spellcheck="false"
