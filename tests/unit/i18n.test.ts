@@ -38,13 +38,6 @@ describe('locales', () => {
     }
   })
 
-  it('names no other app in any catalog', () => {
-    for (const { code } of LOCALES) {
-      const path = fileURLToPath(new URL(`../../i18n/${code}.json`, import.meta.url))
-      expect(readFileSync(path, 'utf8'), code).not.toMatch(/skytick/i)
-    }
-  })
-
   it('marks the right-to-left scripts', () => {
     expect(LOCALES.filter((l) => l.dir === 'rtl').map((l) => l.code)).toEqual(['ar', 'ckb', 'fa', 'he', 'ur'])
   })

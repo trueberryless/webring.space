@@ -19,7 +19,7 @@ webring.space lets anyone with an atmosphere account start a webring or put thei
 
 ## Translations
 
-The English text is written by hand. Other languages will be drafted with AI and checked by native speakers one by one, the same way as in [Skytick](https://skytick.dev/translations). See [Checking translations](CONTRIBUTING.md#checking-translations) for how reviews work.
+The English text is written by hand. The other languages are drafted with AI and checked by native speakers one by one on the [review page](https://webring.space/translations/review). Until someone has checked a language, the app marks it as an AI draft. See [Checking translations](CONTRIBUTING.md#checking-translations) for how reviews work.
 
 ## AI disclosure
 
