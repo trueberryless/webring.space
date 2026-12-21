@@ -1,5 +1,13 @@
 import type { SpriteName } from './sprites'
-import { SPRITES } from './sprites'
+import { SPRITES, mirrorSprite, spriteToTrailPath } from './sprites'
+
+export const FLYER_GAP = 48
+const FLYER_SLACK = 160
+const SWING: Partial<Record<FlyerMove, number>> = {
+  hover: Math.sin((4 * Math.PI) / 180),
+  sway: Math.sin((8 * Math.PI) / 180),
+  tilt: Math.sin((8 * Math.PI) / 180),
+}
 
 export const LANES: readonly Lane[] = [
   {
@@ -65,20 +73,44 @@ export const MURALS: readonly Mural[] = [
 
 export const MURAL_LAYOUTS = ['sm', 'sm-tall', 'lg', 'lg-tall'] as const
 
-export function createFlyers(lanes: readonly Lane[]): Flyer[] {
-  return lanes.flatMap((lane) =>
-    lane.sprites.map((sprite, index) => {
-      const progress = (lane.phase + index / lane.sprites.length) % 1
-      return {
+export function createFlyers(lanes: readonly Lane[], random: () => number): Flyer[] {
+  return lanes.flatMap((lane) => {
+    const reverse = lane.reverse ?? false
+    const sprites = shuffle(lane.sprites, random)
+    const reaches = sprites.map((sprite) => getFlyerReach(sprite, reverse))
+    const lead = Math.ceil(
+      Math.max(...reaches.map(({ width }) => width)) + Math.max(...reaches.map(({ swing }) => swing)),
+    )
+    const spans = sprites.map(() => lead + FLYER_GAP + Math.round(random() * FLYER_SLACK))
+    const track = spans.reduce((sum, span) => sum + span, 0)
+    const offset = random()
+
+    const flyers: Flyer[] = []
+    let start = 0
+    for (const [index, sprite] of sprites.entries()) {
+      const progress = (offset + start / track) % 1
+      start += spans[index] ?? 0
+      flyers.push({
         ...sprite,
-        top: lane.top,
-        duration: lane.duration,
-        reverse: lane.reverse ?? false,
         delay: -lane.duration * progress,
-        rest: 4 + progress * 88,
-      }
-    }),
-  )
+        duration: lane.duration,
+        lead,
+        rest: progress,
+        reverse,
+        top: lane.top,
+        track,
+      })
+    }
+    return flyers
+  })
+}
+
+export function createRandom(seed: number): () => number {
+  let state = seed >>> 0
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296
+    return state / 4294967296
+  }
 }
 
 export function stackMurals(murals: readonly Mural[]): StackedMural[] {
@@ -99,6 +131,25 @@ export function stackMurals(murals: readonly Mural[]): StackedMural[] {
   return stacked
 }
 
+function getFlyerReach({ move, scale, sprite, trail }: LaneSprite, reverse: boolean) {
+  const rows = SPRITES[sprite]
+  const width = rows[0]?.length ?? 0
+  const path =
+    trail === false ? null : spriteToTrailPath(reverse ? mirrorSprite(rows) : rows, reverse ? 'right' : 'left')
+  const columns = Math.max(width + 2, path?.maxX ?? 0) - Math.min(-1, path?.minX ?? 0)
+  const swing = (move && SWING[move]) ?? 0
+  return { swing: 2 * swing * (rows.length + 3) * scale, width: columns * scale }
+}
+
+function shuffle<T>(items: readonly T[], random: () => number): T[] {
+  const shuffled = [...items]
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1))
+    ;[shuffled[index], shuffled[other]] = [shuffled[other]!, shuffled[index]!]
+  }
+  return shuffled
+}
+
 function isMuralShown(mural: Mural, layout: MuralLayout) {
   if (mural.size === 'lg' && !layout.startsWith('lg')) return false
   return !mural.tall || layout.endsWith('tall')
@@ -106,7 +157,7 @@ function isMuralShown(mural: Mural, layout: MuralLayout) {
 
 export interface LaneSprite {
   body?: string
-  move?: 'flap' | 'hover' | 'spin' | 'sway' | 'tilt'
+  move?: FlyerMove
   scale: number
   sky?: 'day'
   sprite: SpriteName
@@ -124,9 +175,11 @@ export interface Lane {
 export interface Flyer extends LaneSprite {
   delay: number
   duration: number
+  lead: number
   rest: number
   reverse: boolean
   top: number
+  track: number
 }
 
 export interface Mural {
@@ -149,5 +202,7 @@ export interface StackedMural {
   mural: Mural
   slots: Partial<Record<MuralLayout, MuralSlot>>
 }
+
+type FlyerMove = 'flap' | 'hover' | 'spin' | 'sway' | 'tilt'
 
 export type MuralLayout = (typeof MURAL_LAYOUTS)[number]

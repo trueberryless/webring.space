@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LANES, MURALS, MURAL_LAYOUTS, createFlyers, stackMurals } from '~/utils/backdrop'
+import { FLYER_GAP, LANES, MURALS, MURAL_LAYOUTS, createFlyers, createRandom, stackMurals } from '~/utils/backdrop'
 import type { Flyer, MuralLayout, StackedMural } from '~/utils/backdrop'
 import { SPRITES, mirrorSprite, spriteToTrailPath } from '~/utils/sprites'
 
@@ -9,19 +9,69 @@ const CONTENT = 1000
 const MIN_WIDTH = { sm: 1312, lg: 1440 }
 const SHORT_HEIGHTS = Array.from({ length: 7 }, (_, index) => 720 + index * 40)
 const TALL_HEIGHTS = Array.from({ length: 17 }, (_, index) => 960 + index * 40)
-const flyers = createFlyers(LANES)
+const VIEWPORTS = [320, 375, 430, 768, 1024, 1280, 1440, 1920, 2560]
+const SEEDS = Array.from({ length: 24 }, (_, index) => index * 7919 + 1)
+const SWING = { hover: 4, sway: 8, tilt: 8 }
+const flyers = createFlyers(LANES, createRandom(1))
 const stacked = stackMurals(MURALS)
 
 describe('createFlyers', () => {
-  it('spreads every lane evenly so its sprites never catch up with each other', () => {
-    for (const lane of LANES) {
-      const gap = (124 / lane.sprites.length) * 3.75
-      for (const sprite of lane.sprites) {
-        expect(flyerSize({ ...sprite, reverse: lane.reverse ?? false }).width, sprite.sprite).toBeLessThan(gap)
+  it('keeps a gap between flyers in a lane on every screen width', () => {
+    for (const seed of SEEDS) {
+      const lanes = groupByLane(createFlyers(LANES, createRandom(seed)))
+      for (const viewport of VIEWPORTS) {
+        for (const lane of lanes) {
+          const duration = lane[0]!.duration
+          for (let step = 0; step < 60; step++) {
+            const boxes = lane.map((flyer) => flyerBox(flyer, flyerX(flyer, (duration * step) / 60, viewport)))
+            expect(minGap(boxes), `seed ${seed}, ${viewport}px, step ${step}`).toBeGreaterThanOrEqual(FLYER_GAP)
+          }
+        }
       }
-      const rests = flyers.filter((flyer) => flyer.top === lane.top).map((flyer) => flyer.rest)
-      for (const [index, rest] of rests.entries()) {
-        for (const other of rests.slice(index + 1)) expect(Math.abs(rest - other)).toBeGreaterThanOrEqual(20)
+    }
+  })
+
+  it('keeps a gap between flyers when motion is reduced', () => {
+    for (const seed of SEEDS) {
+      for (const viewport of VIEWPORTS) {
+        for (const lane of groupByLane(createFlyers(LANES, createRandom(seed)))) {
+          const boxes = lane.map((flyer) => flyerBox(flyer, flyer.rest * flyerSpan(flyer, viewport)))
+          expect(minGap(boxes), `seed ${seed}, ${viewport}px`).toBeGreaterThanOrEqual(FLYER_GAP)
+        }
+      }
+    }
+  })
+
+  it('wraps each flyer around off screen', () => {
+    for (const viewport of VIEWPORTS) {
+      for (const flyer of flyers) {
+        const span = flyerSpan(flyer, viewport)
+        expect(flyerBox(flyer, -flyer.lead)[1], flyer.sprite).toBeLessThanOrEqual(0)
+        expect(flyerBox(flyer, span - flyer.lead)[0], flyer.sprite).toBeGreaterThanOrEqual(viewport)
+      }
+    }
+  })
+
+  it('shuffles each lane differently per seed', () => {
+    const arrangement = (seed: number) =>
+      createFlyers(LANES, createRandom(seed)).map((flyer) => `${flyer.sprite}@${flyer.delay.toFixed(3)}`)
+    expect(arrangement(42)).toEqual(arrangement(42))
+    expect(new Set(SEEDS.map((seed) => arrangement(seed).join())).size).toBe(SEEDS.length)
+    expect(new Set(SEEDS.map((seed) => createFlyers(LANES, createRandom(seed))[0]!.sprite)).size).toBeGreaterThan(1)
+  })
+
+  it('keeps lanes that fly the same way on separate rows on short screens', () => {
+    for (let height = 320; height <= 1600; height += 20) {
+      for (const reverse of [false, true]) {
+        const rows = LANES.filter((lane) => (lane.reverse ?? false) === reverse).map((lane) =>
+          laneRow(lane.top, height),
+        )
+        if (!reverse) rows.push([height - 65, height - 24])
+        for (const [index, row] of rows.entries()) {
+          for (const other of rows.slice(index + 1)) {
+            expect(overlaps(row, other), `${height}px: ${row} and ${other}`).toBe(false)
+          }
+        }
       }
     }
   })
@@ -128,6 +178,33 @@ function flyerSize(flyer: Pick<Flyer, 'reverse' | 'scale' | 'sprite' | 'trail'>)
         : spriteToTrailPath(SPRITES[flyer.sprite], 'left')
   const columns = Math.max(width + 2, trail?.maxX ?? 0) - Math.min(-1, trail?.minX ?? 0)
   return { height: (height + 2) * flyer.scale, width: columns * flyer.scale }
+}
+
+function groupByLane(all: Flyer[]) {
+  return LANES.map((lane) => all.filter((flyer) => flyer.top === lane.top))
+}
+
+function flyerSpan(flyer: Flyer, viewport: number) {
+  return Math.max(viewport + 2 * flyer.lead, flyer.track)
+}
+
+function flyerX(flyer: Flyer, time: number, viewport: number) {
+  const progress = ((((time - flyer.delay) / flyer.duration) % 1) + 1) % 1
+  const keyframe = flyer.reverse ? 1 - progress : progress
+  return -flyer.lead + keyframe * flyerSpan(flyer, viewport)
+}
+
+function flyerBox(flyer: Flyer, x: number): Row {
+  const { height, width } = flyerSize(flyer)
+  const angle = ((flyer.move && flyer.move in SWING ? SWING[flyer.move as keyof typeof SWING] : 0) * Math.PI) / 180
+  const turned = width * Math.cos(angle) + (height + flyer.scale) * Math.sin(angle)
+  const center = x + width / 2
+  return [center - Math.max(width, turned) / 2, center + Math.max(width, turned) / 2]
+}
+
+function minGap(boxes: Row[]) {
+  const sorted = boxes.toSorted((a, b) => a[0] - b[0])
+  return Math.min(...sorted.slice(1).map((box, index) => box[0] - sorted[index]![1]))
 }
 
 function spriteSize(sprite: keyof typeof SPRITES) {

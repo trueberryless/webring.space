@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import type { StackedMural } from '~/utils/backdrop'
 
-const flyers = createFlyers(LANES)
+const seed = useState('backdrop-seed', () => Math.floor(Math.random() * 4294967296))
+const flyers = createFlyers(LANES, createRandom(seed.value))
 const murals = stackMurals(MURALS)
 
 const STAR_COUNT = 42
 const stars = createStars(STAR_COUNT)
 
 function createStars(count: number): Star[] {
-  let seed = 20261220
-  function random() {
-    seed = (seed * 1664525 + 1013904223) % 4294967296
-    return seed / 4294967296
-  }
+  const random = createRandom(20261220)
   return Array.from({ length: count }, (_, index) => ({
     id: index,
     left: random() * 100,
@@ -76,7 +73,9 @@ interface Star {
       :class="{ 'flyer-reverse': flyer.reverse, 'flyer-day': flyer.sky === 'day' }"
       :style="{
         top: `${flyer.top}%`,
-        '--rest': `${flyer.rest}vw`,
+        '--lead': `${flyer.lead}px`,
+        '--rest': String(flyer.rest),
+        '--track': `${flyer.track}px`,
         animationDuration: `${flyer.duration}s`,
         animationDelay: `${flyer.delay}s`,
       }"
@@ -210,6 +209,8 @@ interface Star {
 }
 
 .flyer {
+  --span: max(100cqw + 2 * var(--lead), var(--track));
+
   position: absolute;
   z-index: 1;
   left: 0;
@@ -270,11 +271,11 @@ interface Star {
 
 @keyframes fly {
   from {
-    transform: translateX(-12vw);
+    transform: translateX(calc(-1 * var(--lead)));
   }
 
   to {
-    transform: translateX(112vw);
+    transform: translateX(calc(var(--span) - var(--lead)));
   }
 }
 
@@ -341,7 +342,7 @@ interface Star {
 @media (prefers-reduced-motion: reduce) {
   .flyer {
     animation: none;
-    transform: translateX(var(--rest));
+    transform: translateX(calc(var(--rest) * var(--span)));
   }
 
   .walker {
