@@ -22,7 +22,7 @@ function isActive(match: string[]): boolean {
   <nav
     data-bottom-nav
     class="fixed inset-x-0 bottom-0 z-40 border-t-(length:--edge) border-(--ink) bg-(--surface) pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] md:hidden"
-    :aria-label="$t('a11y.mainNav')"
+    :aria-label="$t('a11y.tabBar')"
   >
     <ul class="mx-auto flex h-15 max-w-lg items-stretch justify-around gap-2 px-3 py-1.5">
       <li v-for="item in items" :key="item.label" class="flex-1">

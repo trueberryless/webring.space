@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Salta al contingut",
     "mainNav": "Navegació principal",
+    "tabBar": "Barra de pestanyes",
     "newTab": "(s'obre en una pestanya nova)"
   },
   "language": {

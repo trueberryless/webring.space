@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Naar inhoud springen",
     "mainNav": "Hoofdnavigatie",
+    "tabBar": "Tabbalk",
     "newTab": "(opent in een nieuw tabblad)"
   },
   "language": {

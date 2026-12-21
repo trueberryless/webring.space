@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Hopp til innhold",
     "mainNav": "Hovednavigasjon",
+    "tabBar": "Fanelinje",
     "newTab": "(åpnes i en ny fane)"
   },
   "language": {

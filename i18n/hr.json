@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Preskoči na sadržaj",
     "mainNav": "Glavna navigacija",
+    "tabBar": "Traka kartica",
     "newTab": "(otvara se u novoj kartici)"
   },
   "language": {

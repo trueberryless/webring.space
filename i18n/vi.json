@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Chuyển đến nội dung",
     "mainNav": "Điều hướng chính",
+    "tabBar": "Thanh thẻ",
     "newTab": "(mở trong thẻ mới)"
   },
   "language": {

@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "本文へスキップ",
     "mainNav": "メインナビゲーション",
+    "tabBar": "タブバー",
     "newTab": "（新しいタブで開きます）"
   },
   "language": {

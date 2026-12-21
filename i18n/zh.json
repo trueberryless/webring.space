@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "跳到正文",
     "mainNav": "主导航",
+    "tabBar": "标签栏",
     "newTab": "（在新标签页中打开）"
   },
   "language": {

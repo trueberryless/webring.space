@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "İçeriğe geç",
     "mainNav": "Ana gezinme",
+    "tabBar": "Sekme çubuğu",
     "newTab": "(yeni sekmede açılır)"
   },
   "language": {

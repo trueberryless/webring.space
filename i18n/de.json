@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Zum Inhalt springen",
     "mainNav": "Hauptnavigation",
+    "tabBar": "Tab-Leiste",
     "newTab": "(öffnet in einem neuen Tab)"
   },
   "language": {

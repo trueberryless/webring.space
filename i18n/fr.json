@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Aller au contenu",
     "mainNav": "Navigation principale",
+    "tabBar": "Barre d'onglets",
     "newTab": "(s'ouvre dans un nouvel onglet)"
   },
   "language": {

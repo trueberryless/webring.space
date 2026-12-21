@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Saltar al contenido",
     "mainNav": "Navegación principal",
+    "tabBar": "Barra de pestañas",
     "newTab": "(se abre en una pestaña nueva)"
   },
   "language": {

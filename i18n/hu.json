@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Ugrás a tartalomhoz",
     "mainNav": "Főnavigáció",
+    "tabBar": "Lapsáv",
     "newTab": "(új lapon nyílik meg)"
   },
   "language": {

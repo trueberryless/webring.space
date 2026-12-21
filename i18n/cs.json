@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Přeskočit na obsah",
     "mainNav": "Hlavní navigace",
+    "tabBar": "Panel karet",
     "newTab": "(otevře se na nové kartě)"
   },
   "language": {

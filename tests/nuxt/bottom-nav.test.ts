@@ -21,4 +21,9 @@ describe('bottom navigation', () => {
     expect(link.attributes('href')).toBe('/me')
     expect(link.attributes('aria-current')).toBeUndefined()
   })
+
+  it('has a name of its own next to the main navigation in the header', async () => {
+    const nav = await mountSuspended(AppBottomNav)
+    expect(nav.get('nav').attributes('aria-label')).toBe('Tab bar')
+  })
 })

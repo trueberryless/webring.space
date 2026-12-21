@@ -22,6 +22,7 @@
   "a11y": {
     "skipToContent": "Langsung ke konten",
     "mainNav": "Navigasi utama",
+    "tabBar": "Bilah tab",
     "newTab": "(terbuka di tab baru)"
   },
   "language": {
