@@ -74,12 +74,6 @@
     "iosStepAdd": "Scroll omlaag en kies “Zet op beginscherm”.",
     "iosStepConfirm": "Tik op ‘Voeg toe’. webring.space opent nu vanaf je beginscherm, net als een app."
   },
-  "update": {
-    "title": "Update beschikbaar",
-    "body": "Herlaad om de nieuwste versie van webring.space te krijgen.",
-    "action": "Opnieuw laden",
-    "updating": "webring.space wordt bijgewerkt…"
-  },
   "explore": {
     "title": "Ontdekken",
     "headline": "Webrings voor iedereen met een atmosphere-account",

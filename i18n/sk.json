@@ -74,12 +74,6 @@
     "iosStepAdd": "Posuňte sa nadol a vyberte „Pridať na plochu“.",
     "iosStepConfirm": "Ťukni na „Pridať“. webring.space sa teraz otvára z plochy ako aplikácia."
   },
-  "update": {
-    "title": "K dispozícii je aktualizácia",
-    "body": "Načítaj stránku znova a získaj najnovšiu verziu webring.space.",
-    "action": "Obnoviť",
-    "updating": "Aktualizuje sa webring.space…"
-  },
   "explore": {
     "title": "Objavovať",
     "headline": "Webringy pre každého s účtom atmosphere",

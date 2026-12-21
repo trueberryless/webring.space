@@ -74,12 +74,6 @@
     "iosStepAdd": "بەرەو خوارەوە بڕۆ و “Add to Home Screen” هەڵبژێرە.",
     "iosStepConfirm": "دەست لە «زیادکردن» بدە. ئێستا webring.space وەک ئەپێک لە شاشەی سەرەکییەوە دەکرێتەوە."
   },
-  "update": {
-    "title": "نوێکردنەوە بەردەستە",
-    "body": "بۆ وەرگرتنی نوێترین وەشانی webring.space پەڕەکە نوێ بکەرەوە.",
-    "action": "دووبارە بارکردن",
-    "updating": "webring.space نوێ دەکرێتەوە…"
-  },
   "explore": {
     "title": "گەڕان",
     "headline": "وێبڕینگ بۆ هەموو ئەوانەی هەژماری atmosphere یان هەیە",

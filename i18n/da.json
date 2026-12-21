@@ -74,12 +74,6 @@
     "iosStepAdd": "Rul ned, og vælg “Føj til hjemmeskærm”.",
     "iosStepConfirm": "Tryk på “Tilføj”. webring.space åbner nu fra din hjemmeskærm som en app."
   },
-  "update": {
-    "title": "Opdatering tilgængelig",
-    "body": "Genindlæs for at få den nyeste version af webring.space.",
-    "action": "Genindlæs",
-    "updating": "Opdaterer webring.space…"
-  },
   "explore": {
     "title": "Udforsk",
     "headline": "Webrings for alle med en atmosphere-konto",

@@ -74,12 +74,6 @@
     "iosStepAdd": "Sogeza chini na uchague “Add to Home Screen”.",
     "iosStepConfirm": "Gusa “Ongeza”. Sasa webring.space hufunguka kutoka skrini yako ya mwanzo kama programu."
   },
-  "update": {
-    "title": "Sasisho linapatikana",
-    "body": "Pakia upya ili upate toleo jipya zaidi la webring.space.",
-    "action": "Pakia upya",
-    "updating": "Inasasisha webring.space…"
-  },
   "explore": {
     "title": "Gundua",
     "headline": "Webring kwa kila mtu mwenye akaunti ya atmosphere",

@@ -74,12 +74,6 @@
     "iosStepAdd": "مرّر لأسفل واختر «إضافة إلى الشاشة الرئيسية».",
     "iosStepConfirm": "اضغط «إضافة». الآن يُفتح webring.space من شاشتك الرئيسية مثل التطبيق."
   },
-  "update": {
-    "title": "يتوفر تحديث",
-    "body": "أعد التحميل للحصول على أحدث إصدار من webring.space.",
-    "action": "إعادة التحميل",
-    "updating": "جارٍ تحديث webring.space…"
-  },
   "explore": {
     "title": "استكشف",
     "headline": "حلقات مواقع لكل من لديه حساب atmosphere",

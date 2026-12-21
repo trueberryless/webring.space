@@ -74,12 +74,6 @@
     "iosStepAdd": "Desplaça't cap avall i tria «Afegeix a la pantalla d'inici».",
     "iosStepConfirm": "Toca «Afegeix». Ara webring.space s'obre des de la pantalla d'inici com una app."
   },
-  "update": {
-    "title": "Actualització disponible",
-    "body": "Torna a carregar per obtenir la versió més recent de webring.space.",
-    "action": "Torna a carregar",
-    "updating": "S'està actualitzant webring.space…"
-  },
   "explore": {
     "title": "Explora",
     "headline": "Webrings per a tothom que tingui un compte atmosphere",

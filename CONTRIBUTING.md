@@ -81,6 +81,10 @@ Without them private rings still work in the app, but their ring links fall back
 
 Accent color and language live in one `space.webring.preferences` record (record key `self`) in the private `space.webring.vault` space of the account. A change is saved on the device right away and written to the account a second later. On every sync the copy with the newer `updatedAt` wins. Accounts whose PDS has no spaces keep their settings on the device. The theme depends on the device, so it stays in `localStorage`.
 
+## Updates
+
+The service worker serves the app shell from its cache, so the installed app opens at once and works offline. A reload goes to the network first and shows the latest deploy, unless the network takes longer than four seconds to answer, in which case the cached shell loads instead. [`service-worker.client.ts`](app/plugins/service-worker.client.ts) checks for a new version when the app comes back to the foreground, goes online and every 30 minutes. A new version installs in the background and takes over at the next page change, or while the app is in the background and nobody is typing or has a dialog open. Mark a form, a session or anything else that only lives in memory with `data-draft` and the app won't reload under it. Mark work that must not be cut off, such as deleting all data, with `data-working`, which also postpones the switch at a page change. There is no update prompt.
+
 ## Publishing lexicons
 
 The `space.webring.*` record schemas are defined in [`shared/atproto/lexicons.ts`](shared/atproto/lexicons.ts) and published to the account that `_lexicon.webring.space` points to. After changing them:

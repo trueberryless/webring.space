@@ -169,9 +169,9 @@ describe('links to other sites', () => {
 
 describe('install banner', () => {
   it('shows the pixel logo', async () => {
-    Object.assign((useNuxtApp() as unknown as { $pwa: object }).$pwa, {
-      isPWAInstalled: false,
-      showInstallPrompt: true,
+    useInstallPrompt().value = Object.assign(new Event('beforeinstallprompt'), {
+      prompt: async () => undefined,
+      userChoice: Promise.resolve({ outcome: 'dismissed' as const }),
     })
     const banner = await mountSuspended(InstallBanner)
     await vi.waitFor(() => expect(banner.find('[role="region"]').exists()).toBe(true))

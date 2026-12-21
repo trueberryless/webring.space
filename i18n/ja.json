@@ -74,12 +74,6 @@
     "iosStepAdd": "下にスクロールして「ホーム画面に追加」を選びます。",
     "iosStepConfirm": "「追加」をタップします。これで webring.space がアプリのようにホーム画面から開きます。"
   },
-  "update": {
-    "title": "アップデートがあります",
-    "body": "再読み込みすると webring.space の最新版になります。",
-    "action": "再読み込み",
-    "updating": "webring.space を更新しています…"
-  },
   "explore": {
     "title": "見つける",
     "headline": "atmosphere アカウントがあれば、誰でもウェブリング",

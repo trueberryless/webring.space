@@ -74,12 +74,6 @@
     "iosStepAdd": "Vieritä alas ja valitse ”Lisää Koti-valikkoon”.",
     "iosStepConfirm": "Napauta ”Lisää”. Nyt webring.space avautuu kotivalikosta kuin sovellus."
   },
-  "update": {
-    "title": "Päivitys saatavilla",
-    "body": "Lataa sivu uudelleen saadaksesi webring.spacen uusimman version.",
-    "action": "Lataa uudelleen",
-    "updating": "Päivitetään webring.spacea…"
-  },
   "explore": {
     "title": "Tutki",
     "headline": "Webringejä kaikille, joilla on atmosphere-tili",

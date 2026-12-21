@@ -74,12 +74,6 @@
     "iosStepAdd": "Gulir ke bawah dan pilih “Tambah ke Layar Utama”.",
     "iosStepConfirm": "Ketuk “Tambah”. Sekarang webring.space terbuka dari layar utama seperti aplikasi."
   },
-  "update": {
-    "title": "Pembaruan tersedia",
-    "body": "Muat ulang untuk mendapatkan versi terbaru webring.space.",
-    "action": "Muat ulang",
-    "updating": "Memperbarui webring.space…"
-  },
   "explore": {
     "title": "Jelajahi",
     "headline": "Webring untuk semua orang yang punya akun atmosphere",

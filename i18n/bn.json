@@ -74,12 +74,6 @@
     "iosStepAdd": "নিচে স্ক্রল করে “Add to Home Screen” বেছে নিন।",
     "iosStepConfirm": "“যোগ করুন”-এ ট্যাপ করুন। এখন webring.space আপনার হোম স্ক্রিন থেকে অ্যাপের মতো খুলবে।"
   },
-  "update": {
-    "title": "আপডেট উপলব্ধ",
-    "body": "webring.space-এর সর্বশেষ সংস্করণ পেতে রিলোড করুন।",
-    "action": "রিলোড",
-    "updating": "webring.space আপডেট হচ্ছে…"
-  },
   "explore": {
     "title": "ঘুরে দেখুন",
     "headline": "atmosphere অ্যাকাউন্ট আছে এমন সবার জন্য ওয়েবরিং",

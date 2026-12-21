@@ -74,12 +74,6 @@
     "iosStepAdd": "Görgess lefelé, és válaszd a „Főképernyőhöz adás” lehetőséget.",
     "iosStepConfirm": "Koppints a „Hozzáadás” gombra. A webring.space most már alkalmazásként nyílik meg a kezdőképernyőről."
   },
-  "update": {
-    "title": "Frissítés érhető el",
-    "body": "Töltsd újra az oldalt a webring.space legújabb verziójához.",
-    "action": "Újratöltés",
-    "updating": "A webring.space frissül…"
-  },
   "explore": {
     "title": "Felfedezés",
     "headline": "Webringek mindenkinek, akinek van atmosphere-fiókja",

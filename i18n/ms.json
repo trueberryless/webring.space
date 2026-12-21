@@ -74,12 +74,6 @@
     "iosStepAdd": "Tatal ke bawah dan pilih “Tambah ke Skrin Utama”.",
     "iosStepConfirm": "Ketik “Tambah”. Kini webring.space dibuka dari skrin utama seperti aplikasi."
   },
-  "update": {
-    "title": "Kemas kini tersedia",
-    "body": "Muat semula untuk mendapatkan versi terkini webring.space.",
-    "action": "Muat semula",
-    "updating": "Mengemas kini webring.space…"
-  },
   "explore": {
     "title": "Teroka",
     "headline": "Webring untuk semua yang mempunyai akaun atmosphere",

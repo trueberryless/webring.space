@@ -74,12 +74,6 @@
     "iosStepAdd": "Przewiń w dół i wybierz „Dodaj do ekranu początkowego”.",
     "iosStepConfirm": "Stuknij „Dodaj”. webring.space otwiera się teraz z ekranu początkowego jak aplikacja."
   },
-  "update": {
-    "title": "Dostępna aktualizacja",
-    "body": "Odśwież, aby pobrać najnowszą wersję webring.space.",
-    "action": "Odśwież",
-    "updating": "Aktualizowanie webring.space…"
-  },
   "explore": {
     "title": "Odkrywaj",
     "headline": "Webringi dla każdego z kontem atmosphere",

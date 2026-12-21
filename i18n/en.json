@@ -74,12 +74,6 @@
     "iosStepAdd": "Scroll down and choose “Add to Home Screen”.",
     "iosStepConfirm": "Tap “Add”. webring.space now opens from your home screen like an app."
   },
-  "update": {
-    "title": "Update available",
-    "body": "Reload to get the latest version of webring.space.",
-    "action": "Reload",
-    "updating": "Updating webring.space…"
-  },
   "explore": {
     "title": "Explore",
     "headline": "Webrings for everyone with an atmosphere account",

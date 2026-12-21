@@ -74,12 +74,6 @@
     "iosStepAdd": "Померите се надоле и изаберите „Додај на почетни екран“.",
     "iosStepConfirm": "Додирни „Додај“. webring.space се сада отвара са почетног екрана као апликација."
   },
-  "update": {
-    "title": "Ažuriranje je dostupno",
-    "body": "Освежи страницу да добијеш најновију верзију webring.space.",
-    "action": "Ponovo učitaj",
-    "updating": "webring.space се ажурира…"
-  },
   "explore": {
     "title": "Истражи",
     "headline": "Веб-прстенови за свакога ко има atmosphere налог",

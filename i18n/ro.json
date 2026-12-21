@@ -74,12 +74,6 @@
     "iosStepAdd": "Derulează în jos și alege „Adaugă pe ecranul principal”.",
     "iosStepConfirm": "Atinge „Adaugă”. Acum webring.space se deschide de pe ecranul principal ca o aplicație."
   },
-  "update": {
-    "title": "Actualizare disponibilă",
-    "body": "Reîncarcă pentru a primi cea mai nouă versiune webring.space.",
-    "action": "Reîncarcă",
-    "updating": "Se actualizează webring.space…"
-  },
   "explore": {
     "title": "Explorează",
     "headline": "Webringuri pentru oricine are un cont atmosphere",

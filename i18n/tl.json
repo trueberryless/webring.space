@@ -74,12 +74,6 @@
     "iosStepAdd": "Mag-scroll pababa at piliin ang “Add to Home Screen”.",
     "iosStepConfirm": "I-tap ang “Idagdag”. Bubukas na ang webring.space mula sa home screen mo na parang app."
   },
-  "update": {
-    "title": "May available na update",
-    "body": "I-reload para makuha ang pinakabagong bersyon ng webring.space.",
-    "action": "I-reload",
-    "updating": "Ina-update ang webring.space…"
-  },
   "explore": {
     "title": "Tuklasin",
     "headline": "Mga webring para sa lahat ng may atmosphere account",

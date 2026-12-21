@@ -74,12 +74,6 @@
     "iosStepAdd": "Scorri in basso e scegli “Aggiungi alla schermata Home”.",
     "iosStepConfirm": "Tocca «Aggiungi». Ora webring.space si apre dalla schermata Home come un'app."
   },
-  "update": {
-    "title": "Aggiornamento disponibile",
-    "body": "Ricarica per avere l'ultima versione di webring.space.",
-    "action": "Ricarica",
-    "updating": "Aggiornamento di webring.space…"
-  },
   "explore": {
     "title": "Esplora",
     "headline": "Webring per chiunque abbia un account atmosphere",

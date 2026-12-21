@@ -74,12 +74,6 @@
     "iosStepAdd": "아래로 스크롤해서 “홈 화면에 추가”를 선택하세요.",
     "iosStepConfirm": "“추가”를 탭하세요. 이제 webring.space가 홈 화면에서 앱처럼 열려요."
   },
-  "update": {
-    "title": "업데이트 사용 가능",
-    "body": "새로고침하면 webring.space의 최신 버전을 받을 수 있어요.",
-    "action": "새로고침",
-    "updating": "webring.space 업데이트 중…"
-  },
   "explore": {
     "title": "둘러보기",
     "headline": "atmosphere 계정만 있으면 누구나 웹링",

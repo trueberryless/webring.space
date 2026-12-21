@@ -74,12 +74,6 @@
     "iosStepAdd": "เลื่อนลงแล้วเลือก “เพิ่มลงหน้าจอโฮม”",
     "iosStepConfirm": "แตะ “เพิ่ม” ตอนนี้ webring.space จะเปิดจากหน้าจอโฮมได้เหมือนแอป"
   },
-  "update": {
-    "title": "มีอัปเดตใหม่",
-    "body": "โหลดหน้าใหม่เพื่อใช้ webring.space เวอร์ชันล่าสุด",
-    "action": "รีโหลด",
-    "updating": "กำลังอัปเดต webring.space…"
-  },
   "explore": {
     "title": "สำรวจ",
     "headline": "เว็บริงสำหรับทุกคนที่มีบัญชี atmosphere",

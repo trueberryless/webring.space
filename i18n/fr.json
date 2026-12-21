@@ -74,12 +74,6 @@
     "iosStepAdd": "Faites défiler vers le bas et choisissez « Sur l'écran d'accueil ».",
     "iosStepConfirm": "Touche « Ajouter ». webring.space s'ouvre maintenant depuis ton écran d'accueil, comme une app."
   },
-  "update": {
-    "title": "Mise à jour disponible",
-    "body": "Recharge pour obtenir la dernière version de webring.space.",
-    "action": "Recharger",
-    "updating": "Mise à jour de webring.space…"
-  },
   "explore": {
     "title": "Explorer",
     "headline": "Des webrings pour toutes les personnes ayant un compte atmosphere",

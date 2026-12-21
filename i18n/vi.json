@@ -74,12 +74,6 @@
     "iosStepAdd": "Cuộn xuống và chọn “Thêm vào Màn hình chính”.",
     "iosStepConfirm": "Chạm vào “Thêm”. Giờ webring.space mở từ màn hình chính như một ứng dụng."
   },
-  "update": {
-    "title": "Có bản cập nhật",
-    "body": "Tải lại để dùng phiên bản mới nhất của webring.space.",
-    "action": "Tải lại",
-    "updating": "Đang cập nhật webring.space…"
-  },
   "explore": {
     "title": "Khám phá",
     "headline": "Webring cho mọi người có tài khoản atmosphere",

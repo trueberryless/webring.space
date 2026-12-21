@@ -74,12 +74,6 @@
     "iosStepAdd": "Aşağı kaydırın ve “Ana Ekrana Ekle”yi seçin.",
     "iosStepConfirm": "“Ekle”ye dokun. webring.space artık ana ekranından bir uygulama gibi açılıyor."
   },
-  "update": {
-    "title": "Güncelleme mevcut",
-    "body": "webring.space'in en yeni sürümünü almak için sayfayı yenile.",
-    "action": "Yeniden yükle",
-    "updating": "webring.space güncelleniyor…"
-  },
   "explore": {
     "title": "Keşfet",
     "headline": "atmosphere hesabı olan herkes için webring'ler",

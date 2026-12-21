@@ -74,12 +74,6 @@
     "iosStepAdd": "גללו מטה ובחרו “הוספה למסך הבית”.",
     "iosStepConfirm": "יש להקיש על „הוספה”. עכשיו webring.space נפתח ממסך הבית כמו אפליקציה."
   },
-  "update": {
-    "title": "יש עדכון זמין",
-    "body": "טעינה מחדש תביא את הגרסה החדשה ביותר של webring.space.",
-    "action": "טעינה מחדש",
-    "updating": "webring.space מתעדכן…"
-  },
   "explore": {
     "title": "גילוי",
     "headline": "טבעות רשת לכל מי שיש לו חשבון atmosphere",

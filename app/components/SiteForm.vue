@@ -41,7 +41,7 @@ async function submit() {
 </script>
 
 <template>
-  <form ref="form" class="space-y-5" novalidate @submit.prevent="submit">
+  <form ref="form" data-draft class="space-y-5" novalidate @submit.prevent="submit">
     <UFormField
       :label="$t('join.url')"
       name="url"

@@ -74,12 +74,6 @@
     "iosStepAdd": "Scrolla ner och välj ”Lägg till på hemskärmen”.",
     "iosStepConfirm": "Tryck på ”Lägg till”. Nu öppnas webring.space från hemskärmen som en app."
   },
-  "update": {
-    "title": "Uppdatering tillgänglig",
-    "body": "Ladda om för att få den senaste versionen av webring.space.",
-    "action": "Ladda om",
-    "updating": "Uppdaterar webring.space…"
-  },
   "explore": {
     "title": "Utforska",
     "headline": "Webbringar för alla med ett atmosphere-konto",

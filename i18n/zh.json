@@ -74,12 +74,6 @@
     "iosStepAdd": "向下滚动，选择“添加到主屏幕”。",
     "iosStepConfirm": "轻点“添加”。现在 webring.space 会像应用一样从主屏幕打开。"
   },
-  "update": {
-    "title": "有可用更新",
-    "body": "刷新页面以获取 webring.space 的最新版本。",
-    "action": "重新加载",
-    "updating": "正在更新 webring.space…"
-  },
   "explore": {
     "title": "发现",
     "headline": "人人都能用 atmosphere 账号加入网环",

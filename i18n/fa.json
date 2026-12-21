@@ -74,12 +74,6 @@
     "iosStepAdd": "به پایین بروید و «Add to Home Screen» را انتخاب کنید.",
     "iosStepConfirm": "روی «افزودن» بزن. حالا webring.space مثل یک برنامه از صفحهٔ اصلی باز می‌شود."
   },
-  "update": {
-    "title": "به‌روزرسانی در دسترس است",
-    "body": "برای دریافت تازه‌ترین نسخهٔ webring.space صفحه را دوباره بارگیری کن.",
-    "action": "بارگذاری مجدد",
-    "updating": "در حال به‌روزرسانی webring.space…"
-  },
   "explore": {
     "title": "کاوش",
     "headline": "وب‌رینگ برای همهٔ کسانی که حساب atmosphere دارند",

@@ -74,12 +74,6 @@
     "iosStepAdd": "Pomaknite se prema dolje i odaberite „Dodaj na početni zaslon“.",
     "iosStepConfirm": "Dodirni „Dodaj”. webring.space se sada otvara s početnog zaslona kao aplikacija."
   },
-  "update": {
-    "title": "Dostupno je ažuriranje",
-    "body": "Osvježi stranicu da dobiješ najnoviju verziju webring.space.",
-    "action": "Ponovno učitaj",
-    "updating": "webring.space se ažurira…"
-  },
   "explore": {
     "title": "Istraži",
     "headline": "Webringovi za svakoga s atmosphere računom",
