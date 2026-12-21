@@ -81,6 +81,15 @@ test('code reads left to right inside right-to-left text', async ({ page, contex
   await expect(code).toHaveCSS('unicode-bidi', 'isolate')
 })
 
+test('the arcade font covers polish letters', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'webring-locale', value: 'pl', url: String(baseURL) }])
+  await page.goto('/')
+  const ranges = await page.evaluate(() =>
+    [...document.fonts].filter((font) => font.family.includes('Press Start 2P')).map((font) => font.unicodeRange),
+  )
+  expect(ranges.some((range) => /\bU\+0*100-/i.test(range))).toBe(true)
+})
+
 test('the home page comes in the language of each visitor', async ({ request }) => {
   await request.get('/')
   const response = await request.get('/', { headers: { cookie: 'webring-locale=de' } })

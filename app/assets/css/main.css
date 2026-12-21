@@ -2,7 +2,7 @@
 @import '@nuxt/ui';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/pixelify-sans';
-@import '@fontsource/press-start-2p/latin-400.css';
+@import '@fontsource/press-start-2p';
 
 @layer app.tokens, app.base, app.retro, app.a11y;
 
