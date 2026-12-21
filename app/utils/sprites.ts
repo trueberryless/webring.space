@@ -349,7 +349,7 @@ export function spriteToTilePaths(rows: readonly string[], palette: Record<strin
 }
 
 export function mirrorSprite(rows: readonly string[]): string[] {
-  return rows.map((row) => [...row].reverse().join(''))
+  return rows.map((row) => [...row].toReversed().join(''))
 }
 
 export function spriteToOutlinePath(rows: readonly string[]): string {
