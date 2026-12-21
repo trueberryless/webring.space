@@ -225,7 +225,17 @@
     "localNote": "A beállításaid ezen az eszközön vannak mentve. Jelentkezz be, hogy a többi eszközödön is meglegyenek.",
     "thisDevice": "Ez az eszköz",
     "deleteAllBody": "Törli a fiókodból az összes általad indított webringet, minden ringbe felvett oldaladat és a beállításaidat, majd kijelentkeztet.",
-    "deleteAllDoneBody": "A webringjeidet, oldalaidat és beállításaidat eltávolítottuk a fiókodból."
+    "deleteAllDoneBody": "A webringjeidet, oldalaidat és beállításaidat eltávolítottuk a fiókodból.",
+    "general": "Általános",
+    "sections": "Beállítási részek",
+    "accentHint": "Válassz bármilyen színt. A webring.space úgy állítja be az árnyalatát, hogy a szöveg világos és sötét módban is jól olvasható legyen.",
+    "accentField": "Színárnyalat és intenzitás",
+    "accentValue": "Színárnyalat {hue}°, intenzitás {intensity}%",
+    "hexColor": "Hex kód",
+    "account": "Fiók",
+    "signedInAs": "Bejelentkezve mint {handle}",
+    "dangerZone": "Veszélyzóna",
+    "guestTitle": "Csak ezen az eszközön mentve"
   },
   "translations": {
     "title": "Fordítások és AI",

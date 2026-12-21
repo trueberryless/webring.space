@@ -225,7 +225,17 @@
     "localNote": "Mipangilio yako imehifadhiwa kwenye kifaa hiki. Ingia ili uitumie kwenye vifaa vyako vingine.",
     "thisDevice": "Kifaa hiki",
     "deleteAllBody": "Hufuta kwenye akaunti yako kila webring uliyoanzisha, kila tovuti uliyoongeza kwenye pete na mipangilio yako, kisha hukutoa.",
-    "deleteAllDoneBody": "Webring, tovuti na mipangilio yako imeondolewa kwenye akaunti yako."
+    "deleteAllDoneBody": "Webring, tovuti na mipangilio yako imeondolewa kwenye akaunti yako.",
+    "general": "Jumla",
+    "sections": "Sehemu za mipangilio",
+    "accentHint": "Chagua rangi yoyote unayopenda. webring.space hurekebisha kivuli chake ili maandishi yasomeke kwa urahisi katika hali ya mwanga na giza.",
+    "accentField": "Rangi na ukolezi",
+    "accentValue": "Rangi {hue}°, ukolezi {intensity}%",
+    "hexColor": "Msimbo wa hex",
+    "account": "Akaunti",
+    "signedInAs": "Umeingia kama {handle}",
+    "dangerZone": "Eneo la hatari",
+    "guestTitle": "Imehifadhiwa kwenye kifaa hiki pekee"
   },
   "translations": {
     "title": "Tafsiri na AI",

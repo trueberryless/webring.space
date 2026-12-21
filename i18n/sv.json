@@ -225,7 +225,17 @@
     "localNote": "Dina inställningar sparas på den här enheten. Logga in för att ta med dem till dina andra enheter.",
     "thisDevice": "Den här enheten",
     "deleteAllBody": "Tar bort varje webbring du har startat, varje sajt du har lagt till i en ring och dina inställningar från ditt konto, och loggar sedan ut dig.",
-    "deleteAllDoneBody": "Dina webbringar, sajter och inställningar har tagits bort från ditt konto."
+    "deleteAllDoneBody": "Dina webbringar, sajter och inställningar har tagits bort från ditt konto.",
+    "general": "Allmänt",
+    "sections": "Delar av inställningarna",
+    "accentHint": "Välj vilken färg du vill. webring.space justerar nyansen så att texten är lätt att läsa i ljust och mörkt läge.",
+    "accentField": "Färgton och intensitet",
+    "accentValue": "Färgton {hue}°, intensitet {intensity} %",
+    "hexColor": "Hexkod",
+    "account": "Konto",
+    "signedInAs": "Inloggad som {handle}",
+    "dangerZone": "Riskzon",
+    "guestTitle": "Sparas bara på den här enheten"
   },
   "translations": {
     "title": "Översättningar och AI",

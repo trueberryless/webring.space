@@ -225,7 +225,17 @@
     "localNote": "Twoje ustawienia są zapisane na tym urządzeniu. Zaloguj się, aby mieć je na innych urządzeniach.",
     "thisDevice": "To urządzenie",
     "deleteAllBody": "Usuwa z Twojego konta każdy założony webring, każdą stronę dodaną do ringu i Twoje ustawienia, a potem Cię wylogowuje.",
-    "deleteAllDoneBody": "Twoje webringi, strony i ustawienia zostały usunięte z konta."
+    "deleteAllDoneBody": "Twoje webringi, strony i ustawienia zostały usunięte z konta.",
+    "general": "Ogólne",
+    "sections": "Sekcje ustawień",
+    "accentHint": "Wybierz dowolny kolor. webring.space dopasuje jego odcień, aby tekst był czytelny w trybie jasnym i ciemnym.",
+    "accentField": "Odcień i intensywność",
+    "accentValue": "Odcień {hue}°, intensywność {intensity}%",
+    "hexColor": "Kod hex",
+    "account": "Konto",
+    "signedInAs": "Zalogowano jako {handle}",
+    "dangerZone": "Strefa zagrożenia",
+    "guestTitle": "Zapisane tylko na tym urządzeniu"
   },
   "translations": {
     "title": "Tłumaczenia i AI",

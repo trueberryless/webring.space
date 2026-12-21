@@ -225,7 +225,17 @@
     "localNote": "Cài đặt của bạn được lưu trên thiết bị này. Đăng nhập để dùng trên các thiết bị khác.",
     "thisDevice": "Thiết bị này",
     "deleteAllBody": "Xóa khỏi tài khoản mọi webring bạn đã lập, mọi trang bạn đã thêm vào vòng và cài đặt của bạn, rồi đăng xuất.",
-    "deleteAllDoneBody": "Webring, trang và cài đặt của bạn đã được xóa khỏi tài khoản."
+    "deleteAllDoneBody": "Webring, trang và cài đặt của bạn đã được xóa khỏi tài khoản.",
+    "general": "Chung",
+    "sections": "Các mục cài đặt",
+    "accentHint": "Chọn bất kỳ màu nào bạn thích. webring.space điều chỉnh sắc độ để chữ luôn dễ đọc ở chế độ sáng và tối.",
+    "accentField": "Sắc màu và độ đậm",
+    "accentValue": "Sắc màu {hue}°, độ đậm {intensity}%",
+    "hexColor": "Mã hex",
+    "account": "Tài khoản",
+    "signedInAs": "Đã đăng nhập với {handle}",
+    "dangerZone": "Vùng nguy hiểm",
+    "guestTitle": "Chỉ lưu trên thiết bị này"
   },
   "translations": {
     "title": "Bản dịch & AI",

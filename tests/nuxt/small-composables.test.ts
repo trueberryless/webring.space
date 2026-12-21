@@ -85,6 +85,19 @@ describe('useAccent', () => {
     restoreAccent()
     expect(accent.value).toBe('#06b6d4')
   })
+
+  it('previews a color without keeping it and goes back to the chosen one', async () => {
+    const { accent, previewAccent, setAccent } = await inSetup(() => useAccent())
+    const style = document.documentElement.style
+    setAccent('#3b82f6')
+    const chosen = style.getPropertyValue('--accent-light')
+    previewAccent('#f43f5e')
+    expect(style.getPropertyValue('--accent-light')).not.toBe(chosen)
+    expect(accent.value).toBe('#3b82f6')
+    expect(localStorage.getItem('webring-accent')).toBe('#3b82f6')
+    previewAccent(null)
+    expect(style.getPropertyValue('--accent-light')).toBe(chosen)
+  })
 })
 
 describe('useInstallApp', () => {

@@ -225,7 +225,17 @@
     "localNote": "설정은 이 기기에 저장됩니다. 로그인하면 다른 기기에서도 쓸 수 있습니다.",
     "thisDevice": "이 기기",
     "deleteAllBody": "내가 만든 모든 웹링, 링에 추가한 모든 사이트, 설정을 계정에서 지운 뒤 로그아웃해요.",
-    "deleteAllDoneBody": "웹링, 사이트, 설정을 계정에서 지웠어요."
+    "deleteAllDoneBody": "웹링, 사이트, 설정을 계정에서 지웠어요.",
+    "general": "일반",
+    "sections": "설정 섹션",
+    "accentHint": "원하는 색을 골라 보세요. 라이트 모드와 다크 모드에서 글자가 잘 읽히도록 webring.space가 색조를 맞춰 줍니다.",
+    "accentField": "색조와 선명도",
+    "accentValue": "색조 {hue}°, 선명도 {intensity}%",
+    "hexColor": "Hex 코드",
+    "account": "계정",
+    "signedInAs": "{handle}(으)로 로그인됨",
+    "dangerZone": "위험 구역",
+    "guestTitle": "이 기기에만 저장됨"
   },
   "translations": {
     "title": "번역 및 AI",

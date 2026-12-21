@@ -225,7 +225,17 @@
     "localNote": "Tes paramètres sont enregistrés sur cet appareil. Connecte-toi pour les retrouver sur tes autres appareils.",
     "thisDevice": "Cet appareil",
     "deleteAllBody": "Supprime de ton compte chaque webring que tu as lancé, chaque site que tu as ajouté à un ring et tes réglages, puis te déconnecte.",
-    "deleteAllDoneBody": "Tes webrings, sites et réglages ont été supprimés de ton compte."
+    "deleteAllDoneBody": "Tes webrings, sites et réglages ont été supprimés de ton compte.",
+    "general": "Général",
+    "sections": "Sections des réglages",
+    "accentHint": "Choisis la couleur que tu veux. webring.space ajuste sa nuance pour que le texte reste lisible en mode clair et sombre.",
+    "accentField": "Teinte et intensité",
+    "accentValue": "Teinte {hue}°, intensité {intensity} %",
+    "hexColor": "Code hex",
+    "account": "Compte",
+    "signedInAs": "Connecté en tant que {handle}",
+    "dangerZone": "Zone de danger",
+    "guestTitle": "Enregistré uniquement sur cet appareil"
   },
   "translations": {
     "title": "Traductions et IA",

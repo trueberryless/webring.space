@@ -225,7 +225,17 @@
     "localNote": "Tus ajustes se guardan en este dispositivo. Inicia sesión para llevarlos a tus otros dispositivos.",
     "thisDevice": "Este dispositivo",
     "deleteAllBody": "Elimina de tu cuenta cada webring que creaste, cada sitio que añadiste a un ring y tus ajustes, y después cierra tu sesión.",
-    "deleteAllDoneBody": "Se quitaron tus webrings, sitios y ajustes de tu cuenta."
+    "deleteAllDoneBody": "Se quitaron tus webrings, sitios y ajustes de tu cuenta.",
+    "general": "General",
+    "sections": "Secciones de los ajustes",
+    "accentHint": "Elige el color que quieras. webring.space ajusta su tono para que el texto se lea bien en modo claro y oscuro.",
+    "accentField": "Tono e intensidad",
+    "accentValue": "Tono {hue}°, intensidad {intensity} %",
+    "hexColor": "Código hex",
+    "account": "Cuenta",
+    "signedInAs": "Sesión iniciada como {handle}",
+    "dangerZone": "Zona de peligro",
+    "guestTitle": "Guardado solo en este dispositivo"
   },
   "translations": {
     "title": "Traducciones e IA",

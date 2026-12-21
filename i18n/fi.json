@@ -225,7 +225,17 @@
     "localNote": "Asetuksesi tallennetaan tälle laitteelle. Kirjaudu sisään, niin saat ne muillekin laitteillesi.",
     "thisDevice": "Tämä laite",
     "deleteAllBody": "Poistaa tililtäsi jokaisen perustamasi webringin, jokaisen ringiin lisäämäsi sivuston ja asetuksesi, ja kirjaa sinut sitten ulos.",
-    "deleteAllDoneBody": "Webringisi, sivustosi ja asetuksesi poistettiin tililtäsi."
+    "deleteAllDoneBody": "Webringisi, sivustosi ja asetuksesi poistettiin tililtäsi.",
+    "general": "Yleiset",
+    "sections": "Asetusten osiot",
+    "accentHint": "Valitse mikä tahansa väri. webring.space säätää sävyä niin, että teksti on helppo lukea vaaleassa ja tummassa tilassa.",
+    "accentField": "Sävy ja voimakkuus",
+    "accentValue": "Sävy {hue}°, voimakkuus {intensity} %",
+    "hexColor": "Hex-koodi",
+    "account": "Tili",
+    "signedInAs": "Kirjautunut käyttäjänä {handle}",
+    "dangerZone": "Vaaravyöhyke",
+    "guestTitle": "Tallennettu vain tälle laitteelle"
   },
   "translations": {
     "title": "Käännökset ja tekoäly",

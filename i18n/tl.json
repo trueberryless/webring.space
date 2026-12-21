@@ -225,7 +225,17 @@
     "localNote": "Naka-save sa device na ito ang mga setting mo. Mag-sign in para dalhin ang mga ito sa iba mong device.",
     "thisDevice": "Device na ito",
     "deleteAllBody": "Binubura sa account mo ang bawat webring na sinimulan mo, ang bawat site na idinagdag mo sa isang ring at ang mga setting mo, saka ka sine-sign out.",
-    "deleteAllDoneBody": "Naalis na sa account mo ang mga webring, site at setting mo."
+    "deleteAllDoneBody": "Naalis na sa account mo ang mga webring, site at setting mo.",
+    "general": "Pangkalahatan",
+    "sections": "Mga bahagi ng settings",
+    "accentHint": "Pumili ng kahit anong kulay na gusto mo. Inaayos ng webring.space ang shade nito para madaling mabasa ang text sa light at dark mode.",
+    "accentField": "Hue at tingkad",
+    "accentValue": "Hue {hue}°, tingkad {intensity}%",
+    "hexColor": "Hex code",
+    "account": "Account",
+    "signedInAs": "Naka-sign in bilang {handle}",
+    "dangerZone": "Delikadong bahagi",
+    "guestTitle": "Sa device na ito lang naka-save"
   },
   "translations": {
     "title": "Mga Salin at AI",

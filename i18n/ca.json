@@ -225,7 +225,17 @@
     "localNote": "La configuració es desa en aquest dispositiu. Inicia la sessió per portar-la als altres dispositius.",
     "thisDevice": "Aquest dispositiu",
     "deleteAllBody": "Elimina del teu compte cada webring que has creat, cada web que has afegit a un ring i la teva configuració, i després tanca la sessió.",
-    "deleteAllDoneBody": "S'han eliminat del teu compte els teus webrings, webs i configuració."
+    "deleteAllDoneBody": "S'han eliminat del teu compte els teus webrings, webs i configuració.",
+    "general": "General",
+    "sections": "Seccions de la configuració",
+    "accentHint": "Tria el color que vulguis. webring.space n’ajusta el to perquè el text es llegeixi bé en mode clar i fosc.",
+    "accentField": "To i intensitat",
+    "accentValue": "To {hue}°, intensitat {intensity}%",
+    "hexColor": "Codi hex",
+    "account": "Compte",
+    "signedInAs": "Has iniciat la sessió com a {handle}",
+    "dangerZone": "Zona de perill",
+    "guestTitle": "Desat només en aquest dispositiu"
   },
   "translations": {
     "title": "Traduccions i IA",

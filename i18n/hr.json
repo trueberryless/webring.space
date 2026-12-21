@@ -225,7 +225,17 @@
     "localNote": "Postavke se spremaju na ovom uređaju. Prijavite se da ih imate i na drugim uređajima.",
     "thisDevice": "Ovaj uređaj",
     "deleteAllBody": "Briše s tvog računa svaki webring koji si pokrenuo, svaku stranicu koju si dodao u ring i tvoje postavke, a zatim te odjavljuje.",
-    "deleteAllDoneBody": "Tvoji webringovi, stranice i postavke uklonjeni su s računa."
+    "deleteAllDoneBody": "Tvoji webringovi, stranice i postavke uklonjeni su s računa.",
+    "general": "Općenito",
+    "sections": "Odjeljci postavki",
+    "accentHint": "Odaberite bilo koju boju. webring.space prilagođava njezinu nijansu kako bi tekst bio lako čitljiv u svijetlom i tamnom načinu.",
+    "accentField": "Nijansa i intenzitet",
+    "accentValue": "Nijansa {hue}°, intenzitet {intensity} %",
+    "hexColor": "Hex kôd",
+    "account": "Račun",
+    "signedInAs": "Prijavljeni ste kao {handle}",
+    "dangerZone": "Opasna zona",
+    "guestTitle": "Spremljeno samo na ovom uređaju"
   },
   "translations": {
     "title": "Prijevodi i AI",

@@ -225,7 +225,17 @@
     "localNote": "Your settings are saved on this device. Sign in to take them to your other devices.",
     "thisDevice": "This device",
     "deleteAllBody": "Deletes every webring you started, every site you added to a ring and your settings from your account, then signs you out.",
-    "deleteAllDoneBody": "Your webrings, sites and settings were removed from your account."
+    "deleteAllDoneBody": "Your webrings, sites and settings were removed from your account.",
+    "general": "General",
+    "sections": "Settings sections",
+    "accentHint": "Pick any color you like. webring.space adjusts its shade so text stays easy to read in light and dark mode.",
+    "accentField": "Hue and intensity",
+    "accentValue": "Hue {hue}°, intensity {intensity}%",
+    "hexColor": "Hex code",
+    "account": "Account",
+    "signedInAs": "Signed in as {handle}",
+    "dangerZone": "Danger zone",
+    "guestTitle": "Saved on this device only"
   },
   "translations": {
     "title": "Translations & AI",

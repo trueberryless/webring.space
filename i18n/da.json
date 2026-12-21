@@ -225,7 +225,17 @@
     "localNote": "Dine indstillinger gemmes på denne enhed. Log ind for at tage dem med til dine andre enheder.",
     "thisDevice": "Denne enhed",
     "deleteAllBody": "Sletter alle webrings, du har startet, alle sider, du har føjet til en ring, og dine indstillinger fra din konto og logger dig derefter ud.",
-    "deleteAllDoneBody": "Dine webrings, sider og indstillinger blev fjernet fra din konto."
+    "deleteAllDoneBody": "Dine webrings, sider og indstillinger blev fjernet fra din konto.",
+    "general": "Generelt",
+    "sections": "Indstillingssektioner",
+    "accentHint": "Vælg den farve, du kan lide. webring.space justerer nuancen, så teksten er nem at læse i lyst og mørkt tema.",
+    "accentField": "Farvetone og intensitet",
+    "accentValue": "Farvetone {hue}°, intensitet {intensity} %",
+    "hexColor": "Hex-kode",
+    "account": "Konto",
+    "signedInAs": "Logget ind som {handle}",
+    "dangerZone": "Farezone",
+    "guestTitle": "Kun gemt på denne enhed"
   },
   "translations": {
     "title": "Oversættelser og AI",

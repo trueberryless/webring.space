@@ -225,7 +225,17 @@
     "localNote": "Je instellingen worden op dit apparaat bewaard. Log in om ze mee te nemen naar je andere apparaten.",
     "thisDevice": "Dit apparaat",
     "deleteAllBody": "Verwijdert elke webring die je bent begonnen, elke site die je aan een ring hebt toegevoegd en je instellingen uit je account, en logt je daarna uit.",
-    "deleteAllDoneBody": "Je webrings, sites en instellingen zijn uit je account verwijderd."
+    "deleteAllDoneBody": "Je webrings, sites en instellingen zijn uit je account verwijderd.",
+    "general": "Algemeen",
+    "sections": "Onderdelen van de instellingen",
+    "accentHint": "Kies elke kleur die je wilt. webring.space past de tint aan zodat tekst goed leesbaar blijft in lichte en donkere modus.",
+    "accentField": "Tint en intensiteit",
+    "accentValue": "Tint {hue}°, intensiteit {intensity}%",
+    "hexColor": "Hexcode",
+    "account": "Account",
+    "signedInAs": "Ingelogd als {handle}",
+    "dangerZone": "Gevarenzone",
+    "guestTitle": "Alleen op dit apparaat opgeslagen"
   },
   "translations": {
     "title": "Vertalingen en AI",

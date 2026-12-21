@@ -225,7 +225,17 @@
     "localNote": "你的设置保存在这台设备上。登录后即可在其他设备上使用。",
     "thisDevice": "此设备",
     "deleteAllBody": "从你的账号中删除你发起的每个网环、你加入网环的每个网站以及你的设置，然后退出登录。",
-    "deleteAllDoneBody": "你的网环、网站和设置已从账号中移除。"
+    "deleteAllDoneBody": "你的网环、网站和设置已从账号中移除。",
+    "general": "通用",
+    "sections": "设置分区",
+    "accentHint": "选择你喜欢的任何颜色。webring.space 会调整色调，让文字在浅色和深色模式下都清晰易读。",
+    "accentField": "色相和浓度",
+    "accentValue": "色相 {hue}°，浓度 {intensity}%",
+    "hexColor": "十六进制代码",
+    "account": "账户",
+    "signedInAs": "已登录为 {handle}",
+    "dangerZone": "危险区域",
+    "guestTitle": "仅保存在此设备上"
   },
   "translations": {
     "title": "翻译与 AI",

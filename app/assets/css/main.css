@@ -9,6 +9,7 @@
 @import './tokens/theme.css' layer(app.tokens);
 @import './base.css' layer(app.base);
 @import './app.css' layer(components);
+@import './settings.css' layer(components);
 @import './retro.css' layer(app.retro);
 @import './a11y.css' layer(app.a11y);
 

@@ -5,7 +5,15 @@ test.beforeEach(async ({ page }) => {
   await serveAppview(page)
 })
 
-for (const path of ['/', '/settings', '/login', '/translations', '/developers']) {
+for (const path of [
+  '/',
+  '/settings',
+  '/settings?tab=appearance',
+  '/settings?tab=data',
+  '/login',
+  '/translations',
+  '/developers',
+]) {
   test(`${path} fits a phone without horizontal scrolling`, async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole('main')).toBeVisible()

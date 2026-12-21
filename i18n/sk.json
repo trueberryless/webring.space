@@ -225,7 +225,17 @@
     "localNote": "Nastavenia sa ukladajú na tomto zariadení. Prihlás sa a maj ich aj na ďalších zariadeniach.",
     "thisDevice": "Toto zariadenie",
     "deleteAllBody": "Odstráni z tvojho účtu každý webring, ktorý si založil, každý web, ktorý si pridal do ringu, aj tvoje nastavenia a potom ťa odhlási.",
-    "deleteAllDoneBody": "Tvoje webringy, weby a nastavenia boli z účtu odstránené."
+    "deleteAllDoneBody": "Tvoje webringy, weby a nastavenia boli z účtu odstránené.",
+    "general": "Všeobecné",
+    "sections": "Časti nastavení",
+    "accentHint": "Vyber si ľubovoľnú farbu. webring.space upraví jej odtieň, aby bol text dobre čitateľný v svetlom aj tmavom režime.",
+    "accentField": "Odtieň a sýtosť",
+    "accentValue": "Odtieň {hue}°, sýtosť {intensity} %",
+    "hexColor": "Hex kód",
+    "account": "Účet",
+    "signedInAs": "Prihlásený ako {handle}",
+    "dangerZone": "Nebezpečná zóna",
+    "guestTitle": "Uložené iba v tomto zariadení"
   },
   "translations": {
     "title": "Preklady a AI",

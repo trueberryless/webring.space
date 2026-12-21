@@ -225,7 +225,17 @@
     "localNote": "Deine Einstellungen werden auf diesem Gerät gespeichert. Melde dich an, um sie auf deine anderen Geräte mitzunehmen.",
     "thisDevice": "Dieses Gerät",
     "deleteAllBody": "Löscht jeden Webring, den du gestartet hast, jede Seite, die du einem Ring hinzugefügt hast, und deine Einstellungen aus deinem Account und meldet dich dann ab.",
-    "deleteAllDoneBody": "Deine Webringe, Seiten und Einstellungen wurden aus deinem Account entfernt."
+    "deleteAllDoneBody": "Deine Webringe, Seiten und Einstellungen wurden aus deinem Account entfernt.",
+    "general": "Allgemein",
+    "sections": "Bereiche der Einstellungen",
+    "accentHint": "Wähle eine beliebige Farbe. webring.space passt den Farbton an, damit Text im hellen und dunklen Modus gut lesbar bleibt.",
+    "accentField": "Farbton und Intensität",
+    "accentValue": "Farbton {hue}°, Intensität {intensity} %",
+    "hexColor": "Hex-Code",
+    "account": "Konto",
+    "signedInAs": "Angemeldet als {handle}",
+    "dangerZone": "Gefahrenzone",
+    "guestTitle": "Nur auf diesem Gerät gespeichert"
   },
   "translations": {
     "title": "Übersetzungen & KI",

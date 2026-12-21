@@ -225,7 +225,17 @@
     "localNote": "Tetapan anda disimpan pada peranti ini. Log masuk untuk membawanya ke peranti lain.",
     "thisDevice": "Peranti ini",
     "deleteAllBody": "Memadam setiap webring yang anda mulakan, setiap laman yang anda tambah ke ring dan tetapan anda daripada akaun anda, kemudian log keluar.",
-    "deleteAllDoneBody": "Webring, laman dan tetapan anda telah dibuang daripada akaun anda."
+    "deleteAllDoneBody": "Webring, laman dan tetapan anda telah dibuang daripada akaun anda.",
+    "general": "Umum",
+    "sections": "Bahagian tetapan",
+    "accentHint": "Pilih apa-apa warna yang anda suka. webring.space melaraskan tonanya supaya teks mudah dibaca dalam mod cerah dan gelap.",
+    "accentField": "Rona dan keamatan",
+    "accentValue": "Rona {hue}°, keamatan {intensity}%",
+    "hexColor": "Kod hex",
+    "account": "Akaun",
+    "signedInAs": "Log masuk sebagai {handle}",
+    "dangerZone": "Zon bahaya",
+    "guestTitle": "Disimpan pada peranti ini sahaja"
   },
   "translations": {
     "title": "Terjemahan & AI",

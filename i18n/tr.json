@@ -225,7 +225,17 @@
     "localNote": "Ayarların bu cihaza kaydedilir. Diğer cihazlarında da kullanmak için giriş yap.",
     "thisDevice": "Bu cihaz",
     "deleteAllBody": "Başlattığın her webring'i, bir halkaya eklediğin her siteyi ve ayarlarını hesabından siler, ardından oturumunu kapatır.",
-    "deleteAllDoneBody": "Webring'lerin, sitelerin ve ayarların hesabından kaldırıldı."
+    "deleteAllDoneBody": "Webring'lerin, sitelerin ve ayarların hesabından kaldırıldı.",
+    "general": "Genel",
+    "sections": "Ayar bölümleri",
+    "accentHint": "İstediğin rengi seç. webring.space tonunu, metin açık ve koyu modda kolayca okunacak şekilde ayarlar.",
+    "accentField": "Renk tonu ve yoğunluk",
+    "accentValue": "Renk tonu {hue}°, yoğunluk %{intensity}",
+    "hexColor": "Hex kodu",
+    "account": "Hesap",
+    "signedInAs": "{handle} olarak giriş yapıldı",
+    "dangerZone": "Tehlikeli bölge",
+    "guestTitle": "Yalnızca bu cihazda saklanıyor"
   },
   "translations": {
     "title": "Çeviriler ve AI",

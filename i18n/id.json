@@ -225,7 +225,17 @@
     "localNote": "Pengaturanmu disimpan di perangkat ini. Masuk untuk membawanya ke perangkat lain.",
     "thisDevice": "Perangkat ini",
     "deleteAllBody": "Menghapus setiap webring yang kamu mulai, setiap situs yang kamu tambahkan ke ring, dan pengaturanmu dari akunmu, lalu mengeluarkanmu.",
-    "deleteAllDoneBody": "Webring, situs, dan pengaturanmu sudah dihapus dari akunmu."
+    "deleteAllDoneBody": "Webring, situs, dan pengaturanmu sudah dihapus dari akunmu.",
+    "general": "Umum",
+    "sections": "Bagian pengaturan",
+    "accentHint": "Pilih warna apa saja yang kamu suka. webring.space menyesuaikan nuansanya agar teks tetap mudah dibaca di mode terang dan gelap.",
+    "accentField": "Rona dan intensitas",
+    "accentValue": "Rona {hue}°, intensitas {intensity}%",
+    "hexColor": "Kode hex",
+    "account": "Akun",
+    "signedInAs": "Masuk sebagai {handle}",
+    "dangerZone": "Zona berbahaya",
+    "guestTitle": "Hanya tersimpan di perangkat ini"
   },
   "translations": {
     "title": "Terjemahan & AI",

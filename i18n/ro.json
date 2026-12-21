@@ -225,7 +225,17 @@
     "localNote": "Setările tale sunt salvate pe acest dispozitiv. Conectează-te ca să le ai și pe celelalte dispozitive.",
     "thisDevice": "Acest dispozitiv",
     "deleteAllBody": "Șterge din contul tău fiecare webring pe care l-ai pornit, fiecare site pe care l-ai adăugat într-un ring și setările tale, apoi te deconectează.",
-    "deleteAllDoneBody": "Webringurile, site-urile și setările tale au fost eliminate din cont."
+    "deleteAllDoneBody": "Webringurile, site-urile și setările tale au fost eliminate din cont.",
+    "general": "General",
+    "sections": "Secțiuni ale setărilor",
+    "accentHint": "Alege orice culoare îți place. webring.space îi ajustează nuanța ca textul să rămână ușor de citit în modul luminos și întunecat.",
+    "accentField": "Nuanță și intensitate",
+    "accentValue": "Nuanță {hue}°, intensitate {intensity}%",
+    "hexColor": "Cod hex",
+    "account": "Cont",
+    "signedInAs": "Conectat ca {handle}",
+    "dangerZone": "Zonă periculoasă",
+    "guestTitle": "Salvat doar pe acest dispozitiv"
   },
   "translations": {
     "title": "Traduceri și AI",
