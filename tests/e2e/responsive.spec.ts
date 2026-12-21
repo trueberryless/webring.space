@@ -90,6 +90,15 @@ test('the arcade font covers polish letters', async ({ page, context, baseURL })
   expect(ranges.some((range) => /\bU\+0*100-/i.test(range))).toBe(true)
 })
 
+test('arabic labels keep their letters joined and readable', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'webring-locale', value: 'ar', url: String(baseURL) }])
+  await page.goto('/login')
+  const kicker = page.locator('.kicker').first()
+  await expect(kicker).toHaveCSS('letter-spacing', /^(0px|normal)$/)
+  await expect(kicker).toHaveCSS('font-size', '13px')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('letter-spacing', /^(0px|normal)$/)
+})
+
 test('the home page comes in the language of each visitor', async ({ request }) => {
   await request.get('/')
   const response = await request.get('/', { headers: { cookie: 'webring-locale=de' } })

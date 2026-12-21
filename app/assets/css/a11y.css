@@ -8,3 +8,25 @@
     scroll-behavior: auto !important;
   }
 }
+
+:is(:lang(ar), :lang(ckb), :lang(fa), :lang(ur)) {
+  letter-spacing: 0;
+}
+
+:is(
+    :lang(ar),
+    :lang(bn),
+    :lang(ckb),
+    :lang(fa),
+    :lang(he),
+    :lang(hi),
+    :lang(ja),
+    :lang(ko),
+    :lang(th),
+    :lang(ur),
+    :lang(zh)
+  )
+  .kicker {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
