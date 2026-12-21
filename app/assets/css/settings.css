@@ -238,13 +238,8 @@
 .accent-track {
   position: absolute;
   inset: 0;
+  container-type: size;
   pointer-events: none;
-  transform: translate(calc(var(--hx) * 100%), calc(var(--hy) * 100%));
-  transition: transform 160ms steps(4);
-}
-
-.accent-field-dragging .accent-track {
-  transition: none;
 }
 
 .accent-handle {
@@ -255,6 +250,8 @@
   height: 1.75rem;
   border: var(--edge) solid var(--ink);
   outline: 2px solid var(--surface);
+  transform: translate(calc(var(--hx) * 100cqw), calc(var(--hy) * 100cqh));
+  transition: transform 160ms steps(4);
 }
 
 .accent-handle:focus-visible {
@@ -263,6 +260,7 @@
 }
 
 .accent-field-dragging .accent-handle {
+  transition: none;
   scale: 1.2;
 }
 

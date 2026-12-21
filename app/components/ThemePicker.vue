@@ -32,10 +32,10 @@ const THEMES = [
       </span>
       <span class="theme-option-name">
         <span class="inline-flex min-w-0 items-center gap-1.5">
-          <UIcon :name="theme.icon" class="text-muted size-3.5 shrink-0" aria-hidden="true" />
+          <UIcon :name="theme.icon" class="text-muted size-3.5 shrink-0 max-md:hidden" aria-hidden="true" />
           <span class="truncate">{{ $t(`theme.${theme.value}`) }}</span>
         </span>
-        <UIcon name="i-pixelarticons-check" class="theme-option-check" aria-hidden="true" />
+        <UIcon name="i-pixelarticons-check" class="theme-option-check max-md:hidden" aria-hidden="true" />
       </span>
     </label>
   </div>
