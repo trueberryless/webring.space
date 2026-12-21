@@ -175,6 +175,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       id: 'session-expired',
       title: t('login.expired'),
       icon: 'i-pixelarticons-login',
+      ui: { icon: 'rtl:-scale-x-100' },
       color: 'warning',
       actions: [{ label: t('common.signIn'), onClick: () => void router.push('/login') }],
     })

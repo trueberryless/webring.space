@@ -250,6 +250,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
             <UButton
               v-else-if="!isLoggedIn"
               icon="i-pixelarticons-login"
+              :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
               :to="{ path: '/login', query: { redirect: route.fullPath } }"
               :label="$t('join.signIn')"
             />
@@ -331,7 +332,13 @@ const notFound = computed(() => error.value?.statusCode === 404)
                 :disabled="busy"
                 @confirm="leave"
               >
-                <UButton icon="i-pixelarticons-logout" color="error" variant="subtle" :label="$t('join.leave')" />
+                <UButton
+                  icon="i-pixelarticons-logout"
+                  :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
+                  color="error"
+                  variant="subtle"
+                  :label="$t('join.leave')"
+                />
               </ConfirmPopover>
             </div>
           </template>

@@ -42,6 +42,7 @@ const isMine = computed(() => route.path === '/me')
           to="/login"
           :label="$t('common.signIn')"
           icon="i-pixelarticons-login"
+          :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
           size="sm"
           color="neutral"
           :variant="route.path === '/login' ? 'soft' : 'ghost'"

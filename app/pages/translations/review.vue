@@ -363,7 +363,7 @@ async function send(approve: boolean) {
 <template>
   <div class="max-w-5xl py-8">
     <NuxtLink to="/translations" class="text-muted mb-4 inline-flex items-center gap-1 text-sm hover:underline">
-      <UIcon name="i-pixelarticons-arrow-left" class="size-4 rtl:rotate-180" aria-hidden="true" />
+      <UIcon name="i-pixelarticons-arrow-left" class="size-4 rtl:-scale-x-100" aria-hidden="true" />
       {{ $t('translations.title') }}
     </NuxtLink>
     <h1 class="mb-4 text-3xl font-bold tracking-tight">
@@ -528,6 +528,7 @@ async function send(approve: boolean) {
                       <UButton
                         v-if="progress.edits[row.key] !== undefined"
                         icon="i-pixelarticons-undo"
+                        :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
                         color="neutral"
                         variant="ghost"
                         size="sm"

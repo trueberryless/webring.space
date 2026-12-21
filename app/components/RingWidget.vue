@@ -8,6 +8,8 @@ const { ring, siteUrl } = defineProps<{
 }>()
 
 const { t } = useI18n()
+const { current, dir } = useLocale()
+const arrows = computed(() => (dir.value === 'rtl' ? { prev: '→', next: '←' } : { prev: '←', next: '→' }))
 const origin = useRequestURL().origin
 const { copy, copied } = useClipboard({ legacy: true })
 
@@ -30,11 +32,11 @@ function escape(text: string): string {
 
 const snippet = computed(() =>
   [
-    `<nav aria-label="${escape(t('widget.label', { name: ring.name }))}">`,
-    `  <a href="${links.value.prev}">← ${escape(t('widget.prev'))}</a>`,
+    `<nav lang="${current.value}"${dir.value === 'rtl' ? ' dir="rtl"' : ''} aria-label="${escape(t('widget.label', { name: ring.name }))}">`,
+    `  <a href="${links.value.prev}">${arrows.value.prev} ${escape(t('widget.prev'))}</a>`,
     `  <a href="${links.value.home}">${escape(ring.name)}</a>`,
     `  <a href="${links.value.random}">${escape(t('widget.random'))}</a>`,
-    `  <a href="${links.value.next}">${escape(t('widget.next'))} →</a>`,
+    `  <a href="${links.value.next}">${escape(t('widget.next'))} ${arrows.value.next}</a>`,
     `</nav>`,
   ].join('\n'),
 )
@@ -46,10 +48,10 @@ const snippet = computed(() =>
     <div
       class="border-default flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-lg border p-4 text-sm"
     >
-      <span class="text-accent">← {{ $t('widget.prev') }}</span>
+      <span class="text-accent">{{ arrows.prev }} {{ $t('widget.prev') }}</span>
       <span class="font-pixel font-semibold">{{ ring.name }}</span>
       <span class="text-accent">{{ $t('widget.random') }}</span>
-      <span class="text-accent">{{ $t('widget.next') }} →</span>
+      <span class="text-accent">{{ $t('widget.next') }} {{ arrows.next }}</span>
     </div>
     <div class="relative">
       <pre

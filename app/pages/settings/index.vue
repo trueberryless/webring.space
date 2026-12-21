@@ -45,6 +45,7 @@ async function deleteAllData() {
         <UButton
           to="/"
           icon="i-pixelarticons-arrow-left"
+          :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
           color="neutral"
           variant="ghost"
           size="sm"

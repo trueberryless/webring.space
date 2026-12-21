@@ -1,14 +1,17 @@
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import InstallBanner from '~/components/InstallBanner.vue'
 import LegalLinks from '~/components/LegalLinks.vue'
 import MemberList from '~/components/MemberList.vue'
 import RingWidget from '~/components/RingWidget.vue'
 import Developers from '~/pages/developers.vue'
 import Explore from '~/pages/index.vue'
+import Login from '~/pages/login.vue'
+import Settings from '~/pages/settings/index.vue'
 import Privacy from '~/pages/privacy.vue'
 import Terms from '~/pages/terms.vue'
 import Translations from '~/pages/translations/index.vue'
+import { switchLocale } from '~/utils/i18n'
 import '../support/reset'
 
 const RING = { did: 'did:plc:owner', handle: 'owner.test', name: 'Cozy <sites>', rkey: '3ring' }
@@ -30,6 +33,26 @@ describe('ring widget', () => {
       props: { ring: { ...RING, joinPolicy: 'invite' }, siteUrl: 'https://me.test/' },
     })
     expect(widget.find('code').text()).toContain('/go/private/did:plc:owner/3ring/random')
+  })
+})
+
+describe('ring widget in a right-to-left language', () => {
+  afterEach(() => switchLocale('en'))
+
+  it('points the arrows the way the links lead and marks the snippet as right to left', async () => {
+    await switchLocale('ar')
+    const widget = await mountSuspended(RingWidget, { props: { ring: RING, siteUrl: 'https://me.test/' } })
+    const code = widget.find('code').text()
+    expect(code).toContain('<nav lang="ar" dir="rtl"')
+    expect(code).toMatch(/prev\?from=[^"]+">→ /)
+    expect(code).toMatch(/ ←<\/a>/)
+  })
+
+  it('keeps left to right arrows and only the language in english', async () => {
+    const widget = await mountSuspended(RingWidget, { props: { ring: RING, siteUrl: 'https://me.test/' } })
+    const code = widget.find('code').text()
+    expect(code).toContain('<nav lang="en" aria-label=')
+    expect(code).toMatch(/prev\?from=[^"]+">← /)
   })
 })
 
@@ -133,5 +156,14 @@ describe('install banner', () => {
     await vi.waitFor(() => expect(banner.find('[role="region"]').exists()).toBe(true))
     expect(banner.find('img').exists()).toBe(false)
     expect(banner.find('svg[shape-rendering="crispEdges"]').exists()).toBe(true)
+  })
+})
+
+describe('direction icons', () => {
+  it('mirror in right-to-left languages', async () => {
+    const login = await mountSuspended(Login)
+    expect(login.find('.i-pixelarticons\\:arrow-right').classes()).toContain('rtl:-scale-x-100')
+    const settings = await mountSuspended(Settings)
+    expect(settings.find('.i-pixelarticons\\:arrow-left').classes()).toContain('rtl:-scale-x-100')
   })
 })

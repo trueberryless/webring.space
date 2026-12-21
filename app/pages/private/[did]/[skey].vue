@@ -213,7 +213,13 @@ function removeMember(did: string) {
               :disabled="busy"
               @confirm="leaveRing"
             >
-              <UButton icon="i-pixelarticons-logout" color="neutral" variant="subtle" :label="$t('private.leave')" />
+              <UButton
+                icon="i-pixelarticons-logout"
+                :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
+                color="neutral"
+                variant="subtle"
+                :label="$t('private.leave')"
+              />
             </ConfirmPopover>
           </div>
         </section>

@@ -94,6 +94,7 @@ async function signIn() {
         :loading="loading"
         :disabled="!identifier.trim() || !online"
         trailing-icon="i-pixelarticons-arrow-right"
+        :ui="{ trailingIcon: 'rtl:-scale-x-100' }"
       />
     </form>
 

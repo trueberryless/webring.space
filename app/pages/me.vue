@@ -27,6 +27,7 @@ watchEffect(() => {
             color="neutral"
             variant="subtle"
             icon="i-pixelarticons-logout"
+            :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
             :label="$t('common.signOut')"
             @click="signOut"
           />
