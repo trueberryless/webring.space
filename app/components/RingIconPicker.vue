@@ -22,6 +22,7 @@ const {
 type Tab = 'arcade' | 'icons' | 'upload'
 
 const { t } = useI18n()
+const { dir } = useLocale()
 const uploadAccess = useUploadAccess()
 const uid = useId()
 const tabs: Tab[] = ['arcade', 'icons', 'upload']
@@ -146,9 +147,11 @@ function clear() {
 function onTabKey(event: KeyboardEvent) {
   const visible = tabs.filter((item) => item !== 'upload' || allowUpload)
   const position = visible.indexOf(tab.value)
+  const forward = dir.value === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+  const backward = dir.value === 'rtl' ? 'ArrowRight' : 'ArrowLeft'
   const targets: Record<string, number> = {
-    ArrowRight: (position + 1) % visible.length,
-    ArrowLeft: (position - 1 + visible.length) % visible.length,
+    [forward]: (position + 1) % visible.length,
+    [backward]: (position - 1 + visible.length) % visible.length,
     Home: 0,
     End: visible.length - 1,
   }

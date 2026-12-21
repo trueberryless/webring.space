@@ -1,7 +1,8 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import RingIconPicker from '~/components/RingIconPicker.vue'
 import RingTile from '~/components/RingTile.vue'
+import { switchLocale } from '~/utils/i18n'
 import type { IconChoice } from '~/utils/ring-icon'
 import '../support/reset'
 
@@ -31,6 +32,8 @@ describe('ring tile', () => {
 })
 
 describe('ring icon picker', () => {
+  afterEach(() => switchLocale('en'))
+
   async function mountPicker(props: Record<string, unknown> = {}) {
     const updates: (IconChoice | null)[] = []
     const picker = await mountSuspended(RingIconPicker, {
@@ -68,6 +71,16 @@ describe('ring icon picker', () => {
     expect(updates.at(-1)).toEqual({ kind: 'emblem', emblem: { name: 'pixel:music', color: 'violet' } })
     await picker.find('input[type="search"]').setValue('nothing at all')
     expect(picker.text()).toContain('No icon matches that.')
+  })
+
+  it('follows the reading direction with the arrow keys in a right-to-left language', async () => {
+    await switchLocale('ar')
+    const { picker } = await mountPicker()
+    const tabs = picker.findAll('[role="tab"]')
+    await tabs[0]!.trigger('keydown', { key: 'ArrowLeft' })
+    expect(picker.find('[role="tab"][aria-selected="true"]').attributes('id')).toBe(tabs[1]!.attributes('id'))
+    await picker.find('[role="tab"][aria-selected="true"]').trigger('keydown', { key: 'ArrowRight' })
+    expect(picker.find('[role="tab"][aria-selected="true"]').attributes('id')).toBe(tabs[0]!.attributes('id'))
   })
 
   it('moves between tabs with the arrow keys and hides pictures for private rings', async () => {
