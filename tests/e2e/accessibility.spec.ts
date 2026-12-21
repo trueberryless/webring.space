@@ -40,3 +40,15 @@ test('a ring page has no serious violations in dark mode', async ({ page }) => {
   await page.waitForTimeout(300)
   expect(await seriousViolations(page)).toEqual([])
 })
+
+for (const path of ['/', '/login', '/settings', '/developers']) {
+  test(`${path} has no serious violations in arabic`, async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: 'webring-locale', value: 'ar', url: String(baseURL) }])
+    await serveAppview(page)
+    await page.goto(path)
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    await expect(page.getByRole('main')).toBeVisible()
+    await page.waitForTimeout(300)
+    expect(await seriousViolations(page)).toEqual([])
+  })
+}
