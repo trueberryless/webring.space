@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  ui: { fonts: false },
+  ui: { fonts: false, experimental: { componentDetection: true } },
 
   icon: {
     clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}'] } },
