@@ -26,7 +26,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     let pending = loading.get(code)
     if (!pending) {
       const load = catalogs[`../../i18n/${code}.json`]
-      pending = load ? load().then((messages) => i18n.global.setLocaleMessage(code, messages)) : Promise.resolve()
+      const catalog = load ? load().then((messages) => i18n.global.setLocaleMessage(code, messages)) : undefined
+      pending = Promise.all([catalog, loadUiLocale(code)]).then(() => {})
       pending.catch(() => loading.delete(code))
       loading.set(code, pending)
     }

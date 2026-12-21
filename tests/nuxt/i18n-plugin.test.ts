@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import i18nPlugin from '~/plugins/i18n'
 import { LOCALES, switchLocale } from '~/utils/i18n'
+import { loadUiLocale, uiLocaleFor } from '~/utils/ui-locale'
 import '../support/reset'
 
 async function boot() {
@@ -54,5 +55,33 @@ describe('i18n plugin', () => {
     expect(i18n.locale.value).toBe('de')
     await switchLocale('en')
     expect(i18n.locale.value).toBe('en')
+  })
+
+  it('gives the component library the language and direction of the page', async () => {
+    document.cookie = 'webring-locale=ar; path=/'
+    await boot()
+    const arabic = uiLocaleFor('ar')
+    expect(arabic.dir).toBe('rtl')
+    expect(arabic.code).toBe('ar')
+    expect(arabic.messages.toast.close).not.toBe(uiLocaleFor('en').messages.toast.close)
+    await switchLocale('fa')
+    expect(uiLocaleFor('fa').dir).toBe('rtl')
+    expect(uiLocaleFor('fa').messages.toast.close).not.toBe('Close')
+  })
+
+  it('keeps the direction for a language the component library does not translate', () => {
+    expect(uiLocaleFor('sw').dir).toBe('ltr')
+    expect(uiLocaleFor('sw').messages.toast.close).toBe('Close')
+  })
+
+  it('loads the component library translation of every language it covers', async () => {
+    const untranslated = new Set(['sr', 'sw', 'tl'])
+    for (const { code, dir } of LOCALES) {
+      await loadUiLocale(code)
+      const locale = uiLocaleFor(code)
+      expect(locale.dir, code).toBe(dir)
+      if (code === 'en' || untranslated.has(code)) continue
+      expect(locale.messages.toast.close, code).not.toBe('Close')
+    }
   })
 })

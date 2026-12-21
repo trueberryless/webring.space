@@ -5,11 +5,13 @@ const { error } = defineProps<{ error: { statusCode?: number } }>()
 const notFound = computed(() => error.statusCode === 404)
 
 const { t } = useI18n()
+const { current, dir } = useLocale()
+const uiLocale = computed(() => uiLocaleFor(current.value))
 useHead(() => ({ title: `${notFound.value ? t('notFound.title') : t('notFound.errorTitle')} · webring.space` }))
 </script>
 
 <template>
-  <UApp>
+  <UApp :locale="uiLocale" :dir="dir">
     <NuxtLayout>
       <div class="space-y-5 py-10 text-center">
         <p class="game-over font-arcade text-2xl leading-10 sm:text-3xl" aria-hidden="true">

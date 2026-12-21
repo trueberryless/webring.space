@@ -66,6 +66,13 @@ test('a right-to-left language flips the page and still fits a phone', async ({ 
   expect(overflow).toBeLessThanOrEqual(0)
 })
 
+test('menus open right to left in a right-to-left language', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'webring-locale', value: 'ar', url: String(baseURL) }])
+  await page.goto('/settings')
+  await page.getByRole('button', { name: /العربية/ }).click()
+  await expect(page.getByRole('menu')).toHaveAttribute('dir', 'rtl')
+})
+
 test('the home page comes in the language of each visitor', async ({ request }) => {
   await request.get('/')
   const response = await request.get('/', { headers: { cookie: 'webring-locale=de' } })
