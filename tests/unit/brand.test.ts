@@ -22,6 +22,11 @@ describe('brand', () => {
     expect(paths('app/spa-loading-template.html')).toEqual(LOGO)
   })
 
+  it('draws the social preview at the size the meta tags announce', () => {
+    const png = readFileSync(new URL('../../public/og.png', import.meta.url))
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
+  })
+
   it('gives icons that the system crops or fills an opaque background', () => {
     expect(pngColorType('pwa-maskable-512x512.png')).toBe(2)
     expect(pngColorType('apple-touch-icon.png')).toBe(2)

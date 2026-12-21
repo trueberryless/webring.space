@@ -72,7 +72,7 @@ export default defineNuxtConfig({
         { property: 'og:image', content: 'https://webring.space/og.png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'webring.space: Webrings for your atmosphere account.' },
+        { property: 'og:image:alt', content: 'webring.space: Webrings for everyone with an atmosphere account.' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:image', content: 'https://webring.space/og.png' },
       ],
