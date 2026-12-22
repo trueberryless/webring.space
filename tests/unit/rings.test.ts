@@ -107,6 +107,37 @@ describe('listRings', () => {
     expect(ring?.icon).toEqual({ cid: CID, mimeType: 'image/png', size: 4 })
     expect(ring?.emblem).toEqual({ name: 'sprite:cat' })
   })
+
+  it('drops a deleted ring on the next load', async () => {
+    const net = network('open')
+    const rings = createRings(net)
+    expect(await rings.listRings()).toHaveLength(1)
+    net.backlinks = async () => []
+    expect(await rings.listRings()).toEqual([])
+  })
+
+  it('keeps ring details between loads until fresh data is asked for', async () => {
+    const net = network('open')
+    const rings = createRings(net)
+    const loads = () => net.calls.filter((c) => c === `record ${RING}`).length
+    await rings.listRings()
+    await rings.listRings()
+    expect(loads()).toBe(1)
+    await rings.listRings(true)
+    expect(loads()).toBe(2)
+  })
+
+  it('skips member handles and the accepts of open rings', async () => {
+    const net = network('open')
+    await createRings(net).listRings()
+    expect(net.calls).not.toContain(`identity ${ALICE.did}`)
+    expect(net.calls).not.toContain(`list ${OWNER.did} space.webring.accept`)
+  })
+
+  it('counts only accepted sites in approval rings', async () => {
+    const [ring] = await createRings(network('approval')).listRings()
+    expect(ring?.memberCount).toBe(1)
+  })
 })
 
 describe('blob', () => {

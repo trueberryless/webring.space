@@ -22,7 +22,7 @@ const BLOCK = 'space.webring.block'
 const SITE_SOURCE = `${SITE}:ring.uri`
 const DIRECTORY_SOURCE = `${RING}:directory`
 const RING_TTL_MS = 60 * 1000
-const DIRECTORY_TTL_MS = 5 * 60 * 1000
+const SUMMARY_TTL_MS = 5 * 60 * 1000
 const CONCURRENCY = 8
 
 async function mapLimit<T, R>(items: readonly T[], fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -57,7 +57,7 @@ function summarize(ring: RingView): RingSummary {
 export function createRings(network: Network, hidden: Hidden = parseHidden('')) {
   const identities = createCache<Identity | null>(RING_TTL_MS)
   const rings = createCache<RingView | null>(RING_TTL_MS)
-  const directory = createCache<RingSummary[]>(DIRECTORY_TTL_MS)
+  const summaries = createCache<RingSummary | null>(SUMMARY_TTL_MS)
 
   function identity(identifier: string, fresh = false) {
     return identities.get(identifier, () => network.resolveIdentity(identifier), fresh)
@@ -90,7 +90,7 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
 
     const [sites, accepts, blocks] = await Promise.all([
       sitesOf(uri),
-      network.listRecords(owner, ACCEPT),
+      value.joinPolicy === 'open' ? [] : network.listRecords(owner, ACCEPT),
       network.listRecords(owner, BLOCK),
     ])
     const people = membership({
@@ -101,11 +101,6 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
       accepts: accepts.flatMap((r) => normalizeAccept(r.value) ?? []),
       blocks: blocks.flatMap((r) => normalizeBlock(r.value) ?? []),
     })
-    const handles = await handlesOf([...people.members, ...people.pending].map((m) => m.did))
-    const withHandle = <T extends { did: string }>(m: T) => {
-      const handle = handles.get(m.did)
-      return handle ? { ...m, handle } : m
-    }
 
     return {
       uri,
@@ -114,14 +109,32 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
       rkey,
       ...(owner.handle ? { handle: owner.handle } : {}),
       ...value,
-      members: people.members.map(withHandle),
-      pending: people.pending.map(withHandle),
-      blocked: people.blocked,
+      ...people,
     }
   }
 
+  async function loadRingWithHandles(identifier: string, rkey: string, fresh: boolean): Promise<RingView | null> {
+    const ring = await loadRing(identifier, rkey, fresh)
+    if (!ring) return null
+    const handles = await handlesOf([...ring.members, ...ring.pending].map((m) => m.did))
+    const withHandle = <T extends { did: string }>(m: T) => {
+      const handle = handles.get(m.did)
+      return handle ? { ...m, handle } : m
+    }
+    return { ...ring, members: ring.members.map(withHandle), pending: ring.pending.map(withHandle) }
+  }
+
   function getRing(identifier: string, rkey: string, fresh = false): Promise<RingView | null> {
-    return rings.get(`${identifier} ${rkey}`, () => loadRing(identifier, rkey, fresh), fresh)
+    return rings.get(`${identifier} ${rkey}`, () => loadRingWithHandles(identifier, rkey, fresh), fresh)
+  }
+
+  async function loadSummary(did: string, rkey: string, fresh: boolean): Promise<RingSummary | null> {
+    const ring = await loadRing(did, rkey, fresh)
+    return ring?.directory === DIRECTORY_URL ? summarize(ring) : null
+  }
+
+  function getSummary(did: string, rkey: string, fresh: boolean): Promise<RingSummary | null> {
+    return summaries.get(`${did} ${rkey}`, () => loadSummary(did, rkey, fresh), fresh)
   }
 
   async function ringsOf(id: Identity): Promise<RingSummary[]> {
@@ -130,14 +143,10 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
     return views.flatMap((view) => (view ? [summarize(view)] : []))
   }
 
-  async function loadDirectory(): Promise<RingSummary[]> {
+  async function listRings(fresh = false): Promise<RingSummary[]> {
     const links = await network.backlinks(DIRECTORY_URL, DIRECTORY_SOURCE)
-    const views = await mapLimit(links, (link) => getRing(link.did, link.rkey).catch(() => null))
-    return views.flatMap((view) => (view?.directory === DIRECTORY_URL ? [summarize(view)] : []))
-  }
-
-  function listRings(fresh = false): Promise<RingSummary[]> {
-    return directory.get('rings', () => loadDirectory(), fresh)
+    const listed = await mapLimit(links, (link) => getSummary(link.did, link.rkey, fresh).catch(() => null))
+    return listed.flatMap((summary) => summary ?? [])
   }
 
   async function getActor(identifier: string, fresh = false): Promise<ActorView | null> {

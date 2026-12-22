@@ -103,7 +103,7 @@ describe('api routes', () => {
   it('returns the directory with CDN caching', async () => {
     const e = event({})
     expect(await (await load('../../server/api/rings.get'))(e)).toEqual({ rings: [] })
-    expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=300')
+    expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=30, stale-while-revalidate=60')
     expect(appview.listRings).toHaveBeenCalledWith(false)
   })
 

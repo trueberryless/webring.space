@@ -1,4 +1,5 @@
 import { privateBackend } from '~/utils/private-rings'
+import { ringUri } from '~~/shared/webring/ring'
 
 export const DATA_DELETED_KEY = 'webring-data-deleted'
 
@@ -37,6 +38,7 @@ export function useDeleteAllData() {
   async function deleteAll(): Promise<void> {
     if (running.value) return
     const airspace = requireAirspace()
+    const did = useAuthUser().value?.did
     running.value = true
     done.value = 0
     total.value = 0
@@ -59,6 +61,7 @@ export function useDeleteAllData() {
               for (const rkey of chunk) b[name].delete(rkey)
             }),
           )
+          if (name === 'ring' && did) rememberDeletedRings(chunk.map((rkey) => ringUri(did, rkey)))
           done.value += chunk.length
         }
       }

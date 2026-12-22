@@ -21,6 +21,17 @@ test('lists webrings and filters them by search', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Cozy personal sites/ })).toBeVisible()
 })
 
+test('requests the list once when the page is opened directly', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/rings') requests.push(request.url())
+  })
+  const response = await page.goto('/')
+  expect(await response!.text()).toMatch(/<link[^>]+rel="preload"[^>]+href="\/api\/rings"/)
+  await expect(page.getByRole('link', { name: /Cozy personal sites/ })).toBeVisible()
+  expect(requests).toHaveLength(1)
+})
+
 test('opens a ring with its sites in the order they joined', async ({ page }) => {
   await openExplore(page)
   await page.getByRole('link', { name: /Cozy personal sites/ }).click()
