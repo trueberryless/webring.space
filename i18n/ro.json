@@ -106,7 +106,8 @@
     "loadFailed": "Nu s-a putut încărca acest webring",
     "loadFailedBody": "Ceva n-a mers bine la citirea din rețea.",
     "backToExplore": "Înapoi la toate webringurile",
-    "unlistedBadge": "Nelistat"
+    "unlistedBadge": "Nelistat",
+    "report": "Raportează acest webring"
   },
   "ringForm": {
     "createTitle": "Creează un webring",

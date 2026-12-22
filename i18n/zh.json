@@ -106,7 +106,8 @@
     "loadFailed": "无法加载这个网环",
     "loadFailedBody": "从网络读取时出了问题。",
     "backToExplore": "返回所有网环",
-    "unlistedBadge": "未公开列出"
+    "unlistedBadge": "未公开列出",
+    "report": "举报这个网环"
   },
   "ringForm": {
     "createTitle": "创建网环",

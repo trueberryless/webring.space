@@ -106,7 +106,8 @@
     "loadFailed": "Ovaj webring nije se mogao učitati",
     "loadFailedBody": "Nešto je pošlo po zlu pri čitanju s mreže.",
     "backToExplore": "Natrag na sve webringove",
-    "unlistedBadge": "Nije na popisu"
+    "unlistedBadge": "Nije na popisu",
+    "report": "Prijavi ovaj webring"
   },
   "ringForm": {
     "createTitle": "Izradi webring",

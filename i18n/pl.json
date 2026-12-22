@@ -106,7 +106,8 @@
     "loadFailed": "Nie udało się wczytać tego webringu",
     "loadFailedBody": "Coś poszło nie tak podczas odczytu z sieci.",
     "backToExplore": "Wróć do wszystkich webringów",
-    "unlistedBadge": "Niewidoczny na liście"
+    "unlistedBadge": "Niewidoczny na liście",
+    "report": "Zgłoś ten webring"
   },
   "ringForm": {
     "createTitle": "Utwórz webring",

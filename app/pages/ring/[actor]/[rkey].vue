@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import type { RingInput, SiteInput } from '~/composables/useWebrings'
 import type { Member } from '~~/shared/webring/ring'
+import { ringReportUrl } from '~~/shared/translations'
 import { DIRECTORY_URL } from '~~/shared/webring/ring'
 
 const route = useRoute()
@@ -413,6 +414,17 @@ const notFound = computed(() => error.value?.statusCode === 404)
           </ul>
         </section>
       </ClientOnly>
+
+      <a
+        :href="ringReportUrl(ring)"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted hover:text-accent inline-flex items-center gap-1 text-sm"
+      >
+        <UIcon name="i-pixelarticons-flag" class="size-4" aria-hidden="true" />
+        {{ $t('ring.report') }}
+        <span class="sr-only">{{ $t('a11y.newTab') }}</span>
+      </a>
     </template>
   </div>
 </template>

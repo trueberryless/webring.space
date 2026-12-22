@@ -106,7 +106,8 @@
     "loadFailed": "Kunne ikke indlæse denne webring",
     "loadFailedBody": "Noget gik galt, da den blev læst fra netværket.",
     "backToExplore": "Tilbage til alle webrings",
-    "unlistedBadge": "Ikke på listen"
+    "unlistedBadge": "Ikke på listen",
+    "report": "Anmeld denne webring"
   },
   "ringForm": {
     "createTitle": "Opret en webring",

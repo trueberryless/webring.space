@@ -106,7 +106,8 @@
     "loadFailed": "Не вдалося завантажити цей вебрінг",
     "loadFailedBody": "Щось пішло не так під час читання з мережі.",
     "backToExplore": "До всіх вебрінгів",
-    "unlistedBadge": "Не в списку"
+    "unlistedBadge": "Не в списку",
+    "report": "Поскаржитися на цей вебрінг"
   },
   "ringForm": {
     "createTitle": "Створити вебрінг",

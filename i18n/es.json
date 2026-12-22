@@ -106,7 +106,8 @@
     "loadFailed": "No se pudo cargar este webring",
     "loadFailedBody": "Algo salió mal al leerlo de la red.",
     "backToExplore": "Volver a todos los webrings",
-    "unlistedBadge": "No listado"
+    "unlistedBadge": "No listado",
+    "report": "Denunciar este webring"
   },
   "ringForm": {
     "createTitle": "Crear un webring",

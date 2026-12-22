@@ -106,7 +106,8 @@
     "loadFailed": "이 웹링을 불러오지 못했어요",
     "loadFailedBody": "네트워크에서 읽는 중에 문제가 생겼어요.",
     "backToExplore": "모든 웹링으로 돌아가기",
-    "unlistedBadge": "목록에 없음"
+    "unlistedBadge": "목록에 없음",
+    "report": "이 웹링 신고"
   },
   "ringForm": {
     "createTitle": "웹링 만들기",

@@ -106,7 +106,8 @@
     "loadFailed": "این وب‌رینگ بارگیری نشد",
     "loadFailedBody": "هنگام خواندن از شبکه مشکلی پیش آمد.",
     "backToExplore": "بازگشت به همهٔ وب‌رینگ‌ها",
-    "unlistedBadge": "خارج از فهرست"
+    "unlistedBadge": "خارج از فهرست",
+    "report": "گزارش این وب‌رینگ"
   },
   "ringForm": {
     "createTitle": "ساخت وب‌رینگ",

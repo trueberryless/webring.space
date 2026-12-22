@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { parseHidden } from '~~/server/utils/hidden'
 import { createRings } from '~~/server/utils/rings'
 import { createFakeNetwork } from '../support/network'
 
@@ -148,5 +149,37 @@ describe('actor', () => {
 
   it('returns nothing for unknown accounts', async () => {
     expect(await createRings(network()).actor('nobody.test')).toBeNull()
+  })
+})
+
+describe('hidden rings and accounts', () => {
+  it('takes a hidden ring off the directory, its page and profiles', async () => {
+    const rings = createRings(network('open'), parseHidden(RING))
+    expect(await rings.listRings()).toEqual([])
+    expect(await rings.ring('owner.test', 'r1')).toBeNull()
+    expect(await rings.ring('owner.test', 'r1', true)).toBeNull()
+    expect((await rings.actor('owner.test'))!.rings.map((r) => r.name)).toEqual(['Hidden'])
+  })
+
+  it('never reports a hidden ring as gone, so members keep their site records', async () => {
+    const actor = await createRings(network('open'), parseHidden(RING)).actor('alice.test')
+    const joined = actor!.joined.find((j) => j.site.url === 'https://alice.test/')
+    expect(joined).toEqual({ site: expect.anything(), ring: null })
+  })
+
+  it('hides the rings, profile and pictures of a hidden account', async () => {
+    const net = createFakeNetwork({
+      blobs: { [`${OWNER.did} ${CID}`]: { bytes: new Uint8Array([1]), type: 'image/png' } },
+    })
+    expect(await createRings(net, parseHidden(OWNER.did)).blob(OWNER, CID)).toBeNull()
+    const rings = createRings(network('open'), parseHidden(OWNER.did))
+    expect(await rings.listRings()).toEqual([])
+    expect(await rings.ring('owner.test', 'r1')).toBeNull()
+    expect(await rings.actor('owner.test')).toBeNull()
+  })
+
+  it('hides the sites of a hidden account in the rings of others', async () => {
+    const ring = await createRings(network('open'), parseHidden(BOB.did)).ring('owner.test', 'r1')
+    expect(ring!.members.map((m) => m.did)).toEqual([ALICE.did])
   })
 })

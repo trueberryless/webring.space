@@ -106,7 +106,8 @@
     "loadFailed": "Δεν ήταν δυνατή η φόρτωση αυτού του webring",
     "loadFailedBody": "Κάτι πήγε στραβά κατά την ανάγνωση από το δίκτυο.",
     "backToExplore": "Πίσω σε όλα τα webrings",
-    "unlistedBadge": "Εκτός λίστας"
+    "unlistedBadge": "Εκτός λίστας",
+    "report": "Αναφορά αυτού του webring"
   },
   "ringForm": {
     "createTitle": "Δημιουργία webring",

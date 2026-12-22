@@ -37,6 +37,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     appviewIdentifier: '',
     appviewPassword: '',
+    hidden: '',
     public: { appviewDid: '', commit: buildCommit() },
   },
 

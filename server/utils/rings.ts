@@ -11,6 +11,8 @@ import {
   rkeyOf,
 } from '../../shared/webring/ring'
 import { createCache } from './cache'
+import type { Hidden } from './hidden'
+import { parseHidden } from './hidden'
 import type { Identity, Network } from './network'
 
 const RING = 'space.webring.ring'
@@ -52,7 +54,7 @@ function summarize(ring: RingView): RingSummary {
   }
 }
 
-export function createRings(network: Network) {
+export function createRings(network: Network, hidden: Hidden = parseHidden('')) {
   const identities = createCache<Identity | null>(RING_TTL_MS)
   const rings = createCache<RingView | null>(RING_TTL_MS)
   const directory = createCache<RingSummary[]>(DIRECTORY_TTL_MS)
@@ -68,7 +70,7 @@ export function createRings(network: Network) {
   }
 
   async function sitesOf(uri: string): Promise<Stored<SiteValue>[]> {
-    const links = await network.backlinks(uri, SITE_SOURCE)
+    const links = (await network.backlinks(uri, SITE_SOURCE)).filter((link) => !hidden.account(link.did))
     const records = await mapLimit(links, (link) =>
       network.getRecord(`at://${link.did}/${link.collection}/${link.rkey}`).catch(() => null),
     )
@@ -80,7 +82,7 @@ export function createRings(network: Network) {
 
   async function loadRing(identifier: string, rkey: string, fresh: boolean): Promise<RingView | null> {
     const owner = await identity(identifier, fresh)
-    if (!owner) return null
+    if (!owner || hidden.ring(owner.did, rkey)) return null
     const uri = ringUri(owner.did, rkey)
     const record = await network.getRecord(uri)
     const value = record ? normalizeRing(record.value) : null
@@ -140,12 +142,15 @@ export function createRings(network: Network) {
 
   async function getActor(identifier: string, fresh = false): Promise<ActorView | null> {
     const id = await identity(identifier, fresh)
-    if (!id) return null
+    if (!id || hidden.account(id.did)) return null
     const [owned, sites] = await Promise.all([ringsOf(id), network.listRecords(id, SITE)])
     const joined = await mapLimit(sites, async (record): Promise<JoinedRing | null> => {
       const site = normalizeSite(record.value)
       if (!site?.ring) return null
       const { uri } = site.ring
+      if (hidden.ring(authorOf(uri), rkeyOf(uri))) {
+        return { site: { uri: record.uri, url: site.url, title: site.title }, ring: null }
+      }
       const target = await network.getRecord(uri).catch(() => undefined)
       const value = target ? normalizeRing(target.value) : null
       return {
@@ -162,8 +167,8 @@ export function createRings(network: Network) {
     }
   }
 
-  function getBlob(id: Identity, cid: string) {
-    return network.getBlob(id, cid)
+  async function getBlob(id: Identity, cid: string) {
+    return hidden.account(id.did) ? null : network.getBlob(id, cid)
   }
 
   return { actor: getActor, blob: getBlob, identity, listRings, ring: getRing }

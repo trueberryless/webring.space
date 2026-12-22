@@ -106,7 +106,8 @@
     "loadFailed": "Hindi ma-load ang webring na ito",
     "loadFailedBody": "May nangyaring mali habang binabasa ito mula sa network.",
     "backToExplore": "Bumalik sa lahat ng webring",
-    "unlistedBadge": "Hindi nakalista"
+    "unlistedBadge": "Hindi nakalista",
+    "report": "I-ulat ang webring na ito"
   },
   "ringForm": {
     "createTitle": "Gumawa ng webring",

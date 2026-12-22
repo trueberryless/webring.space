@@ -106,7 +106,8 @@
     "loadFailed": "Det gick inte att läsa in den här webbringen",
     "loadFailedBody": "Något gick fel när den lästes från nätverket.",
     "backToExplore": "Tillbaka till alla webbringar",
-    "unlistedBadge": "Olistad"
+    "unlistedBadge": "Olistad",
+    "report": "Anmäl den här webbringen"
   },
   "ringForm": {
     "createTitle": "Skapa en webbring",

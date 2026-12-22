@@ -106,7 +106,8 @@
     "loadFailed": "Kunne ikke laste inn denne webringen",
     "loadFailedBody": "Noe gikk galt da den ble lest fra nettverket.",
     "backToExplore": "Tilbake til alle webringer",
-    "unlistedBadge": "Ikke oppført"
+    "unlistedBadge": "Ikke oppført",
+    "report": "Rapporter denne webringen"
   },
   "ringForm": {
     "createTitle": "Lag en webring",

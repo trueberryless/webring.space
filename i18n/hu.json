@@ -106,7 +106,8 @@
     "loadFailed": "Nem sikerült betölteni ezt a webringet",
     "loadFailedBody": "Hiba történt a hálózatról való olvasás közben.",
     "backToExplore": "Vissza az összes webringhez",
-    "unlistedBadge": "Nem listázott"
+    "unlistedBadge": "Nem listázott",
+    "report": "Webring jelentése"
   },
   "ringForm": {
     "createTitle": "Webring létrehozása",

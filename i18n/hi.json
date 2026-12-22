@@ -106,7 +106,8 @@
     "loadFailed": "यह वेबरिंग लोड नहीं हो सका",
     "loadFailedBody": "नेटवर्क से पढ़ते समय कुछ गड़बड़ हो गई।",
     "backToExplore": "सभी वेबरिंग पर वापस जाएँ",
-    "unlistedBadge": "सूची में नहीं"
+    "unlistedBadge": "सूची में नहीं",
+    "report": "इस वेबरिंग की रिपोर्ट करें"
   },
   "ringForm": {
     "createTitle": "वेबरिंग बनाएँ",

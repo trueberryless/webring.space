@@ -106,7 +106,8 @@
     "loadFailed": "Không tải được webring này",
     "loadFailedBody": "Đã có lỗi khi đọc từ mạng.",
     "backToExplore": "Quay lại tất cả webring",
-    "unlistedBadge": "Không công khai trong danh sách"
+    "unlistedBadge": "Không công khai trong danh sách",
+    "report": "Báo cáo webring này"
   },
   "ringForm": {
     "createTitle": "Tạo webring",

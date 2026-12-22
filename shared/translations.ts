@@ -6,6 +6,7 @@ export const SOURCE_LANGUAGE = 'en'
 
 export const CHECK_TEMPLATE = '2_translation_check.yaml'
 export const FIX_TEMPLATE = '3_translation_fix.yaml'
+const REPORT_TEMPLATE = '4_ring_report.yaml'
 
 export const REVIEW_FIELD = 'review'
 export const REVIEW_HEADING = 'Review'
@@ -139,6 +140,10 @@ export function issueUrl(template: string, fields: Record<string, string | undef
     .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
     .join('&')
   return `${REPO_URL}/issues/new?${query}`
+}
+
+export function ringReportUrl(ring: { did: string; rkey: string }): string {
+  return issueUrl(REPORT_TEMPLATE, { ring: `${SITE_URL}/ring/${ring.did}/${ring.rkey}` })
 }
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json }

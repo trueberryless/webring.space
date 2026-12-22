@@ -106,7 +106,8 @@
     "loadFailed": "یہ ویب رنگ لوڈ نہیں ہو سکا",
     "loadFailedBody": "نیٹ ورک سے پڑھتے وقت کچھ گڑبڑ ہو گئی۔",
     "backToExplore": "تمام ویب رنگ پر واپس جائیں",
-    "unlistedBadge": "فہرست میں نہیں"
+    "unlistedBadge": "فہرست میں نہیں",
+    "report": "اس ویب رنگ کی رپورٹ کریں"
   },
   "ringForm": {
     "createTitle": "ویب رنگ بنائیں",

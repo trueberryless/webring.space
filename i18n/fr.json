@@ -106,7 +106,8 @@
     "loadFailed": "Impossible de charger ce webring",
     "loadFailedBody": "Un problème est survenu lors de la lecture depuis le réseau.",
     "backToExplore": "Retour à tous les webrings",
-    "unlistedBadge": "Non répertorié"
+    "unlistedBadge": "Non répertorié",
+    "report": "Signaler ce webring"
   },
   "ringForm": {
     "createTitle": "Créer un webring",

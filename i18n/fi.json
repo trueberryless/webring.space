@@ -106,7 +106,8 @@
     "loadFailed": "Tätä webringiä ei voitu ladata",
     "loadFailedBody": "Jokin meni vikaan, kun sitä luettiin verkosta.",
     "backToExplore": "Takaisin kaikkiin webringeihin",
-    "unlistedBadge": "Ei listattu"
+    "unlistedBadge": "Ei listattu",
+    "report": "Ilmianna tämä webring"
   },
   "ringForm": {
     "createTitle": "Luo webring",

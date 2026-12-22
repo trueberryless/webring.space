@@ -1,6 +1,7 @@
 import type { H3Event } from 'nitro/h3'
 import { HTTPError, getQuery, getRouterParam, setResponseHeaders } from 'nitro/h3'
 import { useRuntimeConfig } from 'nitro/runtime-config'
+import { parseHidden } from './hidden'
 import { createNetwork } from './network'
 import { createPrivateRings } from './private'
 import { createRings } from './rings'
@@ -9,7 +10,7 @@ import { createSpaceSource } from './space-reader'
 const network = createNetwork()
 const config = useRuntimeConfig()
 
-export const appview = createRings(network)
+export const appview = createRings(network, parseHidden(String(config.hidden ?? '')))
 
 export const privateRings = createPrivateRings(
   createSpaceSource(network, {

@@ -106,7 +106,8 @@
     "loadFailed": "このウェブリングを読み込めませんでした",
     "loadFailedBody": "ネットワークからの読み込み中に問題が起きました。",
     "backToExplore": "ウェブリング一覧に戻る",
-    "unlistedBadge": "一覧に非表示"
+    "unlistedBadge": "一覧に非表示",
+    "report": "このウェブリングを報告"
   },
   "ringForm": {
     "createTitle": "ウェブリングを作る",

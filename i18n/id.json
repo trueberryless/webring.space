@@ -106,7 +106,8 @@
     "loadFailed": "Tidak bisa memuat webring ini",
     "loadFailedBody": "Terjadi masalah saat membacanya dari jaringan.",
     "backToExplore": "Kembali ke semua webring",
-    "unlistedBadge": "Tidak terdaftar"
+    "unlistedBadge": "Tidak terdaftar",
+    "report": "Laporkan webring ini"
   },
   "ringForm": {
     "createTitle": "Buat webring",

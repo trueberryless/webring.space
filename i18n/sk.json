@@ -106,7 +106,8 @@
     "loadFailed": "Tento webring sa nepodarilo načítať",
     "loadFailedBody": "Pri čítaní zo siete sa niečo pokazilo.",
     "backToExplore": "Späť na všetky webringy",
-    "unlistedBadge": "Neuvedený"
+    "unlistedBadge": "Neuvedený",
+    "report": "Nahlásiť tento webring"
   },
   "ringForm": {
     "createTitle": "Vytvoriť webring",

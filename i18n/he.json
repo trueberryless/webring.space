@@ -106,7 +106,8 @@
     "loadFailed": "לא ניתן לטעון את טבעת הרשת הזו",
     "loadFailedBody": "משהו השתבש בזמן הקריאה מהרשת.",
     "backToExplore": "חזרה לכל טבעות הרשת",
-    "unlistedBadge": "לא מופיעה ברשימה"
+    "unlistedBadge": "לא מופיעה ברשימה",
+    "report": "דיווח על טבעת הרשת הזו"
   },
   "ringForm": {
     "createTitle": "יצירת טבעת רשת",

@@ -106,7 +106,8 @@
     "loadFailed": "Bu webring yüklenemedi",
     "loadFailedBody": "Ağdan okunurken bir şeyler ters gitti.",
     "backToExplore": "Tüm webring'lere dön",
-    "unlistedBadge": "Listelenmemiş"
+    "unlistedBadge": "Listelenmemiş",
+    "report": "Bu webringi bildir"
   },
   "ringForm": {
     "createTitle": "Webring oluştur",

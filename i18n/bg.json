@@ -106,7 +106,8 @@
     "loadFailed": "Този уебринг не можа да се зареди",
     "loadFailedBody": "Нещо се обърка при четенето от мрежата.",
     "backToExplore": "Обратно към всички уебринги",
-    "unlistedBadge": "Не е в списъка"
+    "unlistedBadge": "Не е в списъка",
+    "report": "Докладвай този уебринг"
   },
   "ringForm": {
     "createTitle": "Създай уебринг",

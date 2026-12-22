@@ -106,7 +106,8 @@
     "loadFailed": "تعذّر تحميل هذه الحلقة",
     "loadFailedBody": "حدث خطأ أثناء قراءتها من الشبكة.",
     "backToExplore": "العودة إلى كل الحلقات",
-    "unlistedBadge": "غير مدرجة"
+    "unlistedBadge": "غير مدرجة",
+    "report": "الإبلاغ عن هذه الحلقة"
   },
   "ringForm": {
     "createTitle": "أنشئ حلقة",

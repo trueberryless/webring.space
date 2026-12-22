@@ -106,7 +106,8 @@
     "loadFailed": "Imeshindwa kupakia webring hii",
     "loadFailedBody": "Hitilafu imetokea wakati wa kuisoma kutoka mtandaoni.",
     "backToExplore": "Rudi kwenye webring zote",
-    "unlistedBadge": "Haipo kwenye orodha"
+    "unlistedBadge": "Haipo kwenye orodha",
+    "report": "Ripoti webring hii"
   },
   "ringForm": {
     "createTitle": "Unda webring",

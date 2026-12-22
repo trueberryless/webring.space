@@ -106,7 +106,8 @@
     "loadFailed": "Не удалось загрузить этот вебринг",
     "loadFailedBody": "Что-то пошло не так при чтении из сети.",
     "backToExplore": "Ко всем вебрингам",
-    "unlistedBadge": "Не в списке"
+    "unlistedBadge": "Не в списке",
+    "report": "Пожаловаться на этот вебринг"
   },
   "ringForm": {
     "createTitle": "Создать вебринг",

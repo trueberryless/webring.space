@@ -35,6 +35,16 @@ test('opens a ring with its sites in the order they joined', async ({ page }) =>
   )
 })
 
+test('lets anyone report a ring with its link filled in', async ({ page }) => {
+  await openExplore(page)
+  await page.getByRole('link', { name: /Cozy personal sites/ }).click()
+  const report = page.getByRole('link', { name: 'Report this webring' })
+  const url = new URL((await report.getAttribute('href'))!)
+  expect(url.pathname).toBe('/trueberryless/webring.space/issues/new')
+  expect(url.searchParams.get('template')).toBe('4_ring_report.yaml')
+  expect(url.searchParams.get('ring')).toBe(`https://webring.space/ring/${RING.did}/${RING.rkey}`)
+})
+
 test('shows an empty state when there are no rings', async ({ page }) => {
   await page.unroute('**/api/rings')
   await serveAppview(page, [])

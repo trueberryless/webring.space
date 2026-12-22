@@ -1,0 +1,24 @@
+name: 🚩 Report a webring
+description: A webring or a site in it breaks the terms
+title: '[report]: '
+assignees: [trueberryless]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for letting me know! This issue is public, so please leave out private details and don't copy harmful content into it.
+  - type: input
+    id: ring
+    attributes:
+      label: Webring
+      description: The link of the webring. Filled in when you come from its page.
+      placeholder: https://webring.space/ring/did:plc:abc123/3abc
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: What's wrong with it?
+      description: If only one site is the problem, name that site. See the [terms](https://webring.space/terms) for what is not allowed.
+    validations:
+      required: true

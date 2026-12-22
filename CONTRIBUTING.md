@@ -77,6 +77,15 @@ To follow the links of a private ring, the server has to read its space. A space
 
 Without them private rings still work in the app, but their ring links fall back to the members-only ring page, and the page says so.
 
+### Hiding rings and accounts
+
+Anyone can list a ring, so `NUXT_HIDDEN` on Netlify takes the ones that break the terms off webring.space. It is a list separated by commas or spaces, and a change needs a new deploy. Each entry is one of:
+
+- a ring, as the link from a report (`https://webring.space/ring/<did>/<rkey>`) or its `at://` address. It disappears from the explore page and profiles, its page shows that it does not exist, and its ring links stop working.
+- an account, as its DID. This hides all of its rings, its profile and its sites in the rings of others.
+
+Handles don't work, because they can change. Nothing is deleted from anyone's account, and private rings are not affected. The Report this webring link on every ring page opens a prefilled [🚩 Report a webring](https://github.com/trueberryless/webring.space/issues/new?template=4_ring_report.yaml) issue.
+
 ## Settings
 
 Accent color and language live in one `space.webring.preferences` record (record key `self`) in the private `space.webring.vault` space of the account. A change is saved on the device right away and written to the account a second later. On every sync the copy with the newer `updatedAt` wins. Accounts whose PDS has no spaces keep their settings on the device. The theme depends on the device, so it stays in `localStorage`.

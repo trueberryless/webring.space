@@ -106,7 +106,8 @@
     "loadFailed": "Deze webring kon niet worden geladen",
     "loadFailedBody": "Er ging iets mis bij het lezen uit het netwerk.",
     "backToExplore": "Terug naar alle webrings",
-    "unlistedBadge": "Niet vermeld"
+    "unlistedBadge": "Niet vermeld",
+    "report": "Deze webring melden"
   },
   "ringForm": {
     "createTitle": "Webring maken",
