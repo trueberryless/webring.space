@@ -22,10 +22,10 @@ describe('createFlyers', () => {
       for (const viewport of VIEWPORTS) {
         for (const lane of lanes) {
           const duration = lane[0]!.duration
-          for (let step = 0; step < 60; step++) {
-            const boxes = lane.map((flyer) => flyerBox(flyer, flyerX(flyer, (duration * step) / 60, viewport)))
-            expect(minGap(boxes), `seed ${seed}, ${viewport}px, step ${step}`).toBeGreaterThanOrEqual(FLYER_GAP)
-          }
+          const gaps = Array.from({ length: 60 }, (_, step) =>
+            minGap(lane.map((flyer) => flyerBox(flyer, flyerX(flyer, (duration * step) / 60, viewport)))),
+          )
+          expect(Math.min(...gaps), `seed ${seed}, ${viewport}px`).toBeGreaterThanOrEqual(FLYER_GAP)
         }
       }
     }
