@@ -137,6 +137,17 @@ describe('useWebrings', () => {
     expect(airspace.block.rows.size).toBe(0)
   })
 
+  it('hides a deleted ring from a list that still has it', async () => {
+    const airspace = signIn('did:plc:owner')
+    airspace.ring.rows.set('r1', {})
+    const other = ring({ uri: 'at://did:plc:owner/space.webring.ring/r2', rkey: 'r2' })
+    const unregister = registerEndpoint('/api/rings', () => ({ rings: [ring(), other] }))
+    expect((await fetchRings()).rings).toHaveLength(2)
+    await useWebrings().deleteRing(ring())
+    expect((await fetchRings()).rings).toEqual([other])
+    unregister()
+  })
+
   it('builds ring paths and API requests', async () => {
     expect(ringPath({ did: 'did:plc:a', rkey: 'r' })).toBe('/ring/did:plc:a/r')
     expect(ringPath({ did: 'did:plc:a', handle: 'a.test', rkey: 'r' })).toBe('/ring/a.test/r')
@@ -165,6 +176,7 @@ describe('useDeleteAllData', () => {
     expect(done.value).toBe(total.value)
     expect(localStorage.getItem('webring-accent')).toBeNull()
     expect(sessionStorage.getItem(DATA_DELETED_KEY)).toBe('1')
+    expect(withoutDeletedRings([ring()])).toEqual([])
   })
 
   it('deletes own private rings and leaves the others', async () => {

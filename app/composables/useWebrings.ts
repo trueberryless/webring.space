@@ -47,8 +47,9 @@ export function ringPath(ring: { did: string; handle?: string; rkey: string }): 
   return `/ring/${ring.handle ?? ring.did}/${ring.rkey}`
 }
 
-export function fetchRings(fresh = false) {
-  return $fetch<{ rings: RingSummary[] }>('/api/rings', { query: fresh ? { fresh: Date.now() } : {} })
+export async function fetchRings() {
+  const { rings } = await $fetch<{ rings: RingSummary[] }>('/api/rings')
+  return { rings: withoutDeletedRings(rings) }
 }
 
 export function fetchRing(actor: string, rkey: string, fresh = false) {
@@ -104,6 +105,7 @@ export function useWebrings() {
       for (const x of blocks) b.block.delete(x.rkey)
       b.ring.delete(ring.rkey)
     })
+    rememberDeletedRings([ring.uri])
   }
 
   async function joinRing(ring: RingView, input: SiteInput) {

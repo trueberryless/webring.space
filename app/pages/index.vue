@@ -4,6 +4,10 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 useHead(() => ({ title: `${t('explore.title')} · webring.space` }))
 
+if (import.meta.server) {
+  useHead({ link: [{ rel: 'preload', href: '/api/rings', as: 'fetch', crossorigin: 'anonymous' }] })
+}
+
 const query = ref('')
 const { data, status, error, refresh } = await useAsyncData('rings', () => fetchRings(), {
   default: () => ({ rings: [] }),

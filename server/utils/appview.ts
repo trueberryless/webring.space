@@ -45,14 +45,14 @@ export function wantsFresh(event: H3Event): boolean {
   return getQuery(event).fresh !== undefined
 }
 
-export function cacheFor(event: H3Event, seconds: number): void {
+export function cacheFor(event: H3Event, seconds: number, staleSeconds = 600): void {
   setResponseHeaders(
     event,
     wantsFresh(event)
       ? { 'cache-control': 'no-store' }
       : {
           'cache-control': 'public, max-age=0, must-revalidate',
-          'netlify-cdn-cache-control': `public, durable, s-maxage=${seconds}, stale-while-revalidate=600`,
+          'netlify-cdn-cache-control': `public, durable, s-maxage=${seconds}, stale-while-revalidate=${staleSeconds}`,
         },
   )
 }
