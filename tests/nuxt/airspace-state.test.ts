@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   onlineAirspace,
-  readAirspace,
   rememberedIdentity,
   rememberIdentity,
   requireAirspace,
@@ -9,8 +8,9 @@ import {
   useAirspace,
   useHydrated,
   useIsLoggedIn,
-  useOAuth,
+  loadOAuth,
   _setOAuth,
+  _setOAuthLoader,
 } from '~/composables/useAirspace'
 import { oauth } from '../support/oauth'
 import { signIn } from '../support/session'
@@ -58,12 +58,6 @@ describe('airspace access', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
     expect(onlineAirspace()).toBeNull()
   })
-
-  it('caches clients that read other repositories', () => {
-    const a = readAirspace('did:plc:a')
-    expect(a).toBe(readAirspace('did:plc:a'))
-    expect(a).not.toBe(readAirspace('did:plc:b'))
-  })
 })
 
 describe('signOut', () => {
@@ -74,7 +68,7 @@ describe('signOut', () => {
     await signOut()
     expect(oauth.revoke).toHaveBeenCalledWith('did:plc:me')
     expect(rememberedIdentity()).toBeNull()
-    expect(useOAuth()).toBe(oauth)
+    expect(await loadOAuth()).toBe(oauth)
     _setOAuth(null)
   })
 
@@ -87,5 +81,17 @@ describe('signOut', () => {
     expect(rememberedIdentity()).toBeNull()
     _setOAuth(null)
     await signOut()
+  })
+})
+
+describe('loadOAuth', () => {
+  it('creates the sign in client only when it is first needed', async () => {
+    const loader = vi.fn(async () => oauth as never)
+    _setOAuth(null)
+    _setOAuthLoader(loader)
+    expect(loader).not.toHaveBeenCalled()
+    expect(await loadOAuth()).toBe(oauth)
+    expect(loader).toHaveBeenCalledOnce()
+    _setOAuthLoader(async () => null)
   })
 })

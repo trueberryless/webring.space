@@ -23,7 +23,7 @@ async function signIn() {
   error.value = null
   try {
     await Promise.race([authReady, new Promise((resolve) => setTimeout(resolve, 10000))])
-    const oauth = useOAuth()
+    const oauth = await loadOAuth()
     if (!oauth) throw new Error('OAuth client unavailable')
     try {
       sessionStorage.setItem(SIGNIN_HANDLE_KEY, value)

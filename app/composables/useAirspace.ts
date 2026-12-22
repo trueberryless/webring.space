@@ -1,7 +1,6 @@
 import type { Airspace } from 'airspace'
-import { createAirspace } from 'airspace'
 import type { BrowserOAuth } from 'airspace/oauth/browser'
-import { collections, scopes, spaces } from '~~/shared/atproto/collections'
+import type { collections, spaces } from '~~/shared/atproto/collections'
 
 export type WebringAirspace = Airspace<typeof collections, typeof spaces>
 
@@ -19,10 +18,19 @@ export function _markAuthReady(): void {
 }
 
 let _oauth: BrowserOAuth | null = null
+let _loadOAuth: () => Promise<BrowserOAuth | null> = () => Promise.resolve(null)
 let _airspace: WebringAirspace | null = null
 
 export function _setOAuth(client: BrowserOAuth | null) {
   _oauth = client
+}
+
+export function _setOAuthLoader(loader: () => Promise<BrowserOAuth | null>) {
+  _loadOAuth = loader
+}
+
+export async function loadOAuth(): Promise<BrowserOAuth | null> {
+  return _oauth ?? (await _loadOAuth())
 }
 
 export function _setAirspace(client: WebringAirspace | null) {
@@ -77,7 +85,8 @@ export function requestUploadAccess(): Promise<void> {
 
 async function reauthorize(forPrivate: boolean): Promise<void> {
   const user = useAuthUser().value
-  if (!_oauth || !user) return
+  const oauth = user ? await loadOAuth() : null
+  if (!oauth || !user) return
   const identifier = user.handle ?? user.did
   try {
     sessionStorage.setItem(SIGNIN_HANDLE_KEY, identifier)
@@ -85,7 +94,8 @@ async function reauthorize(forPrivate: boolean): Promise<void> {
     if (forPrivate) sessionStorage.setItem(SIGNIN_PRIVATE_KEY, '1')
     sessionStorage.setItem(SIGNIN_REDIRECT_KEY, window.location.pathname + window.location.search)
   } catch {}
-  await _oauth.signIn(identifier, { scopes })
+  const { scopes } = await import('~~/shared/atproto/collections')
+  await oauth.signIn(identifier, { scopes })
 }
 
 export function useConnected() {
@@ -102,10 +112,6 @@ export function useIsLoggedIn() {
   return computed(() => hydrated.value && Boolean(user.value))
 }
 
-export function useOAuth(): BrowserOAuth | null {
-  return _oauth
-}
-
 export function useAirspace(): WebringAirspace | null {
   return _airspace
 }
@@ -119,21 +125,10 @@ export function requireAirspace(): WebringAirspace {
   return _airspace
 }
 
-const _readClients = new Map<string, WebringAirspace>()
-
-export function readAirspace(did: string): WebringAirspace {
-  let client = _readClients.get(did)
-  if (!client) {
-    client = createAirspace({ identity: did, collections, spaces })
-    _readClients.set(did, client)
-  }
-  return client
-}
-
 export async function signOut(): Promise<void> {
-  const oauth = _oauth
   const user = useAuthUser()
   try {
+    const oauth = user.value ? await loadOAuth() : null
     if (oauth && user.value) await oauth.revoke(user.value.did)
   } catch {}
   rememberIdentity(null)

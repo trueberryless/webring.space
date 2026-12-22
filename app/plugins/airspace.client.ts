@@ -1,13 +1,10 @@
 import type { OAuthSession } from '@atproto/oauth-client-browser'
-import { createAirspace } from 'airspace'
-import { createBrowserOAuth } from 'airspace/oauth/browser'
-import { createPrivateBackend } from '~/utils/private-backend'
+import type { BrowserOAuth } from 'airspace/oauth/browser'
 import { _setPrivateBackend } from '~/utils/private-rings'
-import { collections, hasBlobScopes, hasPrivateScopes, spaces } from '~~/shared/atproto/collections'
 import { ICON_TYPES } from '~~/shared/webring/icon'
-import { FALLBACK_SCOPES, clientMetadataOptions } from '~~/shared/atproto/oauth'
 
 const RECONNECT_MS = 30 * 1000
+const OAUTH_SESSION_KEY = '@@atproto/oauth-client-browser(sub)'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const authUser = useAuthUser()
@@ -19,7 +16,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const uploadAccess = useUploadAccess()
   const origin = window.location.origin
   const remembered = rememberedIdentity()
-  let oauth: Awaited<ReturnType<typeof createBrowserOAuth>> | null = null
+  let oauth: BrowserOAuth | null = null
+  let creating: Promise<BrowserOAuth> | null = null
   let connecting: Promise<void> | null = null
   let retryTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -40,7 +38,30 @@ export default defineNuxtPlugin((nuxtApp) => {
     return connecting
   }
 
-  async function restore(client: NonNullable<typeof oauth>, fromCallback: boolean) {
+  function createClient(): Promise<BrowserOAuth> {
+    creating ??= Promise.all([import('airspace/oauth/browser'), import('~~/shared/atproto/oauth')])
+      .then(([{ createBrowserOAuth }, { clientMetadataOptions }]) =>
+        createBrowserOAuth({ ...clientMetadataOptions(origin), allowHttp: origin.startsWith('http://') }),
+      )
+      .then((client) => {
+        oauth = client
+        _setOAuth(client)
+        return client
+      })
+      .finally(() => (creating = null))
+    return creating
+  }
+
+  _setOAuthLoader(async () => {
+    try {
+      return oauth ?? (await createClient())
+    } catch (err) {
+      console.error('[webring] OAuth client init failed', err)
+      return null
+    }
+  })
+
+  async function restore(client: BrowserOAuth, fromCallback: boolean) {
     const did = authUser.value?.did
     if (did && !fromCallback) return restoreSession(client, did)
     const askedForPrivate = safeGet(SIGNIN_PRIVATE_KEY)
@@ -64,18 +85,14 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   }
 
-  async function restoreSession(client: NonNullable<typeof oauth>, did: string) {
+  async function restoreSession(client: BrowserOAuth, did: string) {
     const session = await client.client.restore(did, false)
     return { did: session.did, session, state: null as string | null }
   }
 
   async function connect(): Promise<void> {
     try {
-      oauth ??= await createBrowserOAuth({
-        ...clientMetadataOptions(origin),
-        allowHttp: origin.startsWith('http://'),
-      })
-      _setOAuth(oauth)
+      oauth ??= await createClient()
     } catch (err) {
       console.error('[webring] OAuth client init failed', err)
       if (authUser.value) scheduleReconnect()
@@ -91,6 +108,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       }
       clearIfAccountChanged(result.did)
 
+      const [{ createAirspace }, { collections, spaces }] = await Promise.all([
+        import('airspace'),
+        import('~~/shared/atproto/collections'),
+      ])
       const airspace = createAirspace({ identity: result.did, collections, spaces, session: result.session })
       _setAirspace(airspace)
       const handle = authUser.value?.did === result.did ? authUser.value.handle : null
@@ -118,6 +139,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       const alreadyRetried = safeGet(SIGNIN_RETRY_KEY)
       const isScopeError = /scope|space declaration|retrieve space/i.test(message)
       const step = Number(alreadyRetried ?? 0)
+      const { FALLBACK_SCOPES } = await import('~~/shared/atproto/oauth')
       if (handle && step < FALLBACK_SCOPES.length && isScopeError) {
         safeSet(SIGNIN_RETRY_KEY, String(step + 1))
         try {
@@ -140,10 +162,16 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   async function enablePrivateRings(session: OAuthSession) {
     try {
-      const info = await session.getTokenInfo()
+      const [info, { hasBlobScopes, hasPrivateScopes }] = await Promise.all([
+        session.getTokenInfo(),
+        import('~~/shared/atproto/collections'),
+      ])
       uploadAccess.value = hasBlobScopes(info.scope, ICON_TYPES) ? 'granted' : 'missing'
       privateAccess.value = hasPrivateScopes(info.scope) ? 'granted' : 'missing'
-      if (privateAccess.value === 'granted') _setPrivateBackend(await createPrivateBackend(session as never))
+      if (privateAccess.value === 'granted') {
+        const { createPrivateBackend } = await import('~/utils/private-backend')
+        _setPrivateBackend(await createPrivateBackend(session as never))
+      }
     } catch (err) {
       console.error('[webring] could not enable private rings', err)
       privateAccess.value = 'missing'
@@ -190,11 +218,30 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (online.value) connecting = connect().finally(() => (connecting = null))
     return
   }
+  if (!hasSession() && !isOAuthCallback()) {
+    _markAuthReady()
+    return
+  }
   connecting = connect().finally(() => {
     connecting = null
     _markAuthReady()
   })
 })
+
+function hasSession(): boolean {
+  try {
+    return Boolean(localStorage.getItem(OAUTH_SESSION_KEY))
+  } catch {
+    return false
+  }
+}
+
+function isOAuthCallback(): boolean {
+  return [window.location.hash.slice(1), window.location.search.slice(1)].some((query) => {
+    const params = new URLSearchParams(query)
+    return params.has('state') && (params.has('code') || params.has('error'))
+  })
+}
 
 const LAST_DID_KEY = 'webring-last-did'
 
