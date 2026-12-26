@@ -1,0 +1,16 @@
+{
+  "commit": "fd06a7535ce1fd3663f4da769ccd0c046b1f5279",
+  "files": {
+    ".github/labeler.yaml": "sha256-LOoPx28axXfVebFUzPAqwCKSYjIi8zIN8by8Gn9Y7c0=",
+    ".github/renovate.json": "sha256-ft72RB3+w4SAOGPR4Oup/9VigZBwTgzw2SaC17IwIHs=",
+    ".github/workflows/format.yaml": "sha256-xiwD25sBYnMdPKoKSD1C8EV/Gdh1fsCnlTlgqVTMCAs=",
+    ".github/workflows/labeler.yaml": "sha256-pWYQL8OmR2wYIjEJhpHlWR9NUd+YygXvugVdH6cP7Tk=",
+    ".github/workflows/welcome-bot.yaml": "sha256-8ELJn/QStcMNXgp79ExoXK1LWOqkx0GvwjawvJrI4Ww=",
+    ".gitignore": "sha256-PZ+XczHTvo1k7ihG6CUSbbF0Cz62BE4l2tBfDicf9oE=",
+    ".node-version": "sha256-xK3i5mBp6Z+68HP9ed8s4kMC5fWWVCO89e0E4QIvkdQ=",
+    "AGENTS.md": "sha256-Px0WW+SKzrVV69VOmaqJK+iFagKKHeWfXD66xfV7gFw=",
+    "LICENSE": "sha256-0NdGJKG3ZrNyRaAQ63O5pbaAr5kmE4dw0CzZpgLcJbg=",
+    "package.json": "sha256-wjlL0dtRdoeYHnTclWD3pEJEy6mOSzK530TkJgLsqvQ=",
+    "pnpm-workspace.yaml": "sha256-745cTkAor1BLA84Db3kYWBV6PALC1ZZeL50DFmK8dZI="
+  }
+}
