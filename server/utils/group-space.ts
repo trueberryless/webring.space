@@ -3,7 +3,7 @@ import { groupSpaceUri } from '../../shared/webring/group'
 import { mapLimit } from './map-limit'
 
 const PAGE_LIMIT = 100
-const REPO_TIMEOUT_MS = 3000
+const REPO_TIMEOUT_MS = 5000
 const TIMEOUT_MS = 8000
 const SITE = 'space.webring.site'
 const SPACE_TYPE = 'space.webring.group'
