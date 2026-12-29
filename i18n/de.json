@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Entdecken",
-    "headline": "Webringe für alle mit einem Atmosphere-Account",
-    "intro": "Starte einen Kreis aus persönlichen Websites oder füge deine zu einem hinzu.",
+    "headline": "Von einer kleinen Website zur nächsten",
+    "intro": "Ein Webring ist ein Kreis aus Websites. Jede verlinkt auf die Seite davor und die Seite danach. Klick immer wieder auf „Weiter“ und du landest am Ende dort, wo du angefangen hast.",
     "create": "Webring erstellen",
     "allRings": "Neue Webringe",
     "search": "Webringe durchsuchen",
@@ -86,7 +86,12 @@
     "error": "Die Webringe konnten nicht geladen werden.",
     "kicker": "Spieler 1, drück Start",
     "hudRings": "Ringe",
-    "hudSites": "Seiten"
+    "hudSites": "Seiten",
+    "tryTitle": "Probier es aus: Klick auf „Weiter“",
+    "joinTitle": "Füge deine eigene Website hinzu",
+    "step1": "Such dir einen Webring, der zu deiner Website passt, oder starte einen.",
+    "step2": "Füge deine Website hinzu und kopiere die Ring-Links.",
+    "step3": "Füge die Links in deine Website ein, damit Besucher zur nächsten weiterkommen."
   },
   "ring": {
     "title": "Webring",

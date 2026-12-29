@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Teroka",
-    "headline": "Webring untuk semua yang mempunyai akaun atmosphere",
-    "intro": "Mulakan bulatan laman web peribadi, atau tambah laman anda ke salah satunya.",
+    "headline": "Lompat dari satu laman kecil ke laman seterusnya",
+    "intro": "Webring ialah bulatan laman web. Setiap laman memaut ke laman sebelum dan selepasnya, jadi anda boleh terus mengklik “Seterusnya” sehingga kembali ke tempat bermula.",
     "create": "Cipta webring",
     "allRings": "Webring terkini",
     "search": "Cari webring",
@@ -86,7 +86,12 @@
     "error": "Tidak dapat memuatkan webring.",
     "kicker": "Pemain 1, tekan mula",
     "hudRings": "Ring",
-    "hudSites": "Laman"
+    "hudSites": "Laman",
+    "tryTitle": "Cuba: klik “Seterusnya”",
+    "joinTitle": "Tambah laman anda sendiri",
+    "step1": "Cari webring yang sesuai dengan laman anda, atau mulakan yang baharu.",
+    "step2": "Tambah laman anda dan salin pautan gelang.",
+    "step3": "Tampal pautan pada laman anda supaya pelawat boleh terus ke laman seterusnya."
   },
   "ring": {
     "title": "Webring",

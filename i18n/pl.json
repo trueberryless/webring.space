@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Odkrywaj",
-    "headline": "Webringi dla każdego z kontem atmosphere",
-    "intro": "Załóż krąg osobistych stron albo dodaj swoją do jednego z nich.",
+    "headline": "Przeskakuj z jednej małej strony na następną",
+    "intro": "Webring to krąg stron internetowych. Każda prowadzi do strony przed nią i po niej, więc możesz klikać „Następna”, aż wrócisz do punktu wyjścia.",
     "create": "Utwórz webring",
     "allRings": "Najnowsze webringi",
     "search": "Szukaj webringów",
@@ -86,7 +86,12 @@
     "error": "Nie udało się wczytać webringów.",
     "kicker": "Gracz 1, naciśnij start",
     "hudRings": "Ringi",
-    "hudSites": "Strony"
+    "hudSites": "Strony",
+    "tryTitle": "Wypróbuj: kliknij „Następna”",
+    "joinTitle": "Dodaj własną stronę",
+    "step1": "Znajdź webring pasujący do twojej strony albo załóż nowy.",
+    "step2": "Dodaj do niego swoją stronę i skopiuj linki kręgu.",
+    "step3": "Wklej linki na swoją stronę, żeby odwiedzający mogli przejść do następnej."
   },
   "ring": {
     "title": "Webring",

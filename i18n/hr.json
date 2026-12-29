@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Istraži",
-    "headline": "Webringovi za svakoga s atmosphere računom",
-    "intro": "Pokreni krug osobnih web-stranica ili dodaj svoju u neki od njih.",
+    "headline": "Skoči s jedne male stranice na sljedeću",
+    "intro": "Webring je krug web-stranica. Svaka vodi na stranicu prije i na stranicu poslije sebe, pa možeš klikati „Sljedeća” dok se ne vratiš na početak.",
     "create": "Izradi webring",
     "allRings": "Novi webringovi",
     "search": "Pretraži webringove",
@@ -86,7 +86,12 @@
     "error": "Webringovi se nisu mogli učitati.",
     "kicker": "Igrač 1, pritisni start",
     "hudRings": "Ringovi",
-    "hudSites": "Stranice"
+    "hudSites": "Stranice",
+    "tryTitle": "Isprobaj: klikni „Sljedeća”",
+    "joinTitle": "Dodaj svoju stranicu",
+    "step1": "Pronađi webring koji odgovara tvojoj stranici ili pokreni novi.",
+    "step2": "Dodaj svoju stranicu i kopiraj poveznice prstena.",
+    "step3": "Zalijepi poveznice na svoju stranicu kako bi posjetitelji mogli prijeći na sljedeću."
   },
   "ring": {
     "title": "Webring",

@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Gundua",
-    "headline": "Webring kwa kila mtu mwenye akaunti ya atmosphere",
-    "intro": "Anzisha mduara wa tovuti binafsi, au ongeza tovuti yako kwenye mmoja.",
+    "headline": "Ruka kutoka tovuti ndogo moja hadi inayofuata",
+    "intro": "Webring ni duara la tovuti. Kila moja ina viungo vya tovuti iliyotangulia na inayofuata, kwa hiyo unaweza kuendelea kubofya “Inayofuata” hadi urudi ulipoanzia.",
     "create": "Unda webring",
     "allRings": "Webring mpya",
     "search": "Tafuta webring",
@@ -86,7 +86,12 @@
     "error": "Imeshindwa kupakia webring.",
     "kicker": "Mchezaji 1, bonyeza anza",
     "hudRings": "Pete",
-    "hudSites": "Tovuti"
+    "hudSites": "Tovuti",
+    "tryTitle": "Jaribu: bofya “Inayofuata”",
+    "joinTitle": "Ongeza tovuti yako",
+    "step1": "Tafuta webring inayofaa tovuti yako, au anzisha moja.",
+    "step2": "Ongeza tovuti yako na unakili viungo vya duara.",
+    "step3": "Bandika viungo kwenye tovuti yako ili wageni waweze kwenda kwenye inayofuata."
   },
   "ring": {
     "title": "Webring",

@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Explorează",
-    "headline": "Webringuri pentru oricine are un cont atmosphere",
-    "intro": "Pornește un cerc de site-uri personale sau adaugă-l pe al tău într-unul.",
+    "headline": "Treci de la un site mic la următorul",
+    "intro": "Un webring este un cerc de site-uri. Fiecare trimite la site-ul dinainte și la cel de după, așa că poți apăsa „Următor” până ajungi înapoi de unde ai pornit.",
     "create": "Creează un webring",
     "allRings": "Webringuri recente",
     "search": "Caută webringuri",
@@ -86,7 +86,12 @@
     "error": "Nu s-au putut încărca webringurile.",
     "kicker": "Jucătorul 1, apasă start",
     "hudRings": "Ringuri",
-    "hudSites": "Site-uri"
+    "hudSites": "Site-uri",
+    "tryTitle": "Încearcă: apasă „Următor”",
+    "joinTitle": "Adaugă propriul site",
+    "step1": "Găsește un webring care se potrivește cu site-ul tău sau creează unul.",
+    "step2": "Adaugă-ți site-ul și copiază linkurile inelului.",
+    "step3": "Pune linkurile pe site-ul tău, ca vizitatorii să poată trece la următorul."
   },
   "ring": {
     "title": "Webring",

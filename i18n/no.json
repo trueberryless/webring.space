@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Utforsk",
-    "headline": "Webringer for alle med en atmosphere-konto",
-    "intro": "Start en krets av personlige nettsteder, eller legg ditt eget til i en.",
+    "headline": "Hopp fra ett lite nettsted til det neste",
+    "intro": "En webring er en sirkel av nettsteder. Hvert av dem lenker til nettstedet før og nettstedet etter, så du kan klikke på «Neste» til du er tilbake der du startet.",
     "create": "Lag en webring",
     "allRings": "Nye webringer",
     "search": "Søk i webringer",
@@ -86,7 +86,12 @@
     "error": "Kunne ikke laste inn webringene.",
     "kicker": "Spiller 1, trykk start",
     "hudRings": "Ringer",
-    "hudSites": "Sider"
+    "hudSites": "Sider",
+    "tryTitle": "Prøv det: klikk på «Neste»",
+    "joinTitle": "Legg til ditt eget nettsted",
+    "step1": "Finn en webring som passer til nettstedet ditt, eller start en.",
+    "step2": "Legg til nettstedet ditt og kopier ringlenkene.",
+    "step3": "Lim inn lenkene på nettstedet ditt, så besøkende kan gå videre til det neste."
   },
   "ring": {
     "title": "Webring",

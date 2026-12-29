@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Jelajahi",
-    "headline": "Webring untuk semua orang yang punya akun atmosphere",
-    "intro": "Mulai lingkaran situs pribadi, atau tambahkan situsmu ke salah satunya.",
+    "headline": "Lompat dari satu situs kecil ke situs berikutnya",
+    "intro": "Webring adalah lingkaran situs web. Setiap situs menautkan ke situs sebelum dan sesudahnya, jadi kamu bisa terus mengklik “Berikutnya” sampai kembali ke tempat awal.",
     "create": "Buat webring",
     "allRings": "Webring terbaru",
     "search": "Cari webring",
@@ -86,7 +86,12 @@
     "error": "Tidak bisa memuat webring.",
     "kicker": "Pemain 1, tekan start",
     "hudRings": "Ring",
-    "hudSites": "Situs"
+    "hudSites": "Situs",
+    "tryTitle": "Coba: klik “Berikutnya”",
+    "joinTitle": "Tambahkan situsmu sendiri",
+    "step1": "Cari webring yang cocok dengan situsmu, atau buat baru.",
+    "step2": "Tambahkan situsmu dan salin tautan cincinnya.",
+    "step3": "Tempel tautan itu di situsmu agar pengunjung bisa lanjut ke situs berikutnya."
   },
   "ring": {
     "title": "Webring",

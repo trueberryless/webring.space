@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Objevovat",
-    "headline": "Webringy pro každého s účtem atmosphere",
-    "intro": "Založ kruh osobních webů, nebo do jednoho přidej ten svůj.",
+    "headline": "Skákej z jednoho malého webu na další",
+    "intro": "Webring je kruh webů. Každý odkazuje na web před sebou a na web za sebou, takže můžeš klikat na „Další“, dokud se nevrátíš tam, kde jsi začal.",
     "create": "Vytvořit webring",
     "allRings": "Nejnovější webringy",
     "search": "Hledat webringy",
@@ -86,7 +86,12 @@
     "error": "Webringy se nepodařilo načíst.",
     "kicker": "Hráč 1, stiskni start",
     "hudRings": "Ringy",
-    "hudSites": "Weby"
+    "hudSites": "Weby",
+    "tryTitle": "Vyzkoušej to: klikni na „Další“",
+    "joinTitle": "Přidej svůj web",
+    "step1": "Najdi webring, který se k tvému webu hodí, nebo založ nový.",
+    "step2": "Přidej do něj svůj web a zkopíruj odkazy kruhu.",
+    "step3": "Vlož odkazy na svůj web, aby návštěvníci mohli pokračovat na další."
   },
   "ring": {
     "title": "Webring",

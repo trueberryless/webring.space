@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Tuklasin",
-    "headline": "Mga webring para sa lahat ng may atmosphere account",
-    "intro": "Magsimula ng bilog ng mga personal na website, o idagdag ang sa iyo sa isa.",
+    "headline": "Lumipat mula sa isang maliit na website papunta sa susunod",
+    "intro": "Ang webring ay isang bilog ng mga website. Bawat isa ay may link sa site bago nito at sa site pagkatapos nito, kaya puwede mong pindutin nang paulit-ulit ang “Susunod” hanggang makabalik ka sa pinagsimulan mo.",
     "create": "Gumawa ng webring",
     "allRings": "Mga bagong webring",
     "search": "Maghanap ng webring",
@@ -86,7 +86,12 @@
     "error": "Hindi ma-load ang mga webring.",
     "kicker": "Player 1, pindutin ang start",
     "hudRings": "Ring",
-    "hudSites": "Site"
+    "hudSites": "Site",
+    "tryTitle": "Subukan: pindutin ang “Susunod”",
+    "joinTitle": "Idagdag ang sarili mong site",
+    "step1": "Humanap ng webring na bagay sa site mo, o magsimula ng bago.",
+    "step2": "Idagdag ang site mo at kopyahin ang mga link ng ring.",
+    "step3": "Ilagay ang mga link sa site mo para makalipat ang mga bisita sa susunod."
   },
   "ring": {
     "title": "Webring",

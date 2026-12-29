@@ -67,6 +67,22 @@ const hud = computed(() => [
       <div class="hidden justify-center sm:flex"><HeroOrbit /></div>
     </section>
 
+    <section class="grid items-start gap-8 sm:grid-cols-2">
+      <div class="space-y-4">
+        <h2 class="text-xl">{{ $t('explore.tryTitle') }}</h2>
+        <RingDemo />
+      </div>
+      <div class="space-y-4">
+        <h2 class="text-xl">{{ $t('explore.joinTitle') }}</h2>
+        <ol class="space-y-4">
+          <li v-for="step in 3" :key="step" class="flex items-start gap-3">
+            <span class="font-arcade text-accent shrink-0 text-xs leading-6" aria-hidden="true">{{ step }}</span>
+            <span class="text-pretty">{{ $t(`explore.step${step}`) }}</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="space-y-4" aria-labelledby="rings-heading">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 id="rings-heading" class="text-xl">{{ $t('explore.allRings') }}</h2>

@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Khám phá",
-    "headline": "Webring cho mọi người có tài khoản atmosphere",
-    "intro": "Lập một vòng các trang web cá nhân, hoặc thêm trang của bạn vào một vòng.",
+    "headline": "Đi từ trang web nhỏ này sang trang tiếp theo",
+    "intro": "Webring là một vòng tròn các trang web. Mỗi trang liên kết đến trang trước và trang sau nó, nên bạn có thể nhấn “Tiếp” mãi cho đến khi quay lại nơi bắt đầu.",
     "create": "Tạo webring",
     "allRings": "Webring mới nhất",
     "search": "Tìm webring",
@@ -86,7 +86,12 @@
     "error": "Không tải được các webring.",
     "kicker": "Người chơi 1, nhấn start",
     "hudRings": "Vòng",
-    "hudSites": "Trang"
+    "hudSites": "Trang",
+    "tryTitle": "Thử nhé: nhấn “Tiếp”",
+    "joinTitle": "Thêm trang web của bạn",
+    "step1": "Tìm một webring hợp với trang của bạn, hoặc tạo mới.",
+    "step2": "Thêm trang của bạn và sao chép các liên kết của vòng.",
+    "step3": "Dán các liên kết vào trang của bạn để khách có thể sang trang tiếp theo."
   },
   "ring": {
     "title": "Webring",

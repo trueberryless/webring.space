@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Keşfet",
-    "headline": "atmosphere hesabı olan herkes için webring'ler",
-    "intro": "Kişisel web sitelerinden bir halka başlat ya da kendi siteni birine ekle.",
+    "headline": "Küçük bir siteden bir sonrakine geç",
+    "intro": "Webring, web sitelerinden oluşan bir halkadır. Her site kendinden önceki ve sonraki siteye bağlantı verir; başladığın yere dönene kadar “Sonraki”ye tıklayabilirsin.",
     "create": "Webring oluştur",
     "allRings": "Yeni webring'ler",
     "search": "Webring ara",
@@ -86,7 +86,12 @@
     "error": "Webring'ler yüklenemedi.",
     "kicker": "Oyuncu 1, start'a bas",
     "hudRings": "Halkalar",
-    "hudSites": "Siteler"
+    "hudSites": "Siteler",
+    "tryTitle": "Dene: “Sonraki”ye tıkla",
+    "joinTitle": "Kendi siteni ekle",
+    "step1": "Sitene uygun bir webring bul ya da yeni bir tane başlat.",
+    "step2": "Siteni ekle ve halka bağlantılarını kopyala.",
+    "step3": "Bağlantıları sitene yapıştır; böylece ziyaretçiler bir sonrakine geçebilir."
   },
   "ring": {
     "title": "Webring",

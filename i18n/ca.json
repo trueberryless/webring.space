@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Explora",
-    "headline": "Webrings per a tothom que tingui un compte atmosphere",
-    "intro": "Crea un cercle de webs personals o afegeix-hi la teva.",
+    "headline": "Salta d'un petit web al següent",
+    "intro": "Un webring és un cercle de webs. Cadascun enllaça amb el web anterior i amb el següent, així que pots anar clicant «Següent» fins a tornar on has començat.",
     "create": "Crea un webring",
     "allRings": "Webrings recents",
     "search": "Cerca webrings",
@@ -86,7 +86,12 @@
     "error": "No s'han pogut carregar els webrings.",
     "kicker": "Jugador 1, prem Start",
     "hudRings": "Rings",
-    "hudSites": "Webs"
+    "hudSites": "Webs",
+    "tryTitle": "Prova-ho: clica «Següent»",
+    "joinTitle": "Afegeix el teu web",
+    "step1": "Troba un webring que encaixi amb el teu web o crea'n un.",
+    "step2": "Afegeix-hi el teu web i copia els enllaços de l'anell.",
+    "step3": "Enganxa els enllaços al teu web perquè els visitants puguin passar al següent."
   },
   "ring": {
     "title": "Webring",

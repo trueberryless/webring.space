@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Esplora",
-    "headline": "Webring per chiunque abbia un account atmosphere",
-    "intro": "Crea una cerchia di siti personali o aggiungi il tuo a una di esse.",
+    "headline": "Salta da un piccolo sito al successivo",
+    "intro": "Un webring è un cerchio di siti web. Ognuno rimanda al sito precedente e a quello successivo, così puoi continuare a cliccare «Successivo» finché non torni al punto di partenza.",
     "create": "Crea un webring",
     "allRings": "Webring recenti",
     "search": "Cerca webring",
@@ -86,7 +86,12 @@
     "error": "Impossibile caricare i webring.",
     "kicker": "Giocatore 1, premi Start",
     "hudRings": "Ring",
-    "hudSites": "Siti"
+    "hudSites": "Siti",
+    "tryTitle": "Provalo: clicca «Successivo»",
+    "joinTitle": "Aggiungi il tuo sito",
+    "step1": "Trova un webring adatto al tuo sito, oppure creane uno.",
+    "step2": "Aggiungi il tuo sito e copia i link dell'anello.",
+    "step3": "Incolla i link nel tuo sito, così i visitatori possono passare al successivo."
   },
   "ring": {
     "title": "Webring",

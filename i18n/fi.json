@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Tutki",
-    "headline": "Webringejä kaikille, joilla on atmosphere-tili",
-    "intro": "Perusta henkilökohtaisten sivustojen piiri tai liitä omasi johonkin.",
+    "headline": "Hyppää pieneltä sivustolta seuraavalle",
+    "intro": "Webring on sivustojen ympyrä. Jokainen sivusto linkittää edelliseen ja seuraavaan, joten voit painaa ”Seuraava”, kunnes olet taas siellä, mistä aloitit.",
     "create": "Luo webring",
     "allRings": "Uusimmat webringit",
     "search": "Hae webringejä",
@@ -86,7 +86,12 @@
     "error": "Webringejä ei voitu ladata.",
     "kicker": "Pelaaja 1, paina starttia",
     "hudRings": "Ringit",
-    "hudSites": "Sivustot"
+    "hudSites": "Sivustot",
+    "tryTitle": "Kokeile: paina ”Seuraava”",
+    "joinTitle": "Lisää oma sivustosi",
+    "step1": "Etsi sivustollesi sopiva webring tai perusta uusi.",
+    "step2": "Lisää sivustosi siihen ja kopioi renkaan linkit.",
+    "step3": "Liitä linkit sivustollesi, jotta kävijät pääsevät seuraavalle."
   },
   "ring": {
     "title": "Webring",

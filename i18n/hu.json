@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Felfedezés",
-    "headline": "Webringek mindenkinek, akinek van atmosphere-fiókja",
-    "intro": "Indíts egy kört személyes weboldalakból, vagy csatlakozz a sajátoddal egyhez.",
+    "headline": "Ugorj egyik kis weboldalról a következőre",
+    "intro": "A webring weboldalak köre. Mindegyik az előtte és az utána lévő oldalra hivatkozik, így addig kattinthatsz a „Következő” gombra, amíg vissza nem érsz oda, ahonnan indultál.",
     "create": "Webring létrehozása",
     "allRings": "Legújabb webringek",
     "search": "Webringek keresése",
@@ -86,7 +86,12 @@
     "error": "Nem sikerült betölteni a webringeket.",
     "kicker": "1. játékos, nyomd meg a startot",
     "hudRings": "Ringek",
-    "hudSites": "Oldalak"
+    "hudSites": "Oldalak",
+    "tryTitle": "Próbáld ki: kattints a „Következő” gombra",
+    "joinTitle": "Add hozzá a saját oldalad",
+    "step1": "Keress egy oldaladhoz illő webringet, vagy indíts egyet.",
+    "step2": "Add hozzá az oldalad, és másold ki a gyűrű linkjeit.",
+    "step3": "Illeszd be a linkeket az oldaladba, hogy a látogatók továbbmehessenek a következőre."
   },
   "ring": {
     "title": "Webring",
