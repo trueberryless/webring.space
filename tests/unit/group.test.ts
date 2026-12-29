@@ -103,6 +103,16 @@ describe('createGroupSource', () => {
     expect(await createGroupSource().read(REF)).toEqual([])
   })
 
+  it('fails instead of leaving members out when it runs out of time', async () => {
+    const controller = new AbortController()
+    vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(controller.signal)
+    lex.current.space.listRecords.mockImplementation(async () => {
+      controller.abort()
+      throw new Error('aborted')
+    })
+    await expect(createGroupSource().read(REF)).rejects.toThrow('aborted')
+  })
+
   it('is empty once the space is gone and fails when the host does', async () => {
     const fail = (error: Error) =>
       lex.current.space.writers.mockImplementationOnce(() => {
@@ -167,6 +177,18 @@ describe('group rings in the appview', () => {
   it('hides the sites of hidden accounts', async () => {
     const ring = await createRings(network(), parseHidden('did:plc:a'), groups).ring('club.test', '3ring')
     expect(ring!.members.map((member) => member.did)).toEqual(['did:plc:b'])
+  })
+
+  it('checks the current address of a site when asked for fresh data', async () => {
+    const moved = createFakeNetwork()
+    const net = { ...network(), readPage: vi.fn(moved.readPage) }
+    const read = vi.fn(async () => [site('did:plc:a', 'https://old.test/', '1')])
+    const rings = createRings(net, undefined, { read })
+    const uri = groupSiteUri(REF, 'did:plc:a', 's1')
+    await rings.links('club.test', '3ring', uri)
+    read.mockResolvedValue([site('did:plc:a', 'https://new.test/', '1')])
+    await rings.links('club.test', '3ring', uri, true)
+    expect(net.readPage.mock.calls).toEqual([['https://old.test/'], ['https://new.test/']])
   })
 
   it('checks the links of sites in the space', async () => {

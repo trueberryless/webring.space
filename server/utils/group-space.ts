@@ -3,6 +3,7 @@ import { groupSpaceUri } from '../../shared/webring/group'
 import { mapLimit } from './map-limit'
 
 const PAGE_LIMIT = 100
+const REPO_TIMEOUT_MS = 3000
 const TIMEOUT_MS = 8000
 const SITE = 'space.webring.site'
 const SPACE_TYPE = 'space.webring.group'
@@ -23,6 +24,7 @@ export function createGroupSource(): GroupSource {
 
       async function readRepo(repo: string): Promise<PrivateRecord[]> {
         const sites: PrivateRecord[] = []
+        const repoSignal = AbortSignal.any([signal, AbortSignal.timeout(REPO_TIMEOUT_MS)])
         let cursor: string | undefined
         do {
           const { body } = await reader.listRecords({
@@ -30,7 +32,7 @@ export function createGroupSource(): GroupSource {
             cursor,
             limit: PAGE_LIMIT,
             repo: repo as never,
-            signal,
+            signal: repoSignal,
           })
           for (const { rkey, value } of body.records) if (value) sites.push({ repo, rkey, value })
           cursor = body.records.length ? body.cursor : undefined
@@ -48,7 +50,12 @@ export function createGroupSource(): GroupSource {
         if (GONE_ERRORS.has(String((error as { error?: unknown }).error))) return []
         throw error
       }
-      const sites = await mapLimit([...repos], (repo) => readRepo(repo).catch(() => []))
+      const sites = await mapLimit([...repos], (repo) =>
+        readRepo(repo).catch((error) => {
+          if (signal.aborted) throw error
+          return []
+        }),
+      )
       return sites.flat()
     },
   }

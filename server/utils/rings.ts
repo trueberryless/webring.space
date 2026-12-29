@@ -194,9 +194,9 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
     }
   }
 
-  async function siteUrl(owner: Identity, rkey: string, siteUri: string): Promise<string | null> {
+  async function siteUrl(owner: Identity, rkey: string, siteUri: string, fresh: boolean): Promise<string | null> {
     if (parseGroupSiteUri(siteUri)) {
-      const ring = await getRing(owner.did, rkey)
+      const ring = await getRing(owner.did, rkey, fresh)
       return ring?.members.find((member) => member.uri === siteUri)?.url ?? null
     }
     const record = await network.getRecord(siteUri)
@@ -204,7 +204,12 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
     return site?.ring?.uri === ringUri(owner.did, rkey) ? site.url : null
   }
 
-  async function loadLinks(identifier: string, rkey: string, siteUri: string): Promise<LinkStatus | null> {
+  async function loadLinks(
+    identifier: string,
+    rkey: string,
+    siteUri: string,
+    fresh: boolean,
+  ): Promise<LinkStatus | null> {
     const owner = await identity(identifier)
     if (
       !owner ||
@@ -213,7 +218,7 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
     ) {
       return null
     }
-    const url = await siteUrl(owner, rkey, siteUri)
+    const url = await siteUrl(owner, rkey, siteUri, fresh)
     if (!url) return null
 
     const html = await network.readPage(url).catch(() => null)
@@ -222,7 +227,7 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
   }
 
   function getLinks(identifier: string, rkey: string, siteUri: string, fresh = false): Promise<LinkStatus | null> {
-    return links.get(`${identifier} ${rkey} ${siteUri}`, () => loadLinks(identifier, rkey, siteUri), fresh)
+    return links.get(`${identifier} ${rkey} ${siteUri}`, () => loadLinks(identifier, rkey, siteUri, fresh), fresh)
   }
 
   async function getBlob(id: Identity, cid: string) {
