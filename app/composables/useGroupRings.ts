@@ -15,7 +15,7 @@ export function useGroupRings() {
   const connected = useConnectedGroups()
   const user = useAuthUser()
 
-  async function activate(open: (oauth: GroupOAuth) => Promise<GroupSession>): Promise<string> {
+  async function activate(open: (oauth: GroupOAuth) => Promise<GroupSession>, signal?: AbortSignal): Promise<string> {
     const oauth = await loadOAuth()
     const me = user.value?.did
     if (!oauth || !me) throw new Error('Sign in to manage a group ring.')
@@ -30,8 +30,10 @@ export function useGroupRings() {
       import('~~/shared/atproto/collections'),
       import('~/utils/group-backend'),
     ])
+    const groupSpaces = await createGroupSpaces(session as never)
+    signal?.throwIfAborted()
     _setGroupAccount(session.did, {
-      ...(await createGroupSpaces(session as never)),
+      ...groupSpaces,
       airspace: createAirspace({ collections, identity: session.did, session, spaces }),
     })
     connected.value = [...new Set([...connected.value, session.did])]
@@ -45,8 +47,9 @@ export function useGroupRings() {
   async function connectGroup(identifier: string, signal?: AbortSignal): Promise<string> {
     if (isOwnAccount(identifier)) throw Object.assign(new Error('This is not a group.'), { error: 'UnsupportedPolicy' })
     const { groupAccountScopes } = await import('~~/shared/atproto/collections')
-    const did = await activate((oauth) =>
-      oauth.client.signInPopup(identifier, { scope: groupAccountScopes.join(' '), signal }),
+    const did = await activate(
+      (oauth) => oauth.client.signInPopup(identifier, { scope: groupAccountScopes.join(' '), signal }),
+      signal,
     )
     rememberGroup(did)
     return did

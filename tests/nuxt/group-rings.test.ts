@@ -93,6 +93,18 @@ describe('managing as a group', () => {
     expect(useConnectedGroups().value).toEqual([])
   })
 
+  it('does not connect the group when cancelled while the session opens', async () => {
+    signIn()
+    const controller = new AbortController()
+    oauth.client.restore.mockImplementationOnce(async (did: string) => {
+      controller.abort()
+      return createSession(did)
+    })
+    await expect(useGroupRings().connectGroup('club.test', controller.signal)).rejects.toThrow()
+    expect(useConnectedGroups().value).toEqual([])
+    expect(rememberedGroups()).toEqual([])
+  })
+
   it('picks up a remembered group and keeps it when that fails', async () => {
     signIn()
     const { restoreGroup } = useGroupRings()
@@ -252,6 +264,18 @@ describe('group ring page', () => {
     await button(page, 'Manage as the group')!.trigger('click')
     await vi.waitFor(() => expect(button(page, 'Edit ring')).toBeDefined())
     expect(button(page, 'Manage as the group')).toBeUndefined()
+    page.unmount()
+  })
+})
+
+describe('blocked accounts', () => {
+  it('cannot join from the page of the ring', async () => {
+    registerEndpoint('/api/rings/club.test/blocks', () => ring({ blocked: ['did:plc:me'], rkey: 'blocks' }))
+    signIn()
+    const page = await mountSuspended(RingPage, { route: '/ring/club.test/blocks' })
+    useHydrated().value = true
+    await vi.waitFor(() => expect(button(page, 'Manage as the group')).toBeDefined())
+    expect(button(page, 'Join with your site')).toBeUndefined()
     page.unmount()
   })
 })
