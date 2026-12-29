@@ -66,6 +66,7 @@ export function rememberIdentity(user: AuthUser | null): void {
 }
 
 const GROUPS_KEY = 'webring-groups'
+const GROUP_REVOKE_TIMEOUT_MS = 3000
 
 export function rememberedGroups(): string[] {
   try {
@@ -83,7 +84,8 @@ export function rememberGroup(did: string): void {
 export async function disconnectGroups(oauth: BrowserOAuth | null): Promise<void> {
   const groups = rememberedGroups()
   saveGroups([])
-  await Promise.allSettled(groups.map((did) => oauth?.revoke(did)))
+  if (!groups.length) return
+  await Promise.race([Promise.allSettled(groups.map((did) => oauth?.revoke(did))), sleep(GROUP_REVOKE_TIMEOUT_MS)])
 }
 
 function saveGroups(dids: readonly string[]): void {
