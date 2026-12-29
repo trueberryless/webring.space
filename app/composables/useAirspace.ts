@@ -84,8 +84,10 @@ export function rememberGroup(did: string): void {
 export async function disconnectGroups(oauth: BrowserOAuth | null): Promise<void> {
   const groups = rememberedGroups()
   saveGroups([])
-  if (!groups.length) return
-  await Promise.race([Promise.allSettled(groups.map((did) => oauth?.revoke(did))), sleep(GROUP_REVOKE_TIMEOUT_MS)])
+  if (!oauth || !groups.length) return
+  await Promise.race([Promise.allSettled(groups.map((did) => oauth.revoke(did))), sleep(GROUP_REVOKE_TIMEOUT_MS)])
+  const sessions = oauth.client['sessionGetter']
+  await Promise.allSettled(groups.map((did) => sessions.delStored(did as `did:plc:${string}`)))
 }
 
 function saveGroups(dids: readonly string[]): void {

@@ -73,6 +73,7 @@ describe('signOut', () => {
     const signingOut = signOut()
     await vi.advanceTimersByTimeAsync(3000)
     await signingOut
+    expect(oauth.client.sessionGetter.delStored).toHaveBeenCalledWith('did:plc:group')
     expect(oauth.revoke).toHaveBeenLastCalledWith('did:plc:me')
     expect(rememberedIdentity()).toBeNull()
   })
