@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Skapa en webbring",
-    "createIntro": "Ringen sparas på ditt ATproto-konto. Du kan ändra allt senare.",
+    "createIntro": "Du kan ändra detaljerna senare.",
     "editTitle": "Redigera webbring",
     "create": "Skapa webbring",
     "created": "Din webbring är klar",
@@ -390,6 +390,26 @@
     "errorBody": "Försök igen om en stund.",
     "home": "Gå till startsidan",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Vem sköter den",
+    "me": "Bara du",
+    "meHint": "Du tar hand om ringen och bestämmer vem som får gå med.",
+    "group": "En Atmosphere-grupp",
+    "groupHint": "Gruppens medlemmar kan lägga till sina sajter, och dess administratörer tar hand om ringen tillsammans.",
+    "handle": "Gruppens användarnamn",
+    "handleRequired": "Ange gruppens användarnamn.",
+    "window": "Gruppens server öppnas i ett nytt fönster. Logga in där som administratör för gruppen för att tillåta ringen.",
+    "notGroup": "Det här kontot är inte en Atmosphere-grupp.",
+    "notAdmin": "Gruppen tillät inte detta. Fråga någon av dess administratörer.",
+    "closed": "Den här gruppen släpper bara in inbjudna personer.",
+    "badge": "För medlemmar i en grupp",
+    "manage": "Hantera som gruppen",
+    "joinNote": "Den här ringen tillhör en grupp. Om du inte är medlem än ber du också om att få gå med i gruppen när du lägger till din sajt.",
+    "pending": "Du har bett om att få gå med i gruppen. Lägg till din sajt igen när administratörerna har släppt in dig.",
+    "access": "Gruppringar behöver tillåtelse att gå med i grupper och spara din sajt där.",
+    "allow": "Tillåt gruppringar",
+    "listTitle": "Gruppringar"
   },
   "private": {
     "title": "Privat webbring",

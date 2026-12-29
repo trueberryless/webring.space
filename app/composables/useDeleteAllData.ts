@@ -1,3 +1,4 @@
+import { groupBackend } from '~/utils/group-rings'
 import { privateBackend } from '~/utils/private-rings'
 import { ringUri } from '~~/shared/webring/ring'
 
@@ -30,8 +31,16 @@ export function useDeleteAllData() {
     const backend = privateBackend()
     const did = useAuthUser().value?.did
     if (!backend || !did) return
-    for (const ref of await backend.discover().catch(() => [])) {
+    for (const ref of await backend.discover()) {
       await retryOnRateLimit(() => (ref.authority === did ? backend.destroy(ref) : backend.leave(ref)))
+    }
+  }
+
+  async function deleteGroupSites() {
+    const backend = groupBackend()
+    if (!backend) return
+    for (const ref of await backend.discover()) {
+      await retryOnRateLimit(() => backend.leave(ref))
     }
   }
 
@@ -53,6 +62,7 @@ export function useDeleteAllData() {
       await deleteVault()
       done.value += 1
       await deletePrivateRings()
+      await deleteGroupSites()
 
       for (const { name, rkeys } of plan) {
         for (const chunk of chunks(rkeys)) {

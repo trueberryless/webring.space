@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Vytvořit webring",
-    "createIntro": "Ring se uloží do tvého účtu ATproto. Všechno můžeš později změnit.",
+    "createIntro": "Podrobnosti můžeš později změnit.",
     "editTitle": "Upravit webring",
     "create": "Vytvořit webring",
     "created": "Tvůj webring je připravený",
@@ -390,6 +390,26 @@
     "errorBody": "Zkus to za chvíli znovu.",
     "home": "Přejít na úvodní stránku",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Kdo ho spravuje",
+    "me": "Jen ty",
+    "meHint": "Staráš se o ring a rozhoduješ, kdo se může přidat.",
+    "group": "Skupina na Atmosphere",
+    "groupHint": "Členové skupiny můžou přidávat své weby a její správci se o ring starají společně.",
+    "handle": "Handle skupiny",
+    "handleRequired": "Zadej handle skupiny.",
+    "window": "Server skupiny se otevře v novém okně. Přihlas se tam jako správce skupiny a ring povol.",
+    "notGroup": "Tento účet není skupina na Atmosphere.",
+    "notAdmin": "Skupina to nepovolila. Zeptej se některého z jejích správců.",
+    "closed": "Tato skupina přijímá jen pozvané lidi.",
+    "badge": "Pro členy skupiny",
+    "manage": "Spravovat za skupinu",
+    "joinNote": "Tento ring patří skupině. Pokud ještě nejsi členem, přidáním webu zároveň požádáš o vstup do skupiny.",
+    "pending": "Tvoje žádost o vstup do skupiny je odeslaná. Až tě správci přijmou, přidej svůj web znovu.",
+    "access": "Skupinové ringy potřebují oprávnění vstupovat do skupin a ukládat tam tvůj web.",
+    "allow": "Povolit skupinové ringy",
+    "listTitle": "Skupinové ringy"
   },
   "private": {
     "title": "Soukromý webring",

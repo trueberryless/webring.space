@@ -1,5 +1,6 @@
 import type { OAuthSession } from '@atproto/oauth-client-browser'
 import type { BrowserOAuth } from 'airspace/oauth/browser'
+import { _clearGroupAccounts, _setGroupBackend } from '~/utils/group-rings'
 import { _setPrivateBackend } from '~/utils/private-rings'
 import { ICON_TYPES } from '~~/shared/webring/icon'
 
@@ -14,6 +15,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const toast = useToast()
   const privateAccess = usePrivateAccess()
   const uploadAccess = useUploadAccess()
+  const groupAccess = useGroupAccess()
+  const connectedGroups = useConnectedGroups()
   const origin = window.location.origin
   const remembered = rememberedIdentity()
   let oauth: BrowserOAuth | null = null
@@ -127,6 +130,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (result.state && redirect) void router.replace(redirect)
       void verifySession(result.session)
       void enablePrivateRings(result.session)
+      void enableGroupRings(result.session)
       void airspace
         .identity()
         .then((id) => {
@@ -179,6 +183,25 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   }
 
+  async function enableGroupRings(session: OAuthSession) {
+    try {
+      const [info, { hasGroupScopes }] = await Promise.all([
+        session.getTokenInfo(),
+        import('~~/shared/atproto/collections'),
+      ])
+      if (hasGroupScopes(info.scope)) {
+        const { createGroupBackend } = await import('~/utils/group-backend')
+        _setGroupBackend(await createGroupBackend(session as never))
+        groupAccess.value = 'granted'
+      } else {
+        groupAccess.value = 'missing'
+      }
+    } catch (err) {
+      console.error('[webring] could not enable group rings', err)
+      groupAccess.value = 'missing'
+    }
+  }
+
   async function verifySession(session: OAuthSession) {
     try {
       await session.getTokenInfo()
@@ -191,6 +214,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     const hadUser = Boolean(authUser.value)
     _setAirspace(null)
     _setPrivateBackend(null)
+    _setGroupBackend(null)
+    _clearGroupAccounts()
+    connectedGroups.value = []
+    void disconnectGroups(oauth)
+    groupAccess.value = 'unknown'
     privateAccess.value = 'unknown'
     uploadAccess.value = 'unknown'
     connected.value = false

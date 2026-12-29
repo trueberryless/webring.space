@@ -32,7 +32,8 @@ async function signIn() {
         sessionStorage.setItem(SIGNIN_REDIRECT_KEY, redirect)
       }
     } catch {}
-    await oauth.signIn(value)
+    const { scopes } = await import('~~/shared/atproto/collections')
+    await oauth.signIn(value, { scopes })
   } catch {
     error.value = t('login.error')
     loading.value = false

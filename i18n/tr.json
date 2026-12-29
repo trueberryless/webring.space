@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Webring oluştur",
-    "createIntro": "Halka ATproto hesabına kaydedilir. Her şeyi daha sonra değiştirebilirsin.",
+    "createIntro": "Ayrıntıları daha sonra değiştirebilirsin.",
     "editTitle": "Webring'i düzenle",
     "create": "Webring oluştur",
     "created": "Webring'in hazır",
@@ -390,6 +390,26 @@
     "errorBody": "Birazdan tekrar dene.",
     "home": "Ana sayfaya git",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Kim yönetiyor",
+    "me": "Yalnızca sen",
+    "meHint": "Halkayla sen ilgilenir, kimin katılabileceğine sen karar verirsin.",
+    "group": "Bir Atmosphere grubu",
+    "groupHint": "Grup üyeleri sitelerini ekleyebilir, yöneticileri de halkayla birlikte ilgilenir.",
+    "handle": "Grubun kullanıcı adı",
+    "handleRequired": "Grubun kullanıcı adını gir.",
+    "window": "Grubun sunucusu yeni bir pencerede açılır. Halkaya izin vermek için orada grup yöneticisi olarak oturum aç.",
+    "notGroup": "Bu hesap bir Atmosphere grubu değil.",
+    "notAdmin": "Grup buna izin vermedi. Yöneticilerinden birine sor.",
+    "closed": "Bu grup yalnızca davet ettiği kişileri alıyor.",
+    "badge": "Bir grubun üyeleri için",
+    "manage": "Grup olarak yönet",
+    "joinNote": "Bu halka bir gruba ait. Henüz üye değilsen, siteni eklemek gruba katılma isteği de gönderir.",
+    "pending": "Gruba katılmak istedin. Yöneticiler seni kabul edince siteni yeniden ekle.",
+    "access": "Grup halkaları, gruplara katılmak ve siteni orada saklamak için izin gerektirir.",
+    "allow": "Grup halkalarına izin ver",
+    "listTitle": "Grup halkaları"
   },
   "private": {
     "title": "Özel webring",

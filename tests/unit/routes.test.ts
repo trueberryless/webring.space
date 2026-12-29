@@ -152,12 +152,20 @@ describe('links route', () => {
     expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=300')
   })
 
+  it('accepts sites in the space of a group ring', async () => {
+    appview.links.mockResolvedValueOnce('missing')
+    const groupSite = 'at:space/did:plc:group/space.webring.group/r1/did:plc:x/space.webring.site/s1'
+    expect(await (await links())(event(params, { site: groupSite }))).toEqual({ status: 'missing' })
+    expect(appview.links).toHaveBeenCalledWith('owner.test', 'r1', groupSite, false)
+  })
+
   it('only accepts site records of the ring', async () => {
     const handler = await links()
     const queries: Record<string, string>[] = [
       {},
       { site: 'https://a.test/' },
       { site: 'at://did:plc:x/space.webring.ring/r1' },
+      { site: 'at:space/did:plc:group/space.webring.private/r1/did:plc:x/space.webring.site/s1' },
     ]
     for (const query of queries) {
       await expect(handler(event(params, query))).rejects.toMatchObject({ status: 400 })

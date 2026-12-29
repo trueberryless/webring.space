@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Tạo webring",
-    "createIntro": "Vòng được lưu vào tài khoản ATproto của bạn. Bạn có thể đổi mọi thứ sau.",
+    "createIntro": "Bạn có thể đổi các chi tiết sau.",
     "editTitle": "Sửa webring",
     "create": "Tạo webring",
     "created": "Webring của bạn đã sẵn sàng",
@@ -390,6 +390,26 @@
     "errorBody": "Hãy thử lại sau giây lát.",
     "home": "Về trang đầu",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Ai quản lý",
+    "me": "Chỉ mình bạn",
+    "meHint": "Bạn chăm sóc vòng và quyết định ai có thể tham gia.",
+    "group": "Một nhóm Atmosphere",
+    "groupHint": "Thành viên của nhóm có thể thêm trang của họ, và các quản trị viên cùng nhau chăm sóc vòng.",
+    "handle": "Tên người dùng của nhóm",
+    "handleRequired": "Hãy nhập tên người dùng của nhóm.",
+    "window": "Máy chủ của nhóm mở trong cửa sổ mới. Hãy đăng nhập ở đó với tư cách quản trị viên của nhóm để cho phép vòng.",
+    "notGroup": "Tài khoản này không phải là nhóm Atmosphere.",
+    "notAdmin": "Nhóm không cho phép việc này. Hãy hỏi một quản trị viên của nhóm.",
+    "closed": "Nhóm này chỉ nhận người được mời.",
+    "badge": "Dành cho thành viên của một nhóm",
+    "manage": "Quản lý với tư cách nhóm",
+    "joinNote": "Vòng này thuộc về một nhóm. Nếu bạn chưa là thành viên, khi thêm trang bạn cũng gửi yêu cầu tham gia nhóm.",
+    "pending": "Bạn đã yêu cầu tham gia nhóm. Hãy thêm lại trang của bạn khi quản trị viên chấp nhận.",
+    "access": "Vòng của nhóm cần quyền tham gia nhóm và lưu trang của bạn ở đó.",
+    "allow": "Cho phép vòng của nhóm",
+    "listTitle": "Vòng của nhóm"
   },
   "private": {
     "title": "Webring riêng tư",

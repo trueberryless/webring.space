@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Gumawa ng webring",
-    "createIntro": "Mase-save ang ring sa ATproto account mo. Puwede mong baguhin ang lahat mamaya.",
+    "createIntro": "Puwede mong baguhin ang mga detalye mamaya.",
     "editTitle": "I-edit ang webring",
     "create": "Gumawa ng webring",
     "created": "Handa na ang webring mo",
@@ -390,6 +390,26 @@
     "errorBody": "Pakisubukan ulit maya-maya.",
     "home": "Pumunta sa start page",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Sino ang namamahala",
+    "me": "Ikaw lang",
+    "meHint": "Ikaw ang nag-aalaga sa ring at nagpapasya kung sino ang puwedeng sumali.",
+    "group": "Isang Atmosphere group",
+    "groupHint": "Puwedeng idagdag ng mga miyembro ng grupo ang mga site nila, at sama-samang inaalagaan ng mga admin nito ang ring.",
+    "handle": "Handle ng grupo",
+    "handleRequired": "Ilagay ang handle ng grupo.",
+    "window": "Magbubukas ang server ng grupo sa bagong window. Mag-sign in doon bilang admin ng grupo para payagan ang ring.",
+    "notGroup": "Hindi Atmosphere group ang account na ito.",
+    "notAdmin": "Hindi ito pinayagan ng grupo. Magtanong sa isa sa mga admin nito.",
+    "closed": "Mga inimbita lang ang tinatanggap ng grupong ito.",
+    "badge": "Para sa mga miyembro ng isang grupo",
+    "manage": "Pamahalaan bilang grupo",
+    "joinNote": "Pag-aari ng isang grupo ang ring na ito. Kung hindi ka pa miyembro, hihiling ka ring sumali sa grupo kapag idinagdag mo ang site mo.",
+    "pending": "Humiling kang sumali sa grupo. Idagdag ulit ang site mo kapag tinanggap ka na ng mga admin.",
+    "access": "Kailangan ng mga group ring ng pahintulot na sumali sa mga grupo at i-save doon ang site mo.",
+    "allow": "Payagan ang mga group ring",
+    "listTitle": "Mga group ring"
   },
   "private": {
     "title": "Pribadong webring",

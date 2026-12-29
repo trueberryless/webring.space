@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import type { RingInput, SiteInput } from '~/composables/useWebrings'
-import type { Member } from '~~/shared/webring/ring'
+import type { Member, RingView } from '~~/shared/webring/ring'
 import { ringReportUrl } from '~~/shared/translations'
 import { DIRECTORY_URL } from '~~/shared/webring/ring'
 
@@ -10,7 +10,10 @@ const { t } = useI18n()
 const toast = useToast()
 const user = useAuthUser()
 const isLoggedIn = useIsLoggedIn()
-const webrings = useWebrings()
+const groupRings = useGroupRings()
+const connectedGroups = useConnectedGroups()
+const connected = useConnected()
+const groupAccess = useGroupAccess()
 
 const actor = computed(() => String(route.params.actor))
 const rkey = computed(() => String(route.params.rkey))
@@ -33,7 +36,27 @@ useSeoMeta({
 })
 
 const me = computed(() => user.value?.did)
-const isOwner = computed(() => Boolean(me.value && ring.value?.did === me.value))
+const isGroup = computed(() => ring.value?.joinPolicy === 'group')
+const isOwner = computed(() => {
+  const owner = ring.value?.did
+  if (!me.value || !owner) return false
+  return owner === me.value || (isGroup.value && connectedGroups.value.includes(owner))
+})
+const webrings = useWebrings(() =>
+  isGroup.value && ring.value && ring.value.did !== me.value
+    ? requireGroupAccount(ring.value.did).airspace
+    : requireAirspace(),
+)
+const isBlocked = computed(() => Boolean(me.value && ring.value?.blocked.includes(me.value)))
+const groupPending = ref(false)
+
+watch(
+  [connected, () => (isGroup.value ? ring.value?.did : undefined)],
+  ([online, group]) => {
+    if (import.meta.client && online && group) void groupRings.restoreGroup(group)
+  },
+  { immediate: true },
+)
 const mine = computed(() =>
   [...(ring.value?.members ?? []), ...(ring.value?.pending ?? [])].filter((m) => m.did === me.value),
 )
@@ -54,13 +77,22 @@ const editingSite = ref(false)
 const editingRing = ref(false)
 const busy = ref(false)
 
+function showError(err: unknown) {
+  const key = isGroup.value ? groupErrorKey(err) : null
+  toast.add({
+    title: t('common.saveFailed'),
+    description: key ? t(`group.${key}`) : String(err),
+    color: 'error',
+  })
+}
+
 async function run(action: () => Promise<void>, done?: string) {
   busy.value = true
   try {
     await action()
     if (done) toast.add({ title: done, color: 'success', icon: 'i-pixelarticons-checkbox-on' })
   } catch (err) {
-    toast.add({ title: t('common.saveFailed'), description: String(err), color: 'error' })
+    showError(err)
   } finally {
     busy.value = false
   }
@@ -69,25 +101,55 @@ async function run(action: () => Promise<void>, done?: string) {
 function join(input: SiteInput) {
   const view = ring.value
   if (!view || !me.value) return
+  if (isGroup.value) return joinGroup(view, input)
   return run(
     async () => {
-      const site = await webrings.joinRing(view, input)
-      const member: Member = {
-        uri: site.uri,
-        cid: site.cid,
-        did: me.value!,
-        ...(user.value?.handle ? { handle: user.value.handle } : {}),
-        url: input.url,
-        title: input.title,
-        ...(input.description ? { description: input.description } : {}),
-        joinedAt: site.createdAt,
-      }
-      overlay.value.added.push(member)
-      if (isOwner.value) overlay.value.accepted.push(site.uri)
-      joining.value = false
+      addMine(await webrings.joinRing(view, input), input)
     },
     view.joinPolicy === 'approval' && !isOwner.value ? t('join.requested') : t('join.joined'),
   )
+}
+
+function addMine(site: { uri: string; cid: string; createdAt: string }, input: SiteInput) {
+  const member: Member = {
+    uri: site.uri,
+    cid: site.cid,
+    did: me.value!,
+    ...(user.value?.handle ? { handle: user.value.handle } : {}),
+    url: input.url,
+    title: input.title,
+    ...(input.description ? { description: input.description } : {}),
+    joinedAt: site.createdAt,
+  }
+  overlay.value.added.push(member)
+  if (isOwner.value) overlay.value.accepted.push(site.uri)
+  joining.value = false
+}
+
+function joinGroup(view: RingView, input: SiteInput) {
+  return run(async () => {
+    const site = await groupRings.joinGroupRing(view, input)
+    groupPending.value = !site
+    if (!site) return
+    addMine(site, input)
+    toast.add({ title: t('join.joined'), color: 'success', icon: 'i-pixelarticons-checkbox-on' })
+  })
+}
+
+let managing: AbortController | undefined
+onBeforeUnmount(() => managing?.abort())
+
+async function manageGroup() {
+  const view = ring.value
+  if (!view) return
+  managing?.abort()
+  const controller = new AbortController()
+  managing = controller
+  try {
+    await groupRings.connectGroup(view.did, controller.signal)
+  } catch (err) {
+    if (!controller.signal.aborted) showError(err)
+  }
 }
 
 function editSite(input: SiteInput) {
@@ -95,17 +157,20 @@ function editSite(input: SiteInput) {
   const site = mySite.value
   if (!view || !site) return
   return run(async () => {
-    await webrings.updateSite(site.uri, view, input, site.joinedAt)
+    if (isGroup.value) await groupRings.updateGroupSite(view, site.uri, input, site.joinedAt)
+    else await webrings.updateSite(site.uri, view, input, site.joinedAt)
     overlay.value.edited[site.uri] = { url: input.url, title: input.title, description: input.description }
     editingSite.value = false
   }, t('common.saved'))
 }
 
 function leave() {
+  const view = ring.value
   const site = mySite.value
-  if (!site) return
+  if (!view || !site) return
   return run(async () => {
-    await webrings.leaveRing(site.uri)
+    if (isGroup.value) await groupRings.leaveGroupRing(view, site.uri)
+    else await webrings.leaveRing(site.uri)
     overlay.value.left.push(site.uri)
   }, t('join.left'))
 }
@@ -132,7 +197,8 @@ function deleteRing() {
   const view = ring.value
   if (!view) return
   return run(async () => {
-    await webrings.deleteRing(view)
+    if (isGroup.value) await groupRings.deleteGroupRing(view)
+    else await webrings.deleteRing(view)
     await navigateTo('/me')
   }, t('ring.deleted'))
 }
@@ -166,12 +232,17 @@ function unblock(did: string) {
   })
 }
 
+const joinBadge = computed(() => {
+  if (isGroup.value) return t('group.badge')
+  return ring.value?.joinPolicy === 'approval' ? t('ring.approvalBadge') : t('ring.openBadge')
+})
+
 const formInitial = computed(() =>
   ring.value
     ? {
         ...ring.value,
         icon: iconChoiceOf(ring.value),
-        joinPolicy: ring.value.joinPolicy === 'approval' ? ('approval' as const) : ('open' as const),
+        joinPolicy: ring.value.joinPolicy === 'invite' ? ('open' as const) : ring.value.joinPolicy,
         visibility: ring.value.directory ? ('listed' as const) : ('unlisted' as const),
       }
     : undefined,
@@ -233,7 +304,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
             {{ $t('ring.byline', { handle: isolate(ring.handle ?? ring.did) }) }}
           </NuxtLink>
           <span>{{ $t('ring.sites', ring.members.length) }}</span>
-          <span>{{ ring.joinPolicy === 'approval' ? $t('ring.approvalBadge') : $t('ring.openBadge') }}</span>
+          <span>{{ joinBadge }}</span>
           <span v-if="!ring.directory">{{ $t('ring.unlistedBadge') }}</span>
           <a
             v-if="ring.homepage"
@@ -250,7 +321,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
         <ClientOnly>
           <div class="flex flex-wrap gap-2">
             <UButton
-              v-if="isLoggedIn && !mySite && !joining"
+              v-if="isLoggedIn && !mySite && !joining && !isBlocked"
               icon="i-pixelarticons-plus"
               :label="ring.joinPolicy === 'approval' && !isOwner ? $t('join.request') : $t('join.button')"
               @click="joining = true"
@@ -270,6 +341,14 @@ const notFound = computed(() => error.value?.statusCode === 404)
               color="neutral"
               variant="subtle"
               :label="$t('ring.random')"
+            />
+            <UButton
+              v-if="isGroup && isLoggedIn && !isOwner"
+              icon="i-pixelarticons-users"
+              color="neutral"
+              variant="ghost"
+              :label="$t('group.manage')"
+              @click="manageGroup"
             />
             <template v-if="isOwner">
               <UButton
@@ -303,7 +382,17 @@ const notFound = computed(() => error.value?.statusCode === 404)
           <p v-if="ring.joinPolicy === 'approval' && !isOwner" class="text-muted text-sm">
             {{ $t('join.approvalNote') }}
           </p>
-          <SiteForm :submit-label="$t('join.submit')" :busy="busy" @submit="join" @cancel="joining = false" />
+          <p v-if="isGroup" class="text-muted text-sm">{{ $t('group.joinNote') }}</p>
+          <GroupAccessAlert v-if="isGroup && groupAccess === 'missing'" />
+          <SiteForm v-else :submit-label="$t('join.submit')" :busy="busy" @submit="join" @cancel="joining = false" />
+          <UAlert
+            v-if="groupPending"
+            role="status"
+            color="warning"
+            variant="subtle"
+            icon="i-pixelarticons-clock"
+            :description="$t('group.pending')"
+          />
         </section>
 
         <section v-if="mySite" class="space-y-4" aria-labelledby="mine-heading">

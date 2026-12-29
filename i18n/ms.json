@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Cipta webring",
-    "createIntro": "Ring disimpan dalam akaun ATproto anda. Anda boleh menukar semuanya kemudian.",
+    "createIntro": "Anda boleh menukar butirannya kemudian.",
     "editTitle": "Sunting webring",
     "create": "Cipta webring",
     "created": "Webring anda sudah sedia",
@@ -390,6 +390,26 @@
     "errorBody": "Sila cuba lagi sebentar nanti.",
     "home": "Pergi ke halaman utama",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Siapa yang menguruskannya",
+    "me": "Anda sahaja",
+    "meHint": "Anda menjaga ring ini dan menentukan siapa yang boleh menyertainya.",
+    "group": "Kumpulan Atmosphere",
+    "groupHint": "Ahli kumpulan boleh menambah laman mereka, dan pentadbirnya menjaga ring ini bersama-sama.",
+    "handle": "Handle kumpulan",
+    "handleRequired": "Masukkan handle kumpulan.",
+    "window": "Pelayan kumpulan dibuka dalam tetingkap baharu. Log masuk di sana sebagai pentadbir kumpulan untuk membenarkan ring ini.",
+    "notGroup": "Akaun ini bukan kumpulan Atmosphere.",
+    "notAdmin": "Kumpulan tidak membenarkannya. Tanya salah seorang pentadbirnya.",
+    "closed": "Kumpulan ini hanya menerima orang yang dijemput.",
+    "badge": "Untuk ahli kumpulan",
+    "manage": "Urus sebagai kumpulan",
+    "joinNote": "Ring ini milik sebuah kumpulan. Jika anda belum menjadi ahli, menambah laman anda juga meminta untuk menyertai kumpulan.",
+    "pending": "Anda telah meminta untuk menyertai kumpulan. Tambah laman anda sekali lagi selepas pentadbirnya menerima anda.",
+    "access": "Ring kumpulan memerlukan kebenaran untuk menyertai kumpulan dan menyimpan laman anda di sana.",
+    "allow": "Benarkan ring kumpulan",
+    "listTitle": "Ring kumpulan"
   },
   "private": {
     "title": "Webring peribadi",

@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Crea un webring",
-    "createIntro": "El ring es desa al teu compte ATproto. Ho pots canviar tot més endavant.",
+    "createIntro": "Pots canviar els detalls més endavant.",
     "editTitle": "Edita el webring",
     "create": "Crea el webring",
     "created": "El teu webring està a punt",
@@ -390,6 +390,26 @@
     "errorBody": "Torna-ho a provar d'aquí a un moment.",
     "home": "Ves a la pàgina d'inici",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Qui el porta",
+    "me": "Només tu",
+    "meHint": "Tu cuides el ring i decideixes qui s'hi pot unir.",
+    "group": "Un grup d'Atmosphere",
+    "groupHint": "Els membres del grup poden afegir les seves webs, i els administradors cuiden el ring plegats.",
+    "handle": "Identificador del grup",
+    "handleRequired": "Escriu l'identificador del grup.",
+    "window": "El servidor del grup s'obre en una finestra nova. Inicia-hi la sessió com a administrador del grup per permetre el ring.",
+    "notGroup": "Aquest compte no és un grup d'Atmosphere.",
+    "notAdmin": "El grup no ho ha permès. Pregunta-ho a un dels administradors.",
+    "closed": "Aquest grup només accepta persones que ha convidat.",
+    "badge": "Per a membres d'un grup",
+    "manage": "Gestiona com a grup",
+    "joinNote": "Aquest ring és d'un grup. Si encara no n'ets membre, en afegir la teva web també demanes unir-te al grup.",
+    "pending": "Has demanat unir-te al grup. Torna a afegir la teva web quan els administradors t'hi acceptin.",
+    "access": "Els rings de grup necessiten permís per unir-se a grups i desar-hi la teva web.",
+    "allow": "Permet els rings de grup",
+    "listTitle": "Rings de grup"
   },
   "private": {
     "title": "Webring privat",

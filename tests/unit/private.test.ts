@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { baseScopes, hasBlobScopes, hasPrivateScopes, privateScopes, scopes } from '~~/shared/atproto/collections'
+import {
+  baseScopes,
+  groupScopes,
+  hasBlobScopes,
+  hasPrivateScopes,
+  privateScopes,
+  scopes,
+} from '~~/shared/atproto/collections'
 import { FALLBACK_SCOPES } from '~~/shared/atproto/oauth'
 import { parsePrivateUri, privatePath, privateRingView } from '~~/shared/webring/private'
 import { nextTid } from '~~/shared/webring/tid'
@@ -47,8 +54,9 @@ describe('privateRingView', () => {
 describe('private scopes', () => {
   it('asks for private spaces and can fall back without them', () => {
     expect(scopes).toEqual(expect.arrayContaining(privateScopes))
-    expect(FALLBACK_SCOPES[0]).not.toEqual(expect.arrayContaining(privateScopes))
-    expect(FALLBACK_SCOPES[1]).toEqual(baseScopes)
+    expect(FALLBACK_SCOPES[0]).toEqual(scopes.filter((scope) => !groupScopes.includes(scope)))
+    expect(FALLBACK_SCOPES[1]).not.toEqual(expect.arrayContaining(privateScopes))
+    expect(FALLBACK_SCOPES[2]).toEqual(baseScopes)
   })
 
   it('names the space collections so the PDS can issue them without the published lexicons', () => {

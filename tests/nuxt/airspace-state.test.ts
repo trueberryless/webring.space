@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import {
   onlineAirspace,
   rememberedIdentity,
+  rememberGroup,
   rememberIdentity,
   requireAirspace,
   signOut,
@@ -61,6 +62,22 @@ describe('airspace access', () => {
 })
 
 describe('signOut', () => {
+  it('goes on when the server of a group does not answer', async () => {
+    vi.useFakeTimers()
+    onTestFinished(() => void vi.useRealTimers())
+    vi.stubGlobal('location', { href: '/me' })
+    signIn()
+    _setOAuth(oauth as never)
+    rememberGroup('did:plc:group')
+    oauth.revoke.mockClear().mockImplementationOnce(() => new Promise(() => {}))
+    const signingOut = signOut()
+    await vi.advanceTimersByTimeAsync(3000)
+    await signingOut
+    expect(oauth.client.sessionGetter.delStored).toHaveBeenCalledWith('did:plc:group')
+    expect(oauth.revoke).toHaveBeenLastCalledWith('did:plc:me')
+    expect(rememberedIdentity()).toBeNull()
+  })
+
   it('revokes the session and forgets the identity', async () => {
     signIn()
     _setOAuth(oauth as never)

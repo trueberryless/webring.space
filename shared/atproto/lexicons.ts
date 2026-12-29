@@ -27,9 +27,9 @@ export const lexicons = defineLexicons('space.webring', {
         .optional()
         .describe('A directory that lists this ring, such as https://webring.space. Unlisted rings leave it out.'),
       joinPolicy: field
-        .enum(['open', 'approval', 'invite'])
+        .enum(['open', 'approval', 'invite', 'group'])
         .describe(
-          'open: every site that joins is listed. approval: a site is listed once the owner accepts it. invite: a private ring whose members the owner invites.',
+          'open: every site that joins is listed. approval: a site is listed once the owner accepts it. invite: a private ring whose members the owner invites. group: the ring belongs to an Atmosphere group, and the sites are in its space.webring.group space with the same key.',
         ),
       createdAt: field.datetime(),
       updatedAt: field.datetime().optional(),
@@ -42,7 +42,9 @@ export const lexicons = defineLexicons('space.webring', {
       ring: field
         .ref('ring')
         .optional()
-        .describe('The ring this site joined. Absent inside a private ring, where the space is the ring.'),
+        .describe(
+          'The ring this site joined. Absent inside a private ring or a group ring, where the space is the ring.',
+        ),
       url: field.text({ max: 2000, format: 'uri' }),
       title: field.text({ max: 100 }),
       description: field.text({ max: 300 }).optional(),
@@ -78,6 +80,13 @@ export const lexicons = defineLexicons('space.webring', {
     key: 'tid',
     title: 'webring.space private ring',
     description: 'A webring that only its invited members can see.',
+  }),
+
+  group: space(['site'], {
+    key: 'tid',
+    title: 'webring.space group ring',
+    description:
+      'The sites of a webring that belongs to an Atmosphere group. Has the record key of the ring as its key.',
   }),
 
   vault: space(['preferences'], {

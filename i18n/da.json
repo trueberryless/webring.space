@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Opret en webring",
-    "createIntro": "Ringen gemmes på din ATproto-konto. Du kan ændre alt senere.",
+    "createIntro": "Du kan ændre detaljerne senere.",
     "editTitle": "Rediger webring",
     "create": "Opret webring",
     "created": "Din webring er klar",
@@ -390,6 +390,26 @@
     "errorBody": "Prøv igen om et øjeblik.",
     "home": "Gå til forsiden",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Hvem står for den",
+    "me": "Kun dig",
+    "meHint": "Du passer ringen og bestemmer, hvem der kan være med.",
+    "group": "En Atmosphere-gruppe",
+    "groupHint": "Gruppens medlemmer kan tilføje deres sider, og dens administratorer passer ringen sammen.",
+    "handle": "Gruppens handle",
+    "handleRequired": "Skriv gruppens handle.",
+    "window": "Gruppens server åbner i et nyt vindue. Log ind der som administrator af gruppen for at tillade ringen.",
+    "notGroup": "Denne konto er ikke en Atmosphere-gruppe.",
+    "notAdmin": "Gruppen tillod det ikke. Spørg en af dens administratorer.",
+    "closed": "Denne gruppe lukker kun inviterede ind.",
+    "badge": "For medlemmer af en gruppe",
+    "manage": "Administrer som gruppen",
+    "joinNote": "Denne ring tilhører en gruppe. Hvis du ikke er medlem endnu, beder du også om at blive medlem, når du tilføjer din side.",
+    "pending": "Du har bedt om at blive medlem af gruppen. Tilføj din side igen, når dens administratorer har lukket dig ind.",
+    "access": "Webringe for grupper kræver tilladelse til at melde dig ind i grupper og gemme din side der.",
+    "allow": "Tillad webringe for grupper",
+    "listTitle": "Webringe for grupper"
   },
   "private": {
     "title": "Privat webring",

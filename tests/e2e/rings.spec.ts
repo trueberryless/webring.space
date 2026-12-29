@@ -97,3 +97,11 @@ test('shows the 8-bit emblem on the ring page', async ({ page }) => {
   await expect(header.locator('.ring-tile svg')).toBeVisible()
   await expect(header.locator('.ring-tile')).toHaveAttribute('style', /--violet/)
 })
+
+test('tells visitors that a ring belongs to a group', async ({ page }) => {
+  await page.route('**/api/rings/*/*', (route) => route.fulfill({ json: { ...RING, joinPolicy: 'group' } }))
+  await openExplore(page)
+  await page.getByRole('link', { name: /Cozy personal sites/ }).click()
+  await expect(page.getByText('For members of a group')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Sites' }).getByRole('listitem')).toHaveCount(2)
+})

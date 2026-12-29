@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Create a webring",
-    "createIntro": "The ring is saved to your ATproto account. You can change everything later.",
+    "createIntro": "You can change the details later.",
     "editTitle": "Edit webring",
     "create": "Create webring",
     "created": "Your webring is ready",
@@ -390,6 +390,26 @@
     "errorBody": "Please try again in a moment.",
     "home": "Go to the start page",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Who runs it",
+    "me": "Just you",
+    "meHint": "You look after the ring and decide who can join.",
+    "group": "An Atmosphere group",
+    "groupHint": "Members of the group can add their sites, and its admins look after the ring together.",
+    "handle": "Handle of the group",
+    "handleRequired": "Enter the handle of the group.",
+    "window": "The group's server opens in a new window. Sign in there as an admin of the group to allow the ring.",
+    "notGroup": "This account is not an Atmosphere group.",
+    "notAdmin": "The group did not allow this. Ask one of its admins.",
+    "closed": "This group only lets in people it invited.",
+    "badge": "For members of a group",
+    "manage": "Manage as the group",
+    "joinNote": "This ring belongs to a group. If you are not a member yet, adding your site also asks to join the group.",
+    "pending": "You asked to join the group. Add your site again once its admins let you in.",
+    "access": "Group rings need permission to join groups and save your site there.",
+    "allow": "Allow group rings",
+    "listTitle": "Group rings"
   },
   "private": {
     "title": "Private webring",

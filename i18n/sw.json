@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Unda webring",
-    "createIntro": "Pete huhifadhiwa kwenye akaunti yako ya ATproto. Unaweza kubadilisha kila kitu baadaye.",
+    "createIntro": "Unaweza kubadilisha maelezo baadaye.",
     "editTitle": "Hariri webring",
     "create": "Unda webring",
     "created": "Webring yako iko tayari",
@@ -390,6 +390,26 @@
     "errorBody": "Jaribu tena baada ya muda mfupi.",
     "home": "Nenda kwenye ukurasa wa mwanzo",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Nani anaiendesha",
+    "me": "Wewe tu",
+    "meHint": "Wewe unaitunza pete na kuamua nani anaweza kujiunga.",
+    "group": "Kikundi cha Atmosphere",
+    "groupHint": "Wanachama wa kikundi wanaweza kuongeza tovuti zao, na wasimamizi wake wanaitunza pete pamoja.",
+    "handle": "Jina la mtumiaji la kikundi",
+    "handleRequired": "Weka jina la mtumiaji la kikundi.",
+    "window": "Seva ya kikundi inafunguka katika dirisha jipya. Ingia hapo kama msimamizi wa kikundi ili kuruhusu pete.",
+    "notGroup": "Akaunti hii si kikundi cha Atmosphere.",
+    "notAdmin": "Kikundi hakikuruhusu hili. Muulize mmoja wa wasimamizi wake.",
+    "closed": "Kikundi hiki kinapokea walioalikwa tu.",
+    "badge": "Kwa wanachama wa kikundi",
+    "manage": "Simamia kama kikundi",
+    "joinNote": "Pete hii ni ya kikundi. Kama wewe si mwanachama bado, kuongeza tovuti yako pia kunaomba kujiunga na kikundi.",
+    "pending": "Umeomba kujiunga na kikundi. Ongeza tovuti yako tena wasimamizi wakishakukubali.",
+    "access": "Pete za vikundi zinahitaji ruhusa ya kujiunga na vikundi na kuhifadhi tovuti yako huko.",
+    "allow": "Ruhusu pete za vikundi",
+    "listTitle": "Pete za vikundi"
   },
   "private": {
     "title": "Webring ya faragha",

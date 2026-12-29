@@ -14,6 +14,13 @@ function reply(routes: Record<string, unknown[]>) {
 }
 
 describe('createNetwork', () => {
+  it('asks a host for its DID', async () => {
+    const net = createNetwork(reply({ '/xrpc/com.atproto.server.describeServer': [{ did: 'did:web:host.test' }] }))
+    expect(await net.describeHost('https://host.test')).toBe('did:web:host.test')
+    expect(await net.describeHost('https://host.test')).toBeNull()
+    expect(await net.describeHost('http://127.0.0.1')).toBeNull()
+  })
+
   it('resolves identities and drops invalid handles', async () => {
     const fetcher = reply({
       '/xrpc/com.bad-example.identity.resolveMiniDoc': [

@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Créer un webring",
-    "createIntro": "Le ring est enregistré dans ton compte ATproto. Tu pourras tout modifier plus tard.",
+    "createIntro": "Tu pourras modifier les détails plus tard.",
     "editTitle": "Modifier le webring",
     "create": "Créer le webring",
     "created": "Ton webring est prêt",
@@ -390,6 +390,26 @@
     "errorBody": "Réessaie dans un instant.",
     "home": "Aller à la page d'accueil",
     "gameOver": "Game over"
+  },
+  "group": {
+    "runBy": "Qui s'en occupe",
+    "me": "Toi uniquement",
+    "meHint": "Tu t'occupes du ring et tu décides qui peut le rejoindre.",
+    "group": "Un groupe Atmosphere",
+    "groupHint": "Les membres du groupe peuvent ajouter leur site, et ses admins s'occupent du ring ensemble.",
+    "handle": "Identifiant du groupe",
+    "handleRequired": "Saisis l'identifiant du groupe.",
+    "window": "Le serveur du groupe s'ouvre dans une nouvelle fenêtre. Connecte-toi là-bas en tant qu'admin du groupe pour autoriser le ring.",
+    "notGroup": "Ce compte n'est pas un groupe Atmosphere.",
+    "notAdmin": "Le groupe ne l'a pas autorisé. Demande à l'un de ses admins.",
+    "closed": "Ce groupe n'accepte que les personnes invitées.",
+    "badge": "Pour les membres d'un groupe",
+    "manage": "Gérer en tant que groupe",
+    "joinNote": "Ce ring appartient à un groupe. Si tu n'en es pas encore membre, ajouter ton site envoie aussi une demande pour rejoindre le groupe.",
+    "pending": "Tu as demandé à rejoindre le groupe. Ajoute à nouveau ton site quand ses admins t'auront accepté.",
+    "access": "Les rings de groupe ont besoin de l'autorisation de rejoindre des groupes et d'y enregistrer ton site.",
+    "allow": "Autoriser les rings de groupe",
+    "listTitle": "Rings de groupe"
   },
   "private": {
     "title": "Webring privé",

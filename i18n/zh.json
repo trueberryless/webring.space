@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "创建网环",
-    "createIntro": "网环会保存在你的 ATproto 账号中。之后可以随时修改。",
+    "createIntro": "之后可以修改详细信息。",
     "editTitle": "编辑网环",
     "create": "创建网环",
     "created": "你的网环已就绪",
@@ -390,6 +390,26 @@
     "errorBody": "请稍后重试。",
     "home": "前往首页",
     "gameOver": "GAME OVER"
+  },
+  "group": {
+    "runBy": "由谁管理",
+    "me": "只有你",
+    "meHint": "由你打理网环，并决定谁可以加入。",
+    "group": "一个 Atmosphere 群组",
+    "groupHint": "群组成员可以添加自己的网站，管理员们一起打理网环。",
+    "handle": "群组的用户名",
+    "handleRequired": "请输入群组的用户名。",
+    "window": "群组的服务器会在新窗口中打开。请在那里以群组管理员的身份登录，以允许这个网环。",
+    "notGroup": "这个账号不是 Atmosphere 群组。",
+    "notAdmin": "群组没有允许此操作。请询问群组的管理员。",
+    "closed": "这个群组只接受受邀的人。",
+    "badge": "面向群组成员",
+    "manage": "以群组身份管理",
+    "joinNote": "这个网环属于一个群组。如果你还不是成员，添加网站时也会申请加入该群组。",
+    "pending": "你已申请加入群组。管理员通过后，请再次添加你的网站。",
+    "access": "群组网环需要获得加入群组并在其中保存你的网站的权限。",
+    "allow": "允许群组网环",
+    "listTitle": "群组网环"
   },
   "private": {
     "title": "私密网环",
