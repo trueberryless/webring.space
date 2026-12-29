@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "웹링 만들기",
-    "createIntro": "나중에 모두 바꿀 수 있어요.",
+    "createIntro": "세부 정보는 나중에 바꿀 수 있어요.",
     "editTitle": "웹링 편집",
     "create": "웹링 만들기",
     "created": "웹링이 준비됐어요",

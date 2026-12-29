@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "创建网环",
-    "createIntro": "之后可以随时修改。",
+    "createIntro": "之后可以修改详细信息。",
     "editTitle": "编辑网环",
     "create": "创建网环",
     "created": "你的网环已就绪",

@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Créer un webring",
-    "createIntro": "Tu pourras tout modifier plus tard.",
+    "createIntro": "Tu pourras modifier les détails plus tard.",
     "editTitle": "Modifier le webring",
     "create": "Créer le webring",
     "created": "Ton webring est prêt",

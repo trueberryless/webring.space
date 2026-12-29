@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "ウェブリングを作る",
-    "createIntro": "あとからすべて変更できます。",
+    "createIntro": "詳細はあとから変更できます。",
     "editTitle": "ウェブリングを編集",
     "create": "ウェブリングを作る",
     "created": "ウェブリングができました",
