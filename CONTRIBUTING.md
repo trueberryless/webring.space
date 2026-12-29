@@ -54,7 +54,7 @@ Open the [review page](https://webring.space/translations/review), pick your lan
 
 Everything lives in the accounts of the people who use it, as public records under `space.webring`, defined in [`shared/atproto/lexicons.ts`](shared/atproto/lexicons.ts):
 
-- `space.webring.ring` is a ring, in the repo of the account that started it. Its `joinPolicy` is `open`, `approval` or `group`. A ring with `directory: "https://webring.space"` is listed on the explore page; without it the ring is unlisted, but anyone with the link can see and join it.
+- `space.webring.ring` is a ring, in the repo of the account that started it. Its `joinPolicy` is `open`, `approval` or `group`. A ring with `directory: "https://webring.space"` is listed on the explore page; without it the ring is unlisted, but anyone with the link can see it and join it the way its `joinPolicy` says.
 - `space.webring.site` is a website in a ring, in the repo of the person who added it. It points at the ring with a strong reference. Sites are ordered by their `createdAt`, so the ring keeps its order when someone edits their site.
 - `space.webring.accept` is the owner accepting a site into an `approval` ring. The owner's own sites are always listed.
 - `space.webring.block` is the owner removing an account from a ring. Its sites are hidden in both kinds of rings until the block is deleted.
