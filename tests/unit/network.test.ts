@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import type { Fetcher } from '~~/server/utils/network'
 import { createNetwork, isPublicService } from '~~/server/utils/network'
 
 function reply(routes: Record<string, unknown[]>) {
@@ -95,19 +96,21 @@ describe('createNetwork', () => {
 })
 
 describe('readPage', () => {
+  const pages = (fetcher: Fetcher) => createNetwork(fetch, fetcher)
+
   it('follows redirects and returns the page', async () => {
     const fetcher = vi.fn(async (url: string) =>
       url === 'https://a.test/'
         ? new Response('', { status: 301, headers: { location: '/home' } })
         : new Response('<p>hi</p>'),
     )
-    expect(await createNetwork(fetcher).readPage('https://a.test/')).toBe('<p>hi</p>')
+    expect(await pages(fetcher).readPage('https://a.test/')).toBe('<p>hi</p>')
     expect(fetcher).toHaveBeenLastCalledWith('https://a.test/home', expect.objectContaining({ redirect: 'manual' }))
   })
 
   it('never opens private addresses, not even through a redirect', async () => {
     const fetcher = vi.fn(async () => new Response('', { status: 302, headers: { location: 'http://127.0.0.1/' } }))
-    const net = createNetwork(fetcher)
+    const net = pages(fetcher)
     expect(await net.readPage('https://a.test/')).toBeNull()
     expect(fetcher).toHaveBeenCalledTimes(1)
     for (const url of ['http://localhost./', 'http://169.254.169.254/', 'file:///etc/passwd', 'https://u:p@a.test/']) {
@@ -117,18 +120,17 @@ describe('readPage', () => {
   })
 
   it('gives up on errors and endless redirects', async () => {
-    expect(await createNetwork(async () => new Response('', { status: 500 })).readPage('https://a.test/')).toBeNull()
+    expect(await pages(async () => new Response('', { status: 500 })).readPage('https://a.test/')).toBeNull()
     const loop = vi.fn(async () => new Response('', { status: 302, headers: { location: '/' } }))
-    expect(await createNetwork(loop).readPage('https://a.test/')).toBeNull()
+    expect(await pages(loop).readPage('https://a.test/')).toBeNull()
     expect(loop).toHaveBeenCalledTimes(6)
   })
 
-  it('stops reading very large pages', async () => {
+  it('does not judge a page that is too large to read completely', async () => {
     const chunk = new Uint8Array(1_000_000).fill(97)
     const endless = new ReadableStream({ pull: (controller) => controller.enqueue(chunk) })
-    const page = await createNetwork(async () => new Response(endless)).readPage('https://a.test/')
-    expect(page).toHaveLength(3_000_000)
-    expect(await createNetwork(async () => new Response(null)).readPage('https://a.test/')).toBe('')
+    expect(await pages(async () => new Response(endless)).readPage('https://a.test/')).toBeNull()
+    expect(await pages(async () => new Response(null)).readPage('https://a.test/')).toBe('')
   })
 })
 

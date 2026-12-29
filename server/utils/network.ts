@@ -1,3 +1,5 @@
+import { createPublicFetch } from './public-fetch'
+
 const CONSTELLATION = 'https://constellation.microcosm.blue'
 const SLINGSHOT = 'https://slingshot.microcosm.blue'
 const USER_AGENT = 'webring.space (https://webring.space)'
@@ -34,7 +36,7 @@ export interface Backlink {
   rkey: string
 }
 
-export function createNetwork(fetcher: Fetcher = fetch) {
+export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = createPublicFetch()) {
   async function json<T>(url: URL): Promise<T | null> {
     const res = await fetcher(url.href, {
       headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
@@ -123,7 +125,7 @@ export function createNetwork(fetcher: Fetcher = fetch) {
     let url = address
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (!isPublicPage(url)) return null
-      const res = await fetcher(url, {
+      const res = await pageFetcher(url, {
         headers: { 'user-agent': USER_AGENT, accept: 'text/html' },
         redirect: 'manual',
         signal,
@@ -158,18 +160,18 @@ function isPublicPage(address: string): boolean {
   }
 }
 
-async function readText(res: Response, maxBytes: number): Promise<string> {
+async function readText(res: Response, maxBytes: number): Promise<string | null> {
   const reader = res.body?.getReader()
   if (!reader) return ''
   const decoder = new TextDecoder()
   let text = ''
   let size = 0
-  while (size < maxBytes) {
+  while (size <= maxBytes) {
     const { done, value } = await reader.read()
     if (done) return text + decoder.decode()
     size += value.byteLength
     text += decoder.decode(value, { stream: true })
   }
   await reader.cancel()
-  return text
+  return null
 }
