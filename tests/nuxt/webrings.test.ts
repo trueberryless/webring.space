@@ -1,6 +1,7 @@
 import { registerEndpoint } from '@nuxt/test-utils/runtime'
 import { describe, expect, it, vi } from 'vitest'
 import type { RingView } from '~~/shared/webring/ring'
+import { _setGroupBackend } from '~/utils/group-rings'
 import { _setPrivateBackend } from '~/utils/private-rings'
 import { FAKE_CID } from '../support/airspace'
 import { png } from '../support/images'
@@ -190,6 +191,16 @@ describe('useDeleteAllData', () => {
     expect(backend.destroy).toHaveBeenCalledWith({ authority: 'did:plc:owner', skey: 'mine' })
     expect(backend.leave).toHaveBeenCalledWith({ authority: 'did:plc:other', skey: 'theirs' })
     _setPrivateBackend(null)
+  })
+
+  it('keeps the session and the records when the group rings cannot be found', async () => {
+    const airspace = signIn('did:plc:owner')
+    airspace.ring.rows.set('r1', {})
+    _setGroupBackend({ discover: async () => Promise.reject(new Error('offline')) } as never)
+    await expect(useDeleteAllData().deleteAll()).rejects.toThrow('offline')
+    expect(airspace.ring.rows.size).toBe(1)
+    expect(sessionStorage.getItem(DATA_DELETED_KEY)).toBeNull()
+    expect(useAuthUser().value?.did).toBe('did:plc:owner')
   })
 
   it('skips the private space when the PDS has none', async () => {

@@ -39,7 +39,7 @@ export function useDeleteAllData() {
   async function deleteGroupSites() {
     const backend = groupBackend()
     if (!backend) return
-    for (const ref of await backend.discover().catch(() => [])) {
+    for (const ref of await backend.discover()) {
       await retryOnRateLimit(() => backend.leave(ref))
     }
   }
