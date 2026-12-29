@@ -162,11 +162,12 @@
     "leave": "Napusti ring",
     "leaveConfirm": "Ukloniti tvoju stranicu iz ovog ringa?",
     "left": "Tvoja stranica napustila je ring",
-    "twoSteps": "Pridruživanje ima dva koraka. Dodaj svoju stranicu ovdje, a zatim na nju stavi poveznice prstena. Bez njih posjetitelji tvoje stranice ne mogu prijeći na sljedeću."
+    "twoSteps": "Pridruživanje ima dva koraka. Dodaj svoju stranicu ovdje, a zatim na nju stavi poveznice prstena. Prsten preskače tvoju stranicu dok na njoj nema poveznica."
   },
   "members": {
     "title": "Stranice",
     "empty": "U ovom ringu još nema stranica.",
+    "skipped": "Poveznice prstena preskaču stranice koje ih nemaju.",
     "pending": "{count} stranica čeka odobrenje | {count} stranice čekaju odobrenje | {count} stranica čeka odobrenje",
     "accept": "Prihvati",
     "decline": "Odbij",
@@ -195,7 +196,7 @@
     "missing": "Još nema poveznica prstena",
     "unreachable": "Stranicu nije moguće provjeriti",
     "check": "Provjeri moju stranicu",
-    "missingBody": "Otvorili smo adresu tvoje stranice i nismo pronašli poveznice ovog prstena. Ako si ih tek sad dodao, pričekaj da se stranica ažurira pa provjeri ponovno. Poveznice koje se pojave tek nakon pokretanja skripte ne mogu se pronaći."
+    "missingBody": "Otvorili smo adresu tvoje stranice i nismo pronašli poveznice ovog prstena. Ako si ih tek sad dodao, pričekaj da se stranica ažurira pa provjeri ponovno. Poveznice koje se pojave tek nakon pokretanja skripte ne mogu se pronaći. Prsten preskače tvoju stranicu dok na njoj nema poveznica."
   },
   "profile": {
     "mine": "Moji webringovi",
@@ -353,7 +354,7 @@
     "title": "Politiku privatnosti",
     "updated": "Zadnje ažuriranje: prosinac 2026.",
     "s1Title": "Gdje žive vaši podaci",
-    "s1Body": "Sve što izradiš na webring.space, tvoji ringovi, stranice koje dodaš i stranice koje prihvatiš ili ukloniš, sprema se na tvoj vlastiti ATproto račun. Javni ringovi i ringovi izvan popisa javni su zapisi koje svatko može pročitati, baš kao javnu objavu. Privatni ringovi i njihove stranice spremaju se u privatni prostor koji mogu čitati samo ljudi pozvani u ring, zajedno s vlastitim računom webring.space, koji ih čita samo da bi slao posjetitelje na sljedeću stranicu. webring.space nema vlastitu bazu podataka. Svoje zapise možeš pogledati na {link}.",
+    "s1Body": "Sve što izradiš na webring.space, tvoji ringovi, stranice koje dodaš i stranice koje prihvatiš ili ukloniš, sprema se na tvoj vlastiti ATproto račun. Javni ringovi i ringovi izvan popisa javni su zapisi koje svatko može pročitati, baš kao javnu objavu. Privatni ringovi i njihove stranice spremaju se u privatni prostor koji mogu čitati samo ljudi pozvani u ring, zajedno s vlastitim računom webring.space, koji ih čita samo da bi slao posjetitelje na sljedeću stranicu. webring.space nema vlastitu bazu podataka. Sprema samo kopiju javnih popisa stranica i podatak ima li svaka stranica poveznice prstena. Svoje zapise možeš pogledati na {link}.",
     "s1Icons": "Slika ringa obrezuje se i ponovno iscrtava u tvom pregledniku, čime se prije učitavanja uklanjaju lokacija, podaci o kameri i drugi skriveni podaci. Sprema se na tvoj račun kao javna datoteka. webring.space je prikazuje preko vlastitog poslužitelja, pa je posjetitelji nikad ne učitavaju s tvog PDS-a.",
     "s2Title": "Autentifikacija",
     "s2Body": "Prijava koristi ATproto OAuth. Tokeni se obrađuju i spremaju u tvom pregledniku. webring.space nikad ne vidi tvoju lozinku jer se prijavljuješ izravno na svom Personal Data Serveru.",
@@ -437,7 +438,7 @@
     "title": "Za programere",
     "intro": "Ringovi i stranice javni su ATproto zapisi, a webring.space ih čita preko nekoliko malih endpointa koje i ti možeš koristiti.",
     "linksTitle": "Poveznice ringa",
-    "linksBody": "Svaki javni ring ima tri poveznice. {owner} je handle ili DID osobe koja je izradila ring, a {ring} je zadnji dio adrese ringa na webring.space.",
+    "linksBody": "Svaki javni ring ima tri poveznice. {owner} je handle ili DID osobe koja je izradila ring, a {ring} je zadnji dio adrese ringa na webring.space. Poveznice prstena preskaču stranice koje ih nemaju.",
     "next": "Vodi do stranice nakon tvoje.",
     "prev": "Vodi do stranice prije tvoje.",
     "random": "Vodi do druge nasumične stranice u ringu.",

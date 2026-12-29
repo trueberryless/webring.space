@@ -162,11 +162,12 @@
     "leave": "Lämna ringen",
     "leaveConfirm": "Ta bort din sajt från den här ringen?",
     "left": "Din sajt har lämnat ringen",
-    "twoSteps": "Du går med i två steg. Lägg till din webbplats här och sätt sedan ringens länkar på den. Utan länkarna kan besökare på din webbplats inte gå vidare till nästa."
+    "twoSteps": "Du går med i två steg. Lägg till din webbplats här och sätt sedan ringens länkar på den. Ringen hoppar över din webbplats tills länkarna finns på den."
   },
   "members": {
     "title": "Sajter",
     "empty": "Inga sajter i den här ringen ännu.",
+    "skipped": "Ringens länkar hoppar över webbplatser som inte har dem.",
     "pending": "{count} sajt väntar på godkännande | {count} sajter väntar på godkännande",
     "accept": "Godkänn",
     "decline": "Neka",
@@ -195,7 +196,7 @@
     "missing": "Inga ringlänkar än",
     "unreachable": "Webbplatsen kunde inte kontrolleras",
     "check": "Kontrollera min webbplats",
-    "missingBody": "Vi öppnade adressen till din webbplats och hittade inga länkar från den här ringen. Om du precis har lagt till dem, vänta tills webbplatsen är uppdaterad och kontrollera igen. Länkar som visas först när ett skript har körts kan inte hittas."
+    "missingBody": "Vi öppnade adressen till din webbplats och hittade inga länkar från den här ringen. Om du precis har lagt till dem, vänta tills webbplatsen är uppdaterad och kontrollera igen. Länkar som visas först när ett skript har körts kan inte hittas. Ringen hoppar över din webbplats tills länkarna finns på den."
   },
   "profile": {
     "mine": "Mina webbringar",
@@ -353,7 +354,7 @@
     "title": "Integritetspolicy",
     "updated": "Senast uppdaterad december 2026",
     "s1Title": "Var dina data finns",
-    "s1Body": "Allt du skapar på webring.space, dina ringar, sajterna du lägger till och sajterna du godkänner eller tar bort, sparas på ditt eget ATproto-konto. Offentliga och olistade ringar är offentliga poster som alla kan läsa, precis som ett offentligt inlägg. Privata ringar och deras sajter sparas i ett privat utrymme som bara de som är inbjudna till ringen kan läsa, tillsammans med webring.spaces eget konto, som bara läser dem för att skicka besökare till nästa sajt. webring.space har ingen egen databas. Du kan titta på dina poster på {link}.",
+    "s1Body": "Allt du skapar på webring.space, dina ringar, sajterna du lägger till och sajterna du godkänner eller tar bort, sparas på ditt eget ATproto-konto. Offentliga och olistade ringar är offentliga poster som alla kan läsa, precis som ett offentligt inlägg. Privata ringar och deras sajter sparas i ett privat utrymme som bara de som är inbjudna till ringen kan läsa, tillsammans med webring.spaces eget konto, som bara läser dem för att skicka besökare till nästa sajt. webring.space har ingen egen databas. Den sparar bara en kopia av de offentliga listorna över webbplatser och om varje webbplats har ringens länkar. Du kan titta på dina poster på {link}.",
     "s1Icons": "En ringbild beskärs och ritas om i din webbläsare, vilket tar bort plats, kamerauppgifter och annan dold data innan den laddas upp. Den sparas på ditt konto som en offentlig fil. webring.space visar den via sin egen server, så besökare hämtar den aldrig från din PDS.",
     "s2Title": "Autentisering",
     "s2Body": "Inloggningen använder ATproto OAuth. Token hanteras och sparas i din webbläsare. webring.space ser aldrig ditt lösenord eftersom du loggar in direkt hos din Personal Data Server.",
@@ -437,7 +438,7 @@
     "title": "För utvecklare",
     "intro": "Ringar och sajter är offentliga ATproto-poster, och webring.space läser dem via några små endpoints som du också kan använda.",
     "linksTitle": "Ringlänkar",
-    "linksBody": "Varje offentlig ring har tre länkar. {owner} är handle eller DID för den som skapade ringen, och {ring} är sista delen av ringens adress på webring.space.",
+    "linksBody": "Varje offentlig ring har tre länkar. {owner} är handle eller DID för den som skapade ringen, och {ring} är sista delen av ringens adress på webring.space. Ringens länkar hoppar över webbplatser som inte har dem.",
     "next": "Går till sajten efter din.",
     "prev": "Går till sajten före din.",
     "random": "Går till en slumpmässig annan sajt i ringen.",

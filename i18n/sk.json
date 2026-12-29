@@ -162,11 +162,12 @@
     "leave": "Opustiť ring",
     "leaveConfirm": "Vybrať tvoj web z tohto ringu?",
     "left": "Tvoj web opustil ring",
-    "twoSteps": "Pripojenie má dva kroky. Pridaj svoju stránku sem a potom na ňu daj odkazy kruhu. Bez nich sa návštevníci tvojej stránky nedostanú na ďalšiu."
+    "twoSteps": "Pripojenie má dva kroky. Pridaj svoju stránku sem a potom na ňu daj odkazy kruhu. Kruh tvoju stránku preskakuje, kým na nej nie sú odkazy."
   },
   "members": {
     "title": "Weby",
     "empty": "V tomto ringu zatiaľ nie sú žiadne weby.",
+    "skipped": "Odkazy kruhu preskakujú stránky, ktoré ich nemajú.",
     "pending": "{count} web čaká na schválenie | {count} weby čakajú na schválenie | {count} webu čaká na schválenie | {count} webov čaká na schválenie",
     "accept": "Prijať",
     "decline": "Odmietnuť",
@@ -195,7 +196,7 @@
     "missing": "Zatiaľ žiadne odkazy kruhu",
     "unreachable": "Stránku sa nepodarilo skontrolovať",
     "check": "Skontrolovať moju stránku",
-    "missingBody": "Otvorili sme adresu tvojej stránky a nenašli sme odkazy tohto kruhu. Ak boli pridané práve teraz, počkaj, kým sa stránka aktualizuje, a skontroluj ju znova. Odkazy, ktoré sa zobrazia až po spustení skriptu, sa nájsť nedajú."
+    "missingBody": "Otvorili sme adresu tvojej stránky a nenašli sme odkazy tohto kruhu. Ak boli pridané práve teraz, počkaj, kým sa stránka aktualizuje, a skontroluj ju znova. Odkazy, ktoré sa zobrazia až po spustení skriptu, sa nájsť nedajú. Kruh tvoju stránku preskakuje, kým na nej nie sú odkazy."
   },
   "profile": {
     "mine": "Moje webringy",
@@ -353,7 +354,7 @@
     "title": "Zásadami ochrany súkromia",
     "updated": "Naposledy aktualizované v decembri 2026",
     "s1Title": "Kde žijú vaše údaje",
-    "s1Body": "Všetko, čo na webring.space vytvoríš, teda tvoje ringy, weby, ktoré pridáš, aj weby, ktoré prijmeš alebo odoberieš, sa ukladá do tvojho vlastného účtu ATproto. Verejné a neuvedené ringy sú verejné záznamy, ktoré si môže prečítať ktokoľvek, rovnako ako verejný príspevok. Súkromné ringy a ich weby sa ukladajú do súkromného priestoru, ktorý môžu čítať len ľudia pozvaní do ringu, spolu s vlastným účtom webring.space, ktorý ich číta len preto, aby posielal návštevníkov na ďalší web. webring.space nemá vlastnú databázu. Svoje záznamy si môžeš pozrieť na {link}.",
+    "s1Body": "Všetko, čo na webring.space vytvoríš, teda tvoje ringy, weby, ktoré pridáš, aj weby, ktoré prijmeš alebo odoberieš, sa ukladá do tvojho vlastného účtu ATproto. Verejné a neuvedené ringy sú verejné záznamy, ktoré si môže prečítať ktokoľvek, rovnako ako verejný príspevok. Súkromné ringy a ich weby sa ukladajú do súkromného priestoru, ktorý môžu čítať len ľudia pozvaní do ringu, spolu s vlastným účtom webring.space, ktorý ich číta len preto, aby posielal návštevníkov na ďalší web. webring.space nemá vlastnú databázu. Ukladá len kópiu verejných zoznamov stránok a to, či má každá stránka odkazy kruhu. Svoje záznamy si môžeš pozrieť na {link}.",
     "s1Icons": "Obrázok ringu sa oreže a znova vykreslí v tvojom prehliadači, čím sa pred nahratím odstráni poloha, údaje o fotoaparáte a ďalšie skryté údaje. Uloží sa do tvojho účtu ako verejný súbor. webring.space ho zobrazuje cez vlastný server, takže ho návštevníci nikdy nenačítavajú z tvojho PDS.",
     "s2Title": "Overovanie",
     "s2Body": "Prihlásenie používa ATproto OAuth. Tokeny sa spracúvajú a ukladajú v tvojom prehliadači. webring.space nikdy nevidí tvoje heslo, pretože sa prihlasuješ priamo u svojho Personal Data Servera.",
@@ -437,7 +438,7 @@
     "title": "Pre vývojárov",
     "intro": "Ringy a weby sú verejné záznamy ATproto a webring.space ich číta cez pár malých endpointov, ktoré môžeš používať aj ty.",
     "linksTitle": "Odkazy ringu",
-    "linksBody": "Každý verejný ring má tri odkazy. {owner} je handle alebo DID človeka, ktorý ring vytvoril, a {ring} je posledná časť adresy ringu na webring.space.",
+    "linksBody": "Každý verejný ring má tri odkazy. {owner} je handle alebo DID človeka, ktorý ring vytvoril, a {ring} je posledná časť adresy ringu na webring.space. Odkazy kruhu preskakujú stránky, ktoré ich nemajú.",
     "next": "Vedie na web za tvojím.",
     "prev": "Vedie na web pred tvojím.",
     "random": "Vedie na iný náhodný web v ringu.",

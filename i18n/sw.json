@@ -162,11 +162,12 @@
     "leave": "Ondoka kwenye pete",
     "leaveConfirm": "Uondoe tovuti yako kwenye pete hii?",
     "left": "Tovuti yako imeondoka kwenye pete",
-    "twoSteps": "Kujiunga kuna hatua mbili. Ongeza tovuti yako hapa, kisha weka viungo vya duara kwenye tovuti hiyo. Bila viungo, wageni wa tovuti yako hawawezi kwenda kwenye inayofuata."
+    "twoSteps": "Kujiunga kuna hatua mbili. Ongeza tovuti yako hapa, kisha weka viungo vya duara kwenye tovuti hiyo. Duara huruka tovuti yako hadi viungo viwepo."
   },
   "members": {
     "title": "Tovuti",
     "empty": "Bado hakuna tovuti kwenye pete hii.",
+    "skipped": "Viungo vya duara huruka tovuti ambazo hazina viungo hivyo.",
     "pending": "Tovuti {count} inasubiri idhini | Tovuti {count} zinasubiri idhini",
     "accept": "Kubali",
     "decline": "Kataa",
@@ -195,7 +196,7 @@
     "missing": "Bado hakuna viungo vya duara",
     "unreachable": "Tovuti haikuweza kukaguliwa",
     "check": "Kagua tovuti yangu",
-    "missingBody": "Tulifungua anwani ya tovuti yako na hatukupata viungo vya duara hili. Ikiwa umeviongeza sasa hivi, subiri tovuti yako isasishwe kisha ukague tena. Viungo vinavyoonekana tu baada ya hati kuendeshwa haviwezi kupatikana."
+    "missingBody": "Tulifungua anwani ya tovuti yako na hatukupata viungo vya duara hili. Ikiwa umeviongeza sasa hivi, subiri tovuti yako isasishwe kisha ukague tena. Viungo vinavyoonekana tu baada ya hati kuendeshwa haviwezi kupatikana. Duara huruka tovuti yako hadi viungo viwepo."
   },
   "profile": {
     "mine": "Webring zangu",
@@ -353,7 +354,7 @@
     "title": "Sera ya Faragha",
     "updated": "Ilisasishwa mwisho Desemba 2026",
     "s1Title": "Data yako inakaa wapi",
-    "s1Body": "Kila kitu unachounda kwenye webring.space, yaani pete zako, tovuti unazoongeza na tovuti unazokubali au kuondoa, huhifadhiwa kwenye akaunti yako mwenyewe ya ATproto. Pete za umma na zisizo kwenye orodha ni rekodi za umma ambazo mtu yeyote anaweza kusoma, kama chapisho la umma. Pete za faragha na tovuti zake huhifadhiwa kwenye nafasi ya faragha ambayo ni walioalikwa kwenye pete tu wanaoweza kuisoma, pamoja na akaunti ya webring.space yenyewe, ambayo huzisoma tu ili kuwapeleka wageni kwenye tovuti inayofuata. webring.space haina hifadhidata yake. Unaweza kuona rekodi zako kwenye {link}.",
+    "s1Body": "Kila kitu unachounda kwenye webring.space, yaani pete zako, tovuti unazoongeza na tovuti unazokubali au kuondoa, huhifadhiwa kwenye akaunti yako mwenyewe ya ATproto. Pete za umma na zisizo kwenye orodha ni rekodi za umma ambazo mtu yeyote anaweza kusoma, kama chapisho la umma. Pete za faragha na tovuti zake huhifadhiwa kwenye nafasi ya faragha ambayo ni walioalikwa kwenye pete tu wanaoweza kuisoma, pamoja na akaunti ya webring.space yenyewe, ambayo huzisoma tu ili kuwapeleka wageni kwenye tovuti inayofuata. webring.space haina hifadhidata yake. Huhifadhi tu nakala ya orodha za umma za tovuti na kama kila tovuti ina viungo vya duara. Unaweza kuona rekodi zako kwenye {link}.",
     "s1Icons": "Picha ya pete hukatwa na kuchorwa upya kwenye kivinjari chako, jambo linaloondoa mahali, maelezo ya kamera na data nyingine zilizofichwa kabla haijapakiwa. Huhifadhiwa kwenye akaunti yako kama faili ya umma. webring.space huionyesha kupitia seva yake yenyewe, kwa hiyo wageni hawaipakii kamwe kutoka kwenye PDS yako.",
     "s2Title": "Uthibitishaji",
     "s2Body": "Kuingia hutumia ATproto OAuth. Tokeni hushughulikiwa na kuhifadhiwa kwenye kivinjari chako. webring.space haioni nenosiri lako kamwe kwa sababu unaingia moja kwa moja kwenye Personal Data Server yako.",
@@ -437,7 +438,7 @@
     "title": "Kwa wasanidi",
     "intro": "Pete na tovuti ni rekodi za umma za ATproto, na webring.space huzisoma kupitia endpoint chache ndogo ambazo nawe unaweza kutumia.",
     "linksTitle": "Viungo vya pete",
-    "linksBody": "Kila pete ya umma ina viungo vitatu. {owner} ni handle au DID ya mtu aliyeunda pete, na {ring} ni sehemu ya mwisho ya anwani ya pete kwenye webring.space.",
+    "linksBody": "Kila pete ya umma ina viungo vitatu. {owner} ni handle au DID ya mtu aliyeunda pete, na {ring} ni sehemu ya mwisho ya anwani ya pete kwenye webring.space. Viungo vya duara huruka tovuti ambazo hazina viungo hivyo.",
     "next": "Huenda kwenye tovuti inayofuata baada ya yako.",
     "prev": "Huenda kwenye tovuti iliyo kabla ya yako.",
     "random": "Huenda kwenye tovuti nyingine ya nasibu kwenye pete.",

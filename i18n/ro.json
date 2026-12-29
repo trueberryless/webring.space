@@ -162,11 +162,12 @@
     "leave": "Părăsește ringul",
     "leaveConfirm": "Scoți site-ul tău din acest ring?",
     "left": "Site-ul tău a părăsit ringul",
-    "twoSteps": "Te alături în doi pași. Adaugă-ți site-ul aici, apoi pune pe el linkurile inelului. Fără ele, cei care ajung pe site-ul tău nu pot trece la următorul."
+    "twoSteps": "Te alături în doi pași. Adaugă-ți site-ul aici, apoi pune pe el linkurile inelului. Inelul sare peste site-ul tău până când are linkurile."
   },
   "members": {
     "title": "Site-uri",
     "empty": "Încă nu există site-uri în acest ring.",
+    "skipped": "Linkurile inelului sar peste site-urile care nu le au.",
     "pending": "{count} site așteaptă aprobarea | {count} site-uri așteaptă aprobarea | {count} de site-uri așteaptă aprobarea",
     "accept": "Acceptă",
     "decline": "Refuză",
@@ -195,7 +196,7 @@
     "missing": "Încă nu există linkuri ale inelului",
     "unreachable": "Site-ul nu a putut fi verificat",
     "check": "Verifică site-ul meu",
-    "missingBody": "Am deschis adresa site-ului tău și nu am găsit linkuri ale acestui inel. Dacă tocmai le-ai adăugat, așteaptă până se actualizează site-ul și verifică din nou. Linkurile care apar abia după rularea unui script nu pot fi găsite."
+    "missingBody": "Am deschis adresa site-ului tău și nu am găsit linkuri ale acestui inel. Dacă tocmai le-ai adăugat, așteaptă până se actualizează site-ul și verifică din nou. Linkurile care apar abia după rularea unui script nu pot fi găsite. Inelul sare peste site-ul tău până când are linkurile."
   },
   "profile": {
     "mine": "Webringurile mele",
@@ -353,7 +354,7 @@
     "title": "Politica de confidențialitate",
     "updated": "Ultima actualizare: decembrie 2026",
     "s1Title": "Unde sunt datele tale",
-    "s1Body": "Tot ce creezi pe webring.space, ringurile tale, site-urile pe care le adaugi și cele pe care le accepți sau le elimini, se salvează în propriul tău cont ATproto. Ringurile publice și cele nelistate sunt înregistrări publice pe care le poate citi oricine, la fel ca o postare publică. Ringurile private și site-urile lor se salvează într-un spațiu privat pe care îl pot citi doar persoanele invitate în ring, împreună cu contul propriu al webring.space, care le citește doar ca să trimită vizitatorii la site-ul următor. webring.space nu are o bază de date proprie. Îți poți vedea înregistrările pe {link}.",
+    "s1Body": "Tot ce creezi pe webring.space, ringurile tale, site-urile pe care le adaugi și cele pe care le accepți sau le elimini, se salvează în propriul tău cont ATproto. Ringurile publice și cele nelistate sunt înregistrări publice pe care le poate citi oricine, la fel ca o postare publică. Ringurile private și site-urile lor se salvează într-un spațiu privat pe care îl pot citi doar persoanele invitate în ring, împreună cu contul propriu al webring.space, care le citește doar ca să trimită vizitatorii la site-ul următor. webring.space nu are o bază de date proprie. Salvează doar o copie a listelor publice de site-uri și dacă fiecare site are linkurile inelului. Îți poți vedea înregistrările pe {link}.",
     "s1Icons": "Imaginea unui ring este decupată și redesenată în browserul tău, ceea ce elimină locația, datele camerei și alte date ascunse înainte de încărcare. Este salvată în contul tău ca fișier public. webring.space o afișează prin propriul server, așa că vizitatorii nu o încarcă niciodată de pe PDS-ul tău.",
     "s2Title": "Autentificare",
     "s2Body": "Conectarea folosește ATproto OAuth. Tokenurile sunt gestionate și păstrate în browserul tău. webring.space nu îți vede niciodată parola, pentru că te conectezi direct la Personal Data Server-ul tău.",
@@ -437,7 +438,7 @@
     "title": "Pentru dezvoltatori",
     "intro": "Ringurile și site-urile sunt înregistrări ATproto publice, iar webring.space le citește prin câteva endpointuri mici pe care le poți folosi și tu.",
     "linksTitle": "Linkurile ringului",
-    "linksBody": "Fiecare ring public are trei linkuri. {owner} este handle-ul sau DID-ul persoanei care a creat ringul, iar {ring} este ultima parte a adresei ringului pe webring.space.",
+    "linksBody": "Fiecare ring public are trei linkuri. {owner} este handle-ul sau DID-ul persoanei care a creat ringul, iar {ring} este ultima parte a adresei ringului pe webring.space. Linkurile inelului sar peste site-urile care nu le au.",
     "next": "Duce la site-ul de după al tău.",
     "prev": "Duce la site-ul dinaintea ta.",
     "random": "Duce la un alt site aleatoriu din ring.",

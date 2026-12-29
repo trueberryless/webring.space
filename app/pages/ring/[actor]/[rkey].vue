@@ -72,6 +72,14 @@ const { check, checking, statusOf } = useRingLinks(
 )
 const myLinks = computed(() => (mySite.value ? statusOf(mySite.value) : undefined))
 
+function linksOf(site: Member) {
+  const checked = statusOf(site)
+  return checked === 'unreachable' ? (site.links ?? checked) : (checked ?? site.links)
+}
+
+const skipsSites = computed(() => ring.value?.members.some((site) => (linksOf(site) ?? 'found') !== 'found'))
+const hasLinkedSites = computed(() => ring.value?.members.some((site) => (linksOf(site) ?? 'found') === 'found'))
+
 const joining = ref(false)
 const editingSite = ref(false)
 const editingRing = ref(false)
@@ -334,7 +342,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
               :label="$t('join.signIn')"
             />
             <UButton
-              v-if="ring.members.length"
+              v-if="hasLinkedSites"
               :to="randomLink"
               external
               icon="i-pixelarticons-shuffle"
@@ -483,9 +491,9 @@ const notFound = computed(() => error.value?.statusCode === 404)
 
       <section class="space-y-4" aria-labelledby="members-heading">
         <h2 id="members-heading" class="text-lg font-semibold">{{ $t('members.title') }}</h2>
-        <MemberList v-if="ring.members.length" :members="ring.members">
+        <p v-if="skipsSites" class="text-muted text-sm">{{ $t('members.skipped') }}</p>
+        <MemberList v-if="ring.members.length" :members="ring.members" :links-of="linksOf">
           <template v-if="isOwner" #actions="{ member }">
-            <LinkBadge v-if="statusOf(member) === 'missing'" status="missing" />
             <ConfirmPopover
               v-if="member.did !== me"
               :title="$t('members.removeConfirm')"

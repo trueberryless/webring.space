@@ -162,11 +162,12 @@
     "leave": "Keluar dari ring",
     "leaveConfirm": "Keluarkan laman anda dari ring ini?",
     "left": "Laman anda telah keluar dari ring",
-    "twoSteps": "Menyertai mengambil dua langkah. Tambah laman anda di sini, kemudian letakkan pautan gelang padanya. Tanpa pautan, pelawat laman anda tidak boleh terus ke laman seterusnya."
+    "twoSteps": "Menyertai mengambil dua langkah. Tambah laman anda di sini, kemudian letakkan pautan gelang padanya. Gelang melangkau laman anda sehingga pautan ada padanya."
   },
   "members": {
     "title": "Laman",
     "empty": "Belum ada laman dalam ring ini.",
+    "skipped": "Pautan gelang melangkau laman yang tidak mempunyainya.",
     "pending": "{count} laman menunggu kelulusan",
     "accept": "Terima",
     "decline": "Tolak",
@@ -195,7 +196,7 @@
     "missing": "Belum ada pautan gelang",
     "unreachable": "Laman tidak dapat disemak",
     "check": "Semak laman saya",
-    "missingBody": "Kami membuka alamat laman anda dan tidak menemui pautan gelang ini. Jika anda baru menambahnya, tunggu sehingga laman anda dikemas kini dan semak semula. Pautan yang hanya muncul selepas skrip dijalankan tidak dapat ditemui."
+    "missingBody": "Kami membuka alamat laman anda dan tidak menemui pautan gelang ini. Jika anda baru menambahnya, tunggu sehingga laman anda dikemas kini dan semak semula. Pautan yang hanya muncul selepas skrip dijalankan tidak dapat ditemui. Gelang melangkau laman anda sehingga pautan ada padanya."
   },
   "profile": {
     "mine": "Webring saya",
@@ -353,7 +354,7 @@
     "title": "Dasar Privasi",
     "updated": "Kali terakhir dikemas kini Disember 2026",
     "s1Title": "Di mana data anda berada",
-    "s1Body": "Semua yang anda cipta di webring.space, iaitu ring anda, laman yang anda tambah dan laman yang anda terima atau buang, disimpan dalam akaun ATproto anda sendiri. Ring awam dan ring tidak tersenarai ialah rekod awam yang boleh dibaca oleh sesiapa sahaja, sama seperti hantaran awam. Ring peribadi dan laman di dalamnya disimpan dalam ruang peribadi yang hanya boleh dibaca oleh orang yang dijemput ke ring itu, bersama akaun webring.space sendiri, yang membacanya hanya untuk menghantar pelawat ke laman seterusnya. webring.space tidak mempunyai pangkalan data sendiri. Anda boleh melihat rekod anda di {link}.",
+    "s1Body": "Semua yang anda cipta di webring.space, iaitu ring anda, laman yang anda tambah dan laman yang anda terima atau buang, disimpan dalam akaun ATproto anda sendiri. Ring awam dan ring tidak tersenarai ialah rekod awam yang boleh dibaca oleh sesiapa sahaja, sama seperti hantaran awam. Ring peribadi dan laman di dalamnya disimpan dalam ruang peribadi yang hanya boleh dibaca oleh orang yang dijemput ke ring itu, bersama akaun webring.space sendiri, yang membacanya hanya untuk menghantar pelawat ke laman seterusnya. webring.space tidak mempunyai pangkalan data sendiri. Ia hanya menyimpan salinan senarai laman awam dan sama ada setiap laman mempunyai pautan gelang. Anda boleh melihat rekod anda di {link}.",
     "s1Icons": "Gambar ring dipangkas dan dilukis semula dalam pelayar anda, jadi lokasi, butiran kamera dan data tersembunyi lain dibuang sebelum dimuat naik. Ia disimpan dalam akaun anda sebagai fail awam. webring.space memaparkannya melalui pelayannya sendiri, jadi pelawat tidak pernah memuatkannya daripada PDS anda.",
     "s2Title": "Pengesahan",
     "s2Body": "Log masuk menggunakan ATproto OAuth. Token dikendalikan dan disimpan dalam pelayar anda. webring.space tidak pernah melihat kata laluan anda kerana anda log masuk terus dengan Personal Data Server anda.",
@@ -437,7 +438,7 @@
     "title": "Untuk pembangun",
     "intro": "Ring dan laman ialah rekod ATproto awam, dan webring.space membacanya melalui beberapa endpoint kecil yang anda juga boleh gunakan.",
     "linksTitle": "Pautan ring",
-    "linksBody": "Setiap ring awam mempunyai tiga pautan. {owner} ialah handle atau DID orang yang mencipta ring, dan {ring} ialah bahagian terakhir alamat ring di webring.space.",
+    "linksBody": "Setiap ring awam mempunyai tiga pautan. {owner} ialah handle atau DID orang yang mencipta ring, dan {ring} ialah bahagian terakhir alamat ring di webring.space. Pautan gelang melangkau laman yang tidak mempunyainya.",
     "next": "Pergi ke laman selepas laman anda.",
     "prev": "Pergi ke laman sebelum laman anda.",
     "random": "Pergi ke laman rawak lain dalam ring.",

@@ -162,11 +162,12 @@
     "leave": "Salir del ring",
     "leaveConfirm": "¿Sacar tu sitio de este ring?",
     "left": "Tu sitio salió del ring",
-    "twoSteps": "Unirse lleva dos pasos. Añade tu sitio aquí y después pon en él los enlaces del anillo. Sin los enlaces, quienes lleguen a tu sitio no podrán pasar al siguiente."
+    "twoSteps": "Unirse lleva dos pasos. Añade tu sitio aquí y después pon en él los enlaces del anillo. El anillo se salta tu sitio hasta que tenga los enlaces."
   },
   "members": {
     "title": "Sitios",
     "empty": "Todavía no hay sitios en este ring.",
+    "skipped": "Los enlaces del anillo se saltan los sitios que no los tienen.",
     "pending": "{count} sitio esperando aprobación | {count} de sitios esperando aprobación | {count} sitios esperando aprobación",
     "accept": "Aceptar",
     "decline": "Rechazar",
@@ -195,7 +196,7 @@
     "missing": "Aún no hay enlaces del anillo",
     "unreachable": "No se pudo comprobar el sitio",
     "check": "Comprobar mi sitio",
-    "missingBody": "Hemos abierto la dirección de tu sitio y no hemos encontrado enlaces de este anillo. Si acabas de añadirlos, espera a que tu sitio se actualice y vuelve a comprobarlo. No se pueden encontrar los enlaces que solo aparecen al ejecutarse un script."
+    "missingBody": "Hemos abierto la dirección de tu sitio y no hemos encontrado enlaces de este anillo. Si acabas de añadirlos, espera a que tu sitio se actualice y vuelve a comprobarlo. No se pueden encontrar los enlaces que solo aparecen al ejecutarse un script. El anillo se salta tu sitio hasta que tenga los enlaces."
   },
   "profile": {
     "mine": "Mis webrings",
@@ -353,7 +354,7 @@
     "title": "Política de privacidad",
     "updated": "Última actualización: diciembre de 2026",
     "s1Title": "Dónde viven tus datos",
-    "s1Body": "Todo lo que creas en webring.space, tus rings, los sitios que añades y los que aceptas o quitas, se guarda en tu propia cuenta de ATproto. Los rings públicos y no listados son registros públicos que cualquiera puede leer, igual que una publicación pública. Los rings privados y sus sitios se guardan en un espacio privado que solo pueden leer las personas invitadas al ring, junto con la propia cuenta de webring.space, que solo los lee para enviar a los visitantes al siguiente sitio. webring.space no tiene base de datos propia. Puedes ver tus registros en {link}.",
+    "s1Body": "Todo lo que creas en webring.space, tus rings, los sitios que añades y los que aceptas o quitas, se guarda en tu propia cuenta de ATproto. Los rings públicos y no listados son registros públicos que cualquiera puede leer, igual que una publicación pública. Los rings privados y sus sitios se guardan en un espacio privado que solo pueden leer las personas invitadas al ring, junto con la propia cuenta de webring.space, que solo los lee para enviar a los visitantes al siguiente sitio. webring.space no tiene base de datos propia. Solo guarda una copia de las listas públicas de sitios y si cada sitio tiene los enlaces del anillo. Puedes ver tus registros en {link}.",
     "s1Icons": "La imagen de un ring se recorta y se vuelve a dibujar en tu navegador, lo que elimina la ubicación, los datos de la cámara y otros datos ocultos antes de subirla. Se guarda en tu cuenta como archivo público. webring.space la muestra a través de su propio servidor, así que los visitantes nunca la cargan desde tu PDS.",
     "s2Title": "Autenticación",
     "s2Body": "El inicio de sesión usa ATproto OAuth. Los tokens se gestionan y guardan en tu navegador. webring.space nunca ve tu contraseña, porque inicias sesión directamente con tu Personal Data Server.",
@@ -437,7 +438,7 @@
     "title": "Para desarrolladores",
     "intro": "Los rings y los sitios son registros públicos de ATproto, y webring.space los lee mediante unos pocos endpoints que tú también puedes usar.",
     "linksTitle": "Enlaces del ring",
-    "linksBody": "Cada ring público tiene tres enlaces. {owner} es el handle o el DID de quien creó el ring, y {ring} es la última parte de la dirección del ring en webring.space.",
+    "linksBody": "Cada ring público tiene tres enlaces. {owner} es el handle o el DID de quien creó el ring, y {ring} es la última parte de la dirección del ring en webring.space. Los enlaces del anillo se saltan los sitios que no los tienen.",
     "next": "Lleva al sitio siguiente al tuyo.",
     "prev": "Lleva al sitio anterior al tuyo.",
     "random": "Lleva a otro sitio del ring elegido al azar.",

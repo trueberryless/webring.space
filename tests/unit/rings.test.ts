@@ -156,6 +156,21 @@ describe('links', () => {
     expect(await createRings(withPage()).links('owner.test', 'r1', SITE)).toBe('unreachable')
   })
 
+  it('finds links on a webring page of the site', async () => {
+    const net = network()
+    const pages: Record<string, string> = {
+      'https://alice.test/': '<a href="/webrings">Webrings</a><a href="/webring-broken">x</a>',
+      'https://alice.test/webrings': NEXT,
+    }
+    net.readPage = async (url) => {
+      if (!(url in pages)) throw new Error('down')
+      return pages[url]!
+    }
+    expect(await createRings(net).links('owner.test', 'r1', SITE)).toBe('found')
+    pages['https://alice.test/webrings'] = 'nothing here'
+    expect(await createRings(net).links('owner.test', 'r1', SITE)).toBe('missing')
+  })
+
   it('checks again only when fresh data is asked for', async () => {
     const net = withPage('<p>hi</p>')
     const rings = createRings(net)

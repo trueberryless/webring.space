@@ -162,11 +162,12 @@
     "leave": "Keluar dari ring",
     "leaveConfirm": "Keluarkan situsmu dari ring ini?",
     "left": "Situsmu sudah keluar dari ring",
-    "twoSteps": "Bergabung perlu dua langkah. Tambahkan situsmu di sini, lalu pasang tautan cincin di situsmu. Tanpa tautan itu, pengunjung situsmu tidak bisa lanjut ke situs berikutnya."
+    "twoSteps": "Bergabung perlu dua langkah. Tambahkan situsmu di sini, lalu pasang tautan cincin di situsmu. Cincin melewati situsmu sampai tautannya terpasang."
   },
   "members": {
     "title": "Situs",
     "empty": "Belum ada situs di ring ini.",
+    "skipped": "Tautan cincin melewati situs yang tidak memasangnya.",
     "pending": "{count} situs menunggu persetujuan",
     "accept": "Terima",
     "decline": "Tolak",
@@ -195,7 +196,7 @@
     "missing": "Belum ada tautan cincin",
     "unreachable": "Situs tidak dapat diperiksa",
     "check": "Periksa situsku",
-    "missingBody": "Kami membuka alamat situsmu dan tidak menemukan tautan cincin ini. Jika baru saja kamu tambahkan, tunggu sampai situsmu diperbarui lalu periksa lagi. Tautan yang baru muncul setelah skrip berjalan tidak bisa ditemukan."
+    "missingBody": "Kami membuka alamat situsmu dan tidak menemukan tautan cincin ini. Jika baru saja kamu tambahkan, tunggu sampai situsmu diperbarui lalu periksa lagi. Tautan yang baru muncul setelah skrip berjalan tidak bisa ditemukan. Cincin melewati situsmu sampai tautannya terpasang."
   },
   "profile": {
     "mine": "Webring saya",
@@ -353,7 +354,7 @@
     "title": "Kebijakan Privasi",
     "updated": "Terakhir diperbarui Desember 2026",
     "s1Title": "Tempat datamu disimpan",
-    "s1Body": "Semua yang kamu buat di webring.space, yaitu ring-mu, situs yang kamu tambahkan, dan situs yang kamu terima atau hapus, disimpan di akun ATproto-mu sendiri. Ring publik dan ring yang tidak terdaftar adalah catatan publik yang bisa dibaca siapa saja, sama seperti postingan publik. Ring privat dan situs di dalamnya disimpan di ruang privat yang hanya bisa dibaca orang yang diundang ke ring itu, bersama akun webring.space sendiri, yang membacanya hanya untuk mengarahkan pengunjung ke situs berikutnya. webring.space tidak punya basis data sendiri. Kamu bisa melihat catatanmu di {link}.",
+    "s1Body": "Semua yang kamu buat di webring.space, yaitu ring-mu, situs yang kamu tambahkan, dan situs yang kamu terima atau hapus, disimpan di akun ATproto-mu sendiri. Ring publik dan ring yang tidak terdaftar adalah catatan publik yang bisa dibaca siapa saja, sama seperti postingan publik. Ring privat dan situs di dalamnya disimpan di ruang privat yang hanya bisa dibaca orang yang diundang ke ring itu, bersama akun webring.space sendiri, yang membacanya hanya untuk mengarahkan pengunjung ke situs berikutnya. webring.space tidak punya basis data sendiri. webring.space hanya menyimpan salinan daftar situs publik dan apakah setiap situs memasang tautan cincin. Kamu bisa melihat catatanmu di {link}.",
     "s1Icons": "Gambar ring dipotong dan digambar ulang di browsermu, sehingga lokasi, detail kamera, dan data tersembunyi lainnya hilang sebelum diunggah. Gambar itu disimpan di akunmu sebagai file publik. webring.space menampilkannya lewat servernya sendiri, jadi pengunjung tidak pernah memuatnya dari PDS-mu.",
     "s2Title": "Autentikasi",
     "s2Body": "Masuk memakai ATproto OAuth. Token diproses dan disimpan di peramban-mu. webring.space tidak pernah melihat kata sandimu karena kamu masuk langsung ke Personal Data Server-mu.",
@@ -437,7 +438,7 @@
     "title": "Untuk pengembang",
     "intro": "Ring dan situs adalah catatan ATproto publik, dan webring.space membacanya melalui beberapa endpoint kecil yang juga bisa kamu pakai.",
     "linksTitle": "Tautan ring",
-    "linksBody": "Setiap ring publik punya tiga tautan. {owner} adalah handle atau DID orang yang membuat ring, dan {ring} adalah bagian terakhir dari alamat ring di webring.space.",
+    "linksBody": "Setiap ring publik punya tiga tautan. {owner} adalah handle atau DID orang yang membuat ring, dan {ring} adalah bagian terakhir dari alamat ring di webring.space. Tautan cincin melewati situs yang tidak memasangnya.",
     "next": "Menuju situs setelah situsmu.",
     "prev": "Menuju situs sebelum situsmu.",
     "random": "Menuju situs acak lain di ring.",

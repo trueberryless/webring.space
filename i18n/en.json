@@ -162,11 +162,12 @@
     "leave": "Leave ring",
     "leaveConfirm": "Take your site out of this ring?",
     "left": "Your site left the ring",
-    "twoSteps": "Joining takes two steps. Add your site here, then put the ring links on it. Without the links, visitors who reach your site can't move on to the next one."
+    "twoSteps": "Joining takes two steps. Add your site here, then put the ring links on it. The ring skips your site until the links are on it."
   },
   "members": {
     "title": "Sites",
     "empty": "No sites in this ring yet.",
+    "skipped": "The ring links skip sites that don't have them.",
     "pending": "{count} site waiting for approval | {count} sites waiting for approval",
     "accept": "Accept",
     "decline": "Decline",
@@ -195,7 +196,7 @@
     "missing": "No ring links yet",
     "unreachable": "Site could not be checked",
     "check": "Check my site",
-    "missingBody": "We opened the address of your site and found no links of this ring. If you just added them, wait until your site is updated and check again. Links that only appear after a script runs can't be found."
+    "missingBody": "We opened the address of your site and found no links of this ring. If you just added them, wait until your site is updated and check again. Links that only appear after a script runs can't be found. The ring skips your site until the links are on it."
   },
   "profile": {
     "mine": "My webrings",
@@ -353,7 +354,7 @@
     "title": "Privacy Policy",
     "updated": "Last updated December 2026",
     "s1Title": "Where your data lives",
-    "s1Body": "Everything you create on webring.space, your rings, the sites you add and the sites you accept or remove, is stored in your own ATproto account. Public and unlisted rings are public records that anyone can read, just like a public post. Private rings and the sites in them are stored in a private space that only the people invited to the ring can read, together with webring.space's own account, which reads them only to send visitors to the next site. webring.space keeps no database of its own. You can look at your records on {link}.",
+    "s1Body": "Everything you create on webring.space, your rings, the sites you add and the sites you accept or remove, is stored in your own ATproto account. Public and unlisted rings are public records that anyone can read, just like a public post. Private rings and the sites in them are stored in a private space that only the people invited to the ring can read, together with webring.space's own account, which reads them only to send visitors to the next site. webring.space keeps no database of its own. It only saves a copy of the public site lists and whether each site has the ring links. You can look at your records on {link}.",
     "s1Icons": "A ring picture is cropped and redrawn in your browser, which removes location, camera details and other hidden data before it is uploaded. It is stored in your account as a public file. webring.space shows it through its own server, so visitors never load it from your PDS.",
     "s2Title": "Authentication",
     "s2Body": "Sign in uses ATproto OAuth. Tokens are handled in your browser and stored there. webring.space never sees your password because you sign in directly with your Personal Data Server.",
@@ -437,7 +438,7 @@
     "title": "For developers",
     "intro": "Rings and sites are public ATproto records, and webring.space reads them through a few small endpoints that you can use too.",
     "linksTitle": "Ring links",
-    "linksBody": "Every public ring has three links. {owner} is the handle or DID of the person who made the ring, and {ring} is the last part of the ring's address on webring.space.",
+    "linksBody": "Every public ring has three links. {owner} is the handle or DID of the person who made the ring, and {ring} is the last part of the ring's address on webring.space. The ring links skip sites that don't have them.",
     "next": "Goes to the site after yours.",
     "prev": "Goes to the site before yours.",
     "random": "Goes to a random site in the ring other than yours.",

@@ -162,11 +162,12 @@
     "leave": "Forlad ring",
     "leaveConfirm": "Tag din side ud af denne ring?",
     "left": "Din side har forladt ringen",
-    "twoSteps": "Du bliver medlem i to trin. Tilføj din side her, og sæt derefter ringens links på den. Uden linkene kan besøgende på din side ikke komme videre til den næste."
+    "twoSteps": "Du bliver medlem i to trin. Tilføj din side her, og sæt derefter ringens links på den. Ringen springer din side over, indtil linkene er på den."
   },
   "members": {
     "title": "Sider",
     "empty": "Ingen sider i denne ring endnu.",
+    "skipped": "Ringens links springer sider over, som ikke har dem.",
     "pending": "{count} side venter på godkendelse | {count} sider venter på godkendelse",
     "accept": "Godkend",
     "decline": "Afvis",
@@ -195,7 +196,7 @@
     "missing": "Ingen ringlinks endnu",
     "unreachable": "Siden kunne ikke tjekkes",
     "check": "Tjek min side",
-    "missingBody": "Vi åbnede din sides adresse og fandt ingen links fra denne ring. Hvis du lige har tilføjet dem, så vent, til din side er opdateret, og tjek igen. Links, der først vises, når et script kører, kan ikke findes."
+    "missingBody": "Vi åbnede din sides adresse og fandt ingen links fra denne ring. Hvis du lige har tilføjet dem, så vent, til din side er opdateret, og tjek igen. Links, der først vises, når et script kører, kan ikke findes. Ringen springer din side over, indtil linkene er på den."
   },
   "profile": {
     "mine": "Mine webrings",
@@ -353,7 +354,7 @@
     "title": "Privatlivspolitik",
     "updated": "Senest opdateret december 2026",
     "s1Title": "Hvor dine data ligger",
-    "s1Body": "Alt, hvad du opretter på webring.space, dine ringe, de sider, du tilføjer, og de sider, du godkender eller fjerner, gemmes på din egen ATproto-konto. Offentlige ringe og ringe, der ikke er på listen, er offentlige poster, som alle kan læse, ligesom et offentligt opslag. Private ringe og deres sider gemmes i et privat space, som kun de personer, der er inviteret til ringen, kan læse, sammen med webring.spaces egen konto, der kun læser dem for at sende besøgende videre til næste side. webring.space har ingen egen database. Du kan se dine poster på {link}.",
+    "s1Body": "Alt, hvad du opretter på webring.space, dine ringe, de sider, du tilføjer, og de sider, du godkender eller fjerner, gemmes på din egen ATproto-konto. Offentlige ringe og ringe, der ikke er på listen, er offentlige poster, som alle kan læse, ligesom et offentligt opslag. Private ringe og deres sider gemmes i et privat space, som kun de personer, der er inviteret til ringen, kan læse, sammen med webring.spaces egen konto, der kun læser dem for at sende besøgende videre til næste side. webring.space har ingen egen database. Den gemmer kun en kopi af de offentlige lister over sider, og om hver side har ringens links. Du kan se dine poster på {link}.",
     "s1Icons": "Et ringbillede beskæres og tegnes igen i din browser, så placering, kameraoplysninger og andre skjulte data fjernes, før det uploades. Det gemmes på din konto som en offentlig fil. webring.space viser det gennem sin egen server, så besøgende aldrig henter det fra din PDS.",
     "s2Title": "Godkendelse",
     "s2Body": "Login bruger ATproto OAuth. Tokens håndteres og gemmes i din browser. webring.space ser aldrig din adgangskode, fordi du logger direkte ind hos din Personal Data Server.",
@@ -437,7 +438,7 @@
     "title": "For udviklere",
     "intro": "Ringe og sider er offentlige ATproto-poster, og webring.space læser dem gennem nogle få små endpoints, som du også kan bruge.",
     "linksTitle": "Ringlinks",
-    "linksBody": "Hver offentlig ring har tre links. {owner} er handle eller DID for den person, der lavede ringen, og {ring} er den sidste del af ringens adresse på webring.space.",
+    "linksBody": "Hver offentlig ring har tre links. {owner} er handle eller DID for den person, der lavede ringen, og {ring} er den sidste del af ringens adresse på webring.space. Ringens links springer sider over, som ikke har dem.",
     "next": "Går til siden efter din.",
     "prev": "Går til siden før din.",
     "random": "Går til en tilfældig anden side i ringen.",

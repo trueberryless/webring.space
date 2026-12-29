@@ -47,6 +47,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/pixelify-sans": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
+    "@netlify/blobs": "^10.7.13",
     "@nuxt/ui": "^4.11.1",
     "@vite-pwa/nuxt": "^1.1.1",
     "@vueuse/core": "^15.0.0",

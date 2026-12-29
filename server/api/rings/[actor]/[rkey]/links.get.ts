@@ -1,9 +1,14 @@
 import { HTTPError, defineEventHandler } from 'nitro/h3'
-import { actorParam, appview, cacheFor, rkeyParam, siteQuery, wantsFresh } from '../../../../utils/appview'
+import { actorParam, appview, cacheFor, rkeyParam, rotation, siteQuery, wantsFresh } from '../../../../utils/appview'
 
 export default defineEventHandler(async (event) => {
-  const status = await appview.links(actorParam(event), rkeyParam(event), siteQuery(event), wantsFresh(event))
+  const actor = actorParam(event)
+  const rkey = rkeyParam(event)
+  const site = siteQuery(event)
+  const fresh = wantsFresh(event)
+  const status = await appview.links(actor, rkey, site, fresh)
   if (!status) throw new HTTPError({ status: 404, message: 'This site is not in this webring.' })
+  event.waitUntil(rotation.record(actor, rkey, site, status, fresh))
   cacheFor(event, 300)
   return { status }
 })

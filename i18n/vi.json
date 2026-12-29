@@ -162,11 +162,12 @@
     "leave": "Rời vòng",
     "leaveConfirm": "Đưa trang của bạn ra khỏi vòng này?",
     "left": "Trang của bạn đã rời vòng",
-    "twoSteps": "Tham gia gồm hai bước. Thêm trang của bạn tại đây, rồi đặt các liên kết của vòng lên trang. Không có liên kết, khách đến trang của bạn không thể sang trang tiếp theo."
+    "twoSteps": "Tham gia gồm hai bước. Thêm trang của bạn tại đây, rồi đặt các liên kết của vòng lên trang. Vòng sẽ bỏ qua trang của bạn cho đến khi trang có các liên kết."
   },
   "members": {
     "title": "Trang",
     "empty": "Vòng này chưa có trang nào.",
+    "skipped": "Các liên kết của vòng bỏ qua những trang không có chúng.",
     "pending": "{count} trang đang chờ duyệt",
     "accept": "Chấp nhận",
     "decline": "Từ chối",
@@ -195,7 +196,7 @@
     "missing": "Chưa có liên kết của vòng",
     "unreachable": "Không thể kiểm tra trang",
     "check": "Kiểm tra trang của tôi",
-    "missingBody": "Chúng tôi đã mở địa chỉ trang của bạn và không thấy liên kết nào của vòng này. Nếu bạn vừa thêm, hãy đợi trang cập nhật rồi kiểm tra lại. Không thể tìm thấy các liên kết chỉ hiện ra sau khi chạy script."
+    "missingBody": "Chúng tôi đã mở địa chỉ trang của bạn và không thấy liên kết nào của vòng này. Nếu bạn vừa thêm, hãy đợi trang cập nhật rồi kiểm tra lại. Không thể tìm thấy các liên kết chỉ hiện ra sau khi chạy script. Vòng sẽ bỏ qua trang của bạn cho đến khi trang có các liên kết."
   },
   "profile": {
     "mine": "Webring của tôi",
@@ -353,7 +354,7 @@
     "title": "Chính sách quyền riêng tư",
     "updated": "Cập nhật lần cuối: tháng 12 năm 2026",
     "s1Title": "Dữ liệu của bạn nằm ở đâu",
-    "s1Body": "Mọi thứ bạn tạo trên webring.space, gồm các vòng của bạn, những trang bạn thêm và những trang bạn chấp nhận hoặc gỡ, đều được lưu trong tài khoản ATproto của chính bạn. Vòng công khai và vòng không có trong danh sách là bản ghi công khai mà ai cũng đọc được, giống như một bài đăng công khai. Vòng riêng tư và các trang trong đó được lưu trong không gian riêng tư mà chỉ những người được mời vào vòng mới đọc được, cùng với tài khoản của chính webring.space, vốn chỉ đọc để đưa khách sang trang tiếp theo. webring.space không có cơ sở dữ liệu riêng. Bạn có thể xem bản ghi của mình trên {link}.",
+    "s1Body": "Mọi thứ bạn tạo trên webring.space, gồm các vòng của bạn, những trang bạn thêm và những trang bạn chấp nhận hoặc gỡ, đều được lưu trong tài khoản ATproto của chính bạn. Vòng công khai và vòng không có trong danh sách là bản ghi công khai mà ai cũng đọc được, giống như một bài đăng công khai. Vòng riêng tư và các trang trong đó được lưu trong không gian riêng tư mà chỉ những người được mời vào vòng mới đọc được, cùng với tài khoản của chính webring.space, vốn chỉ đọc để đưa khách sang trang tiếp theo. webring.space không có cơ sở dữ liệu riêng. Nó chỉ lưu bản sao của danh sách trang công khai và việc mỗi trang có liên kết của vòng hay không. Bạn có thể xem bản ghi của mình trên {link}.",
     "s1Icons": "Ảnh của vòng được cắt và vẽ lại ngay trong trình duyệt của bạn, nhờ đó vị trí, thông tin máy ảnh và các dữ liệu ẩn khác bị xóa trước khi tải lên. Ảnh được lưu trong tài khoản của bạn dưới dạng tệp công khai. webring.space hiển thị ảnh qua máy chủ riêng của mình, nên khách truy cập không bao giờ tải ảnh từ PDS của bạn.",
     "s2Title": "Xác thực",
     "s2Body": "Đăng nhập dùng ATproto OAuth. Token được xử lý và lưu trong trình duyệt của bạn. webring.space không bao giờ thấy mật khẩu của bạn vì bạn đăng nhập trực tiếp với Personal Data Server của mình.",
@@ -437,7 +438,7 @@
     "title": "Dành cho nhà phát triển",
     "intro": "Vòng và trang là bản ghi ATproto công khai, và webring.space đọc chúng qua vài endpoint nhỏ mà bạn cũng có thể dùng.",
     "linksTitle": "Liên kết của vòng",
-    "linksBody": "Mỗi vòng công khai có ba liên kết. {owner} là handle hoặc DID của người tạo vòng, còn {ring} là phần cuối địa chỉ của vòng trên webring.space.",
+    "linksBody": "Mỗi vòng công khai có ba liên kết. {owner} là handle hoặc DID của người tạo vòng, còn {ring} là phần cuối địa chỉ của vòng trên webring.space. Các liên kết của vòng bỏ qua những trang không có chúng.",
     "next": "Đi tới trang sau trang của bạn.",
     "prev": "Đi tới trang trước trang của bạn.",
     "random": "Đi tới một trang ngẫu nhiên khác trong vòng.",

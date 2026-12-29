@@ -1,5 +1,6 @@
 import type { Emblem, IconRef } from './icon'
 import { normalizeEmblem, normalizeIcon } from './icon'
+import type { LinkStatus } from './links'
 
 type JoinPolicy = 'open' | 'approval' | 'invite' | 'group'
 
@@ -58,6 +59,7 @@ export interface Member {
   title: string
   description?: string
   joinedAt: string
+  links?: LinkStatus
 }
 
 export interface RingView {
@@ -269,7 +271,7 @@ export function siteKey(url: string): string {
   }
 }
 
-export function findMember(members: readonly Member[], from: string | undefined): number {
+export function findMember(members: readonly { url: string }[], from: string | undefined): number {
   if (!from) return -1
   const key = siteKey(from)
   const exact = members.findIndex((m) => siteKey(m.url) === key)

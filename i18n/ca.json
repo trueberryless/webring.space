@@ -162,11 +162,12 @@
     "leave": "Surt del ring",
     "leaveConfirm": "Vols treure la teva web d'aquest ring?",
     "left": "La teva web ha sortit del ring",
-    "twoSteps": "Unir-s'hi té dos passos. Afegeix el teu web aquí i després posa-hi els enllaços de l'anell. Sense els enllaços, qui arriba al teu web no pot passar al següent."
+    "twoSteps": "Unir-s'hi té dos passos. Afegeix el teu web aquí i després posa-hi els enllaços de l'anell. L'anell se salta el teu web fins que hi hagi els enllaços."
   },
   "members": {
     "title": "Webs",
     "empty": "Encara no hi ha cap web en aquest ring.",
+    "skipped": "Els enllaços de l'anell se salten els webs que no els tenen.",
     "pending": "{count} web pendent d'aprovació | {count} de webs pendents d'aprovació | {count} webs pendents d'aprovació",
     "accept": "Accepta",
     "decline": "Rebutja",
@@ -195,7 +196,7 @@
     "missing": "Encara no hi ha enllaços",
     "unreachable": "No s'ha pogut comprovar el web",
     "check": "Comprova el meu web",
-    "missingBody": "Hem obert l'adreça del teu web i no hi hem trobat cap enllaç d'aquest anell. Si els acabes d'afegir, espera que el web s'actualitzi i torna-ho a comprovar. Els enllaços que només apareixen quan s'executa un script no es poden trobar."
+    "missingBody": "Hem obert l'adreça del teu web i no hi hem trobat cap enllaç d'aquest anell. Si els acabes d'afegir, espera que el web s'actualitzi i torna-ho a comprovar. Els enllaços que només apareixen quan s'executa un script no es poden trobar. L'anell se salta el teu web fins que hi hagi els enllaços."
   },
   "profile": {
     "mine": "Els meus webrings",
@@ -353,7 +354,7 @@
     "title": "Política de privadesa",
     "updated": "Darrera actualització: desembre de 2026",
     "s1Title": "On viuen les teves dades",
-    "s1Body": "Tot el que crees a webring.space, els teus rings, les webs que afegeixes i les que acceptes o treus, es desa al teu propi compte ATproto. Els rings públics i no llistats són registres públics que tothom pot llegir, igual que una publicació pública. Els rings privats i les seves webs es desen en un espai privat que només poden llegir les persones convidades al ring, juntament amb el compte de webring.space, que només els llegeix per enviar els visitants a la web següent. webring.space no té cap base de dades pròpia. Pots veure els teus registres a {link}.",
+    "s1Body": "Tot el que crees a webring.space, els teus rings, les webs que afegeixes i les que acceptes o treus, es desa al teu propi compte ATproto. Els rings públics i no llistats són registres públics que tothom pot llegir, igual que una publicació pública. Els rings privats i les seves webs es desen en un espai privat que només poden llegir les persones convidades al ring, juntament amb el compte de webring.space, que només els llegeix per enviar els visitants a la web següent. webring.space no té cap base de dades pròpia. Només desa una còpia de les llistes públiques de webs i si cada web té els enllaços de l'anell. Pots veure els teus registres a {link}.",
     "s1Icons": "La imatge d'un ring es retalla i es torna a dibuixar al teu navegador, cosa que elimina la ubicació, les dades de la càmera i altres dades ocultes abans de pujar-la. Es desa al teu compte com a fitxer públic. webring.space la mostra a través del seu propi servidor, així els visitants mai no la carreguen des del teu PDS.",
     "s2Title": "Autenticació",
     "s2Body": "L'inici de sessió fa servir ATproto OAuth. Els tokens es gestionen i es desen al teu navegador. webring.space no veu mai la teva contrasenya, perquè inicies la sessió directament amb el teu Personal Data Server.",
@@ -437,7 +438,7 @@
     "title": "Per a desenvolupadors",
     "intro": "Els rings i les webs són registres ATproto públics, i webring.space els llegeix mitjançant uns quants endpoints petits que tu també pots fer servir.",
     "linksTitle": "Enllaços del ring",
-    "linksBody": "Cada ring públic té tres enllaços. {owner} és el handle o el DID de qui ha creat el ring, i {ring} és l'última part de l'adreça del ring a webring.space.",
+    "linksBody": "Cada ring públic té tres enllaços. {owner} és el handle o el DID de qui ha creat el ring, i {ring} és l'última part de l'adreça del ring a webring.space. Els enllaços de l'anell se salten els webs que no els tenen.",
     "next": "Porta a la web de després de la teva.",
     "prev": "Porta a la web d'abans de la teva.",
     "random": "Porta a una altra web del ring triada a l'atzar.",

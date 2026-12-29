@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasRingLinks } from '~~/shared/webring/links'
+import { hasRingLinks, webringPages } from '~~/shared/webring/links'
 
 const OWNERS = ['did:plc:owner', 'owner.test']
 const has = (html: string) => hasRingLinks(html, OWNERS, 'r1')
@@ -27,5 +27,26 @@ describe('hasRingLinks', () => {
     expect(has('<a href="https://webring.space/go/did:plc:other/r1/next">')).toBe(false)
     expect(has('<a href="https://webring.space/ring/owner.test/r1">')).toBe(false)
     expect(has('next')).toBe(false)
+  })
+})
+
+describe('webringPages', () => {
+  const pages = (html: string) => webringPages(html, 'https://a.test/')
+
+  it('finds pages of the same site that mention webrings', () => {
+    expect(
+      pages('<a class="x" href="/webring#top">Links</a> <a href=\'https://www.a.test/friends\'>My webrings</a>'),
+    ).toEqual(['https://a.test/webring', 'https://www.a.test/friends'])
+  })
+
+  it('ignores other sites, other pages and the page itself', () => {
+    const html =
+      '<a href="https://b.test/webring">x</a><a href="/about">About</a><a href="#webring">x</a><a href="//">y</a>'
+    expect(pages(html)).toEqual([])
+  })
+
+  it('stops after three pages', () => {
+    const html = Array.from({ length: 5 }, (_, i) => `<a href="/webring/${i}">x</a>`).join('')
+    expect(pages(html)).toHaveLength(3)
   })
 })

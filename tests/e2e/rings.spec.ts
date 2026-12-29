@@ -47,6 +47,9 @@ test('opens a ring with its sites in the order they joined', async ({ page }) =>
   const sites = page.getByRole('region', { name: 'Sites' }).getByRole('listitem')
   await expect(sites).toHaveCount(2)
   await expect(sites.first()).toContainText('Alice’s garden')
+  await expect(sites.first()).not.toContainText('No ring links yet')
+  await expect(sites.last()).toContainText('No ring links yet')
+  await expect(page.getByText("The ring links skip sites that don't have them.")).toBeVisible()
   await expect(page.getByRole('link', { name: 'Sign in to join' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Visit a random site' })).toHaveAttribute(
     'href',

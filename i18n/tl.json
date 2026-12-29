@@ -162,11 +162,12 @@
     "leave": "Umalis sa ring",
     "leaveConfirm": "Alisin ang site mo sa ring na ito?",
     "left": "Umalis na sa ring ang site mo",
-    "twoSteps": "Dalawang hakbang ang pagsali. Idagdag dito ang site mo, tapos ilagay sa site mo ang mga link ng ring. Kung walang link, hindi makakalipat sa susunod ang mga bisita ng site mo."
+    "twoSteps": "Dalawang hakbang ang pagsali. Idagdag dito ang site mo, tapos ilagay sa site mo ang mga link ng ring. Nilalaktawan ng ring ang site mo hanggang nandoon na ang mga link."
   },
   "members": {
     "title": "Mga site",
     "empty": "Wala pang site sa ring na ito.",
+    "skipped": "Nilalaktawan ng mga link ng ring ang mga site na wala ng mga ito.",
     "pending": "{count} site ang naghihintay ng pag-apruba | {count} na site ang naghihintay ng pag-apruba",
     "accept": "Tanggapin",
     "decline": "Tanggihan",
@@ -195,7 +196,7 @@
     "missing": "Wala pang link ng ring",
     "unreachable": "Hindi masuri ang site",
     "check": "Suriin ang site ko",
-    "missingBody": "Binuksan namin ang address ng site mo at wala kaming nakitang link ng ring na ito. Kung kadaragdag mo lang, hintaying ma-update ang site mo at suriin ulit. Hindi makikita ang mga link na lumalabas lang pagkatapos tumakbo ang isang script."
+    "missingBody": "Binuksan namin ang address ng site mo at wala kaming nakitang link ng ring na ito. Kung kadaragdag mo lang, hintaying ma-update ang site mo at suriin ulit. Hindi makikita ang mga link na lumalabas lang pagkatapos tumakbo ang isang script. Nilalaktawan ng ring ang site mo hanggang nandoon na ang mga link."
   },
   "profile": {
     "mine": "Mga webring ko",
@@ -353,7 +354,7 @@
     "title": "Patakaran sa Privacy",
     "updated": "Huling na-update noong Disyembre 2026",
     "s1Title": "Kung nasaan ang data mo",
-    "s1Body": "Lahat ng ginagawa mo sa webring.space, ang mga ring mo, ang mga site na idinadagdag mo at ang mga site na tinatanggap o inaalis mo, ay naka-save sa sarili mong ATproto account. Ang mga pampubliko at hindi nakalistang ring ay mga pampublikong record na mababasa ng kahit sino, katulad ng isang pampublikong post. Ang mga pribadong ring at ang mga site sa mga ito ay naka-save sa isang pribadong space na mababasa lang ng mga inimbita sa ring, kasama ang sariling account ng webring.space, na nagbabasa lang nito para ipadala ang mga bisita sa susunod na site. Walang sariling database ang webring.space. Makikita mo ang mga record mo sa {link}.",
+    "s1Body": "Lahat ng ginagawa mo sa webring.space, ang mga ring mo, ang mga site na idinadagdag mo at ang mga site na tinatanggap o inaalis mo, ay naka-save sa sarili mong ATproto account. Ang mga pampubliko at hindi nakalistang ring ay mga pampublikong record na mababasa ng kahit sino, katulad ng isang pampublikong post. Ang mga pribadong ring at ang mga site sa mga ito ay naka-save sa isang pribadong space na mababasa lang ng mga inimbita sa ring, kasama ang sariling account ng webring.space, na nagbabasa lang nito para ipadala ang mga bisita sa susunod na site. Walang sariling database ang webring.space. Kopya lang ng mga pampublikong listahan ng site ang sine-save nito, at kung may mga link ng ring ang bawat site. Makikita mo ang mga record mo sa {link}.",
     "s1Icons": "Kino-crop at muling iginuguhit sa browser mo ang larawan ng ring, kaya natatanggal ang lokasyon, detalye ng camera at iba pang nakatagong data bago ito i-upload. Naka-save ito sa account mo bilang pampublikong file. Ipinapakita ito ng webring.space sa sarili nitong server, kaya hindi ito kailanman nilo-load ng mga bisita mula sa PDS mo.",
     "s2Title": "Pag-sign in",
     "s2Body": "Gumagamit ng ATproto OAuth ang pag-sign in. Hinahawakan at iniimbak ang mga token sa browser mo. Hindi kailanman nakikita ng webring.space ang password mo dahil direkta kang nagsa-sign in sa Personal Data Server mo.",
@@ -437,7 +438,7 @@
     "title": "Para sa mga developer",
     "intro": "Ang mga ring at site ay mga pampublikong ATproto record, at binabasa ito ng webring.space sa pamamagitan ng ilang maliliit na endpoint na puwede mo ring gamitin.",
     "linksTitle": "Mga link ng ring",
-    "linksBody": "May tatlong link ang bawat pampublikong ring. Ang {owner} ay ang handle o DID ng taong gumawa ng ring, at ang {ring} ay ang huling bahagi ng address ng ring sa webring.space.",
+    "linksBody": "May tatlong link ang bawat pampublikong ring. Ang {owner} ay ang handle o DID ng taong gumawa ng ring, at ang {ring} ay ang huling bahagi ng address ng ring sa webring.space. Nilalaktawan ng mga link ng ring ang mga site na wala ng mga ito.",
     "next": "Pupunta sa site pagkatapos ng sa iyo.",
     "prev": "Pupunta sa site bago ang sa iyo.",
     "random": "Pupunta sa ibang random na site sa ring.",

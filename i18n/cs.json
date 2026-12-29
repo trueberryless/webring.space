@@ -162,11 +162,12 @@
     "leave": "Opustit ring",
     "leaveConfirm": "Vyjmout tvůj web z tohoto ringu?",
     "left": "Tvůj web opustil ring",
-    "twoSteps": "Připojení má dva kroky. Přidej svůj web sem a pak na něj dej odkazy kruhu. Bez odkazů se návštěvníci tvého webu nedostanou na další."
+    "twoSteps": "Připojení má dva kroky. Přidej svůj web sem a pak na něj dej odkazy kruhu. Kruh tvůj web přeskakuje, dokud na něm odkazy nejsou."
   },
   "members": {
     "title": "Weby",
     "empty": "V tomto ringu zatím nejsou žádné weby.",
+    "skipped": "Odkazy kruhu přeskakují weby, které je nemají.",
     "pending": "{count} web čeká na schválení | {count} weby čekají na schválení | {count} webu čeká na schválení | {count} webů čeká na schválení",
     "accept": "Přijmout",
     "decline": "Odmítnout",
@@ -195,7 +196,7 @@
     "missing": "Zatím žádné odkazy kruhu",
     "unreachable": "Web se nepodařilo zkontrolovat",
     "check": "Zkontrolovat můj web",
-    "missingBody": "Otevřeli jsme adresu tvého webu a nenašli žádné odkazy tohoto kruhu. Pokud jsi je právě přidal, počkej, až se web aktualizuje, a zkontroluj to znovu. Odkazy, které se objeví až po spuštění skriptu, najít nejde."
+    "missingBody": "Otevřeli jsme adresu tvého webu a nenašli žádné odkazy tohoto kruhu. Pokud jsi je právě přidal, počkej, až se web aktualizuje, a zkontroluj to znovu. Odkazy, které se objeví až po spuštění skriptu, najít nejde. Kruh tvůj web přeskakuje, dokud na něm odkazy nejsou."
   },
   "profile": {
     "mine": "Moje webringy",
@@ -353,7 +354,7 @@
     "title": "Zásadami ochrany soukromí",
     "updated": "Naposledy aktualizováno v prosinci 2026",
     "s1Title": "Kde žijí vaše data",
-    "s1Body": "Všechno, co na webring.space vytvoříš, tedy tvoje ringy, weby, které přidáš, i weby, které přijmeš nebo odebereš, se ukládá do tvého vlastního účtu ATproto. Veřejné a neuvedené ringy jsou veřejné záznamy, které si může přečíst kdokoli, stejně jako veřejný příspěvek. Soukromé ringy a jejich weby se ukládají do soukromého prostoru, který můžou číst jen lidé pozvaní do ringu, spolu s vlastním účtem webring.space, který je čte jen proto, aby posílal návštěvníky na další web. webring.space nemá vlastní databázi. Své záznamy si můžeš prohlédnout na {link}.",
+    "s1Body": "Všechno, co na webring.space vytvoříš, tedy tvoje ringy, weby, které přidáš, i weby, které přijmeš nebo odebereš, se ukládá do tvého vlastního účtu ATproto. Veřejné a neuvedené ringy jsou veřejné záznamy, které si může přečíst kdokoli, stejně jako veřejný příspěvek. Soukromé ringy a jejich weby se ukládají do soukromého prostoru, který můžou číst jen lidé pozvaní do ringu, spolu s vlastním účtem webring.space, který je čte jen proto, aby posílal návštěvníky na další web. webring.space nemá vlastní databázi. Ukládá jen kopii veřejných seznamů webů a to, jestli má každý web odkazy kruhu. Své záznamy si můžeš prohlédnout na {link}.",
     "s1Icons": "Obrázek ringu se ořízne a znovu vykreslí v tvém prohlížeči, čímž se před nahráním odstraní poloha, údaje o fotoaparátu a další skrytá data. Uloží se do tvého účtu jako veřejný soubor. webring.space ho zobrazuje přes vlastní server, takže ho návštěvníci nikdy nenačítají z tvého PDS.",
     "s2Title": "Ověřování",
     "s2Body": "Přihlášení používá ATproto OAuth. Tokeny se zpracovávají a ukládají v tvém prohlížeči. webring.space nikdy nevidí tvoje heslo, protože se přihlašuješ přímo u svého Personal Data Serveru.",
@@ -437,7 +438,7 @@
     "title": "Pro vývojáře",
     "intro": "Ringy a weby jsou veřejné záznamy ATproto a webring.space je čte přes pár malých endpointů, které můžeš používat i ty.",
     "linksTitle": "Odkazy ringu",
-    "linksBody": "Každý veřejný ring má tři odkazy. {owner} je handle nebo DID člověka, který ring vytvořil, a {ring} je poslední část adresy ringu na webring.space.",
+    "linksBody": "Každý veřejný ring má tři odkazy. {owner} je handle nebo DID člověka, který ring vytvořil, a {ring} je poslední část adresy ringu na webring.space. Odkazy kruhu přeskakují weby, které je nemají.",
     "next": "Vede na web za tvým.",
     "prev": "Vede na web před tvým.",
     "random": "Vede na jiný náhodný web v ringu.",

@@ -162,11 +162,12 @@
     "leave": "Lascia il ring",
     "leaveConfirm": "Togliere il tuo sito da questo ring?",
     "left": "Il tuo sito ha lasciato il ring",
-    "twoSteps": "Per unirsi servono due passaggi. Aggiungi qui il tuo sito, poi inserisci i link dell'anello. Senza i link, chi arriva sul tuo sito non può passare al successivo."
+    "twoSteps": "Per unirsi servono due passaggi. Aggiungi qui il tuo sito, poi inserisci i link dell'anello. L'anello salta il tuo sito finché non ci sono i link."
   },
   "members": {
     "title": "Siti",
     "empty": "Ancora nessun sito in questo ring.",
+    "skipped": "I link dell'anello saltano i siti che non li hanno.",
     "pending": "{count} sito in attesa di approvazione | {count} di siti in attesa di approvazione | {count} siti in attesa di approvazione",
     "accept": "Accetta",
     "decline": "Rifiuta",
@@ -195,7 +196,7 @@
     "missing": "Ancora nessun link dell'anello",
     "unreachable": "Impossibile controllare il sito",
     "check": "Controlla il mio sito",
-    "missingBody": "Abbiamo aperto l'indirizzo del tuo sito e non abbiamo trovato link di questo anello. Se li hai appena aggiunti, aspetta che il sito si aggiorni e controlla di nuovo. I link che compaiono solo dopo l'esecuzione di uno script non possono essere trovati."
+    "missingBody": "Abbiamo aperto l'indirizzo del tuo sito e non abbiamo trovato link di questo anello. Se li hai appena aggiunti, aspetta che il sito si aggiorni e controlla di nuovo. I link che compaiono solo dopo l'esecuzione di uno script non possono essere trovati. L'anello salta il tuo sito finché non ci sono i link."
   },
   "profile": {
     "mine": "I miei webring",
@@ -353,7 +354,7 @@
     "title": "Informativa sulla privacy",
     "updated": "Ultimo aggiornamento: dicembre 2026",
     "s1Title": "Dove vivono i tuoi dati",
-    "s1Body": "Tutto ciò che crei su webring.space, i tuoi ring, i siti che aggiungi e quelli che accetti o rimuovi, viene salvato nel tuo account ATproto. I ring pubblici e non in elenco sono record pubblici che chiunque può leggere, proprio come un post pubblico. I ring privati e i loro siti sono salvati in uno spazio privato che possono leggere solo le persone invitate al ring, insieme all'account di webring.space, che li legge solo per mandare i visitatori al sito successivo. webring.space non ha un proprio database. Puoi vedere i tuoi record su {link}.",
+    "s1Body": "Tutto ciò che crei su webring.space, i tuoi ring, i siti che aggiungi e quelli che accetti o rimuovi, viene salvato nel tuo account ATproto. I ring pubblici e non in elenco sono record pubblici che chiunque può leggere, proprio come un post pubblico. I ring privati e i loro siti sono salvati in uno spazio privato che possono leggere solo le persone invitate al ring, insieme all'account di webring.space, che li legge solo per mandare i visitatori al sito successivo. webring.space non ha un proprio database. Salva solo una copia degli elenchi pubblici dei siti e se ogni sito ha i link dell'anello. Puoi vedere i tuoi record su {link}.",
     "s1Icons": "L'immagine di un ring viene ritagliata e ridisegnata nel tuo browser, rimuovendo posizione, dati della fotocamera e altri dati nascosti prima del caricamento. Viene salvata nel tuo account come file pubblico. webring.space la mostra tramite il proprio server, così i visitatori non la caricano mai dal tuo PDS.",
     "s2Title": "Autenticazione",
     "s2Body": "L'accesso usa ATproto OAuth. I token vengono gestiti e salvati nel tuo browser. webring.space non vede mai la tua password, perché accedi direttamente con il tuo Personal Data Server.",
@@ -437,7 +438,7 @@
     "title": "Per sviluppatori",
     "intro": "Ring e siti sono record ATproto pubblici, e webring.space li legge tramite alcuni piccoli endpoint che puoi usare anche tu.",
     "linksTitle": "Link del ring",
-    "linksBody": "Ogni ring pubblico ha tre link. {owner} è l'handle o il DID di chi ha creato il ring, e {ring} è l'ultima parte dell'indirizzo del ring su webring.space.",
+    "linksBody": "Ogni ring pubblico ha tre link. {owner} è l'handle o il DID di chi ha creato il ring, e {ring} è l'ultima parte dell'indirizzo del ring su webring.space. I link dell'anello saltano i siti che non li hanno.",
     "next": "Porta al sito dopo il tuo.",
     "prev": "Porta al sito prima del tuo.",
     "random": "Porta a un altro sito del ring scelto a caso.",
