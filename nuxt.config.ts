@@ -58,7 +58,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         {
           name: 'description',
-          content: 'Create and join webrings with your atmosphere account.',
+          content: 'A webring links small websites in a circle. Start one, or add your own site.',
         },
         { name: 'theme-color', content: '#000000' },
         { name: 'mobile-web-app-capable', content: 'yes' },
@@ -70,7 +70,7 @@ export default defineNuxtConfig({
         { property: 'og:title', content: 'webring.space' },
         {
           property: 'og:description',
-          content: 'Create and join webrings with your atmosphere account.',
+          content: 'A webring links small websites in a circle. Start one, or add your own site.',
         },
         { property: 'og:image', content: 'https://webring.space/og.png' },
         { property: 'og:image:width', content: '1200' },
@@ -94,7 +94,7 @@ export default defineNuxtConfig({
       id: '/',
       name: 'webring.space',
       short_name: 'webring.space',
-      description: 'Create and join webrings with your atmosphere account.',
+      description: 'A webring links small websites in a circle. Start one, or add your own site.',
       theme_color: '#000000',
       background_color: '#000000',
       display: 'standalone',

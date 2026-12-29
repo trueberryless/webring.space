@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Tuklasin",
-    "headline": "Mga webring para sa lahat ng may atmosphere account",
-    "intro": "Magsimula ng bilog ng mga personal na website, o idagdag ang sa iyo sa isa.",
+    "headline": "Lumipat mula sa isang maliit na website papunta sa susunod",
+    "intro": "Ang webring ay isang bilog ng mga website. Bawat isa ay may link sa site bago nito at sa site pagkatapos nito, kaya puwede mong pindutin nang paulit-ulit ang “Susunod” hanggang makabalik ka sa pinagsimulan mo.",
     "create": "Gumawa ng webring",
     "allRings": "Mga bagong webring",
     "search": "Maghanap ng webring",
@@ -86,7 +86,12 @@
     "error": "Hindi ma-load ang mga webring.",
     "kicker": "Player 1, pindutin ang start",
     "hudRings": "Ring",
-    "hudSites": "Site"
+    "hudSites": "Site",
+    "tryTitle": "Subukan: pindutin ang “Susunod”",
+    "joinTitle": "Idagdag ang sarili mong site",
+    "step1": "Humanap ng webring na bagay sa site mo, o magsimula ng bago.",
+    "step2": "Idagdag ang site mo at kopyahin ang mga link ng ring.",
+    "step3": "Ilagay ang mga link sa site mo para makalipat ang mga bisita sa susunod."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Bigyan ng pangalan ang site mo.",
     "siteDescription": "Maikling paglalarawan",
     "submit": "Idagdag ang site ko",
-    "joined": "Nasa ring na ang site mo",
+    "joined": "Naidagdag na. Ilagay na ngayon ang mga link sa site mo",
     "requested": "Naipadala na ang hiling mo sa may-ari ng ring",
     "yourSite": "Ang site mo",
     "listed": "Nakalista",
@@ -156,7 +161,8 @@
     "edit": "I-edit ang site",
     "leave": "Umalis sa ring",
     "leaveConfirm": "Alisin ang site mo sa ring na ito?",
-    "left": "Umalis na sa ring ang site mo"
+    "left": "Umalis na sa ring ang site mo",
+    "twoSteps": "Dalawang hakbang ang pagsali. Idagdag dito ang site mo, tapos ilagay sa site mo ang mga link ng ring. Kung walang link, hindi makakalipat sa susunod ang mga bisita ng site mo."
   },
   "members": {
     "title": "Mga site",
@@ -183,7 +189,13 @@
     "copy": "Kopyahin ang code",
     "copied": "Nakopya",
     "hint": "I-style ang mga link ayon sa gusto mo. Sinasabi ng address sa bawat link sa webring.space kung aling site ka naroroon. Ipinapaliwanag ng {link} ang bawat opsyon.",
-    "docs": "docs para sa mga developer"
+    "docs": "docs para sa mga developer",
+    "title": "Huling hakbang: ilagay ang mga link sa site mo",
+    "found": "Nakita ang mga link ng ring",
+    "missing": "Wala pang link ng ring",
+    "unreachable": "Hindi masuri ang site",
+    "check": "Suriin ang site ko",
+    "missingBody": "Binuksan namin ang address ng site mo at wala kaming nakitang link ng ring na ito. Kung kadaragdag mo lang, hintaying ma-update ang site mo at suriin ulit. Hindi makikita ang mga link na lumalabas lang pagkatapos tumakbo ang isang script."
   },
   "profile": {
     "mine": "Mga webring ko",

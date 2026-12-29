@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Explorer",
-    "headline": "Des webrings pour toutes les personnes ayant un compte atmosphere",
-    "intro": "Lance un cercle de sites personnels, ou ajoute le tien à l'un d'eux.",
+    "headline": "Passez d’un petit site au suivant",
+    "intro": "Un webring est un cercle de sites web. Chacun renvoie vers le site précédent et le site suivant : cliquez sur « Suivant » jusqu’à revenir à votre point de départ.",
     "create": "Créer un webring",
     "allRings": "Webrings récents",
     "search": "Rechercher des webrings",
@@ -86,7 +86,12 @@
     "error": "Impossible de charger les webrings.",
     "kicker": "Joueur 1, appuie sur Start",
     "hudRings": "Rings",
-    "hudSites": "Sites"
+    "hudSites": "Sites",
+    "tryTitle": "Essayez : cliquez sur « Suivant »",
+    "joinTitle": "Ajoutez votre propre site",
+    "step1": "Trouvez un webring qui correspond à votre site, ou créez-en un.",
+    "step2": "Ajoutez-y votre site et copiez les liens de l’anneau.",
+    "step3": "Collez les liens dans votre site pour que les visiteurs puissent passer au suivant."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Donne un nom à ton site.",
     "siteDescription": "Courte description",
     "submit": "Ajouter mon site",
-    "joined": "Ton site fait partie du ring",
+    "joined": "Ajouté. Placez maintenant les liens sur votre site",
     "requested": "Ta demande a été envoyée à la personne qui gère le ring",
     "yourSite": "Ton site",
     "listed": "Affiché",
@@ -156,7 +161,8 @@
     "edit": "Modifier le site",
     "leave": "Quitter le ring",
     "leaveConfirm": "Retirer ton site de ce ring ?",
-    "left": "Ton site a quitté le ring"
+    "left": "Ton site a quitté le ring",
+    "twoSteps": "Rejoindre un anneau se fait en deux étapes. Ajoutez votre site ici, puis placez-y les liens de l’anneau. Sans ces liens, les visiteurs de votre site ne peuvent pas passer au suivant."
   },
   "members": {
     "title": "Sites",
@@ -183,7 +189,13 @@
     "copy": "Copier le code",
     "copied": "Copié",
     "hint": "Stylise les liens comme tu veux. L'adresse dans chaque lien indique à webring.space sur quel site tu te trouves. La {link} explique chaque option.",
-    "docs": "documentation pour développeurs"
+    "docs": "documentation pour développeurs",
+    "title": "Dernière étape : placez les liens sur votre site",
+    "found": "Liens de l’anneau trouvés",
+    "missing": "Pas encore de liens de l’anneau",
+    "unreachable": "Impossible de vérifier le site",
+    "check": "Vérifier mon site",
+    "missingBody": "Nous avons ouvert l’adresse de votre site sans y trouver de lien de cet anneau. Si vous venez de les ajouter, attendez que votre site soit à jour et vérifiez à nouveau. Les liens qui n’apparaissent qu’après l’exécution d’un script ne peuvent pas être trouvés."
   },
   "profile": {
     "mine": "Mes webrings",

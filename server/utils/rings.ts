@@ -10,6 +10,8 @@ import {
   ringUri,
   rkeyOf,
 } from '../../shared/webring/ring'
+import type { LinkStatus } from '../../shared/webring/links'
+import { hasRingLinks } from '../../shared/webring/links'
 import { createCache } from './cache'
 import type { Hidden } from './hidden'
 import { parseHidden } from './hidden'
@@ -23,6 +25,7 @@ const SITE_SOURCE = `${SITE}:ring.uri`
 const DIRECTORY_SOURCE = `${RING}:directory`
 const RING_TTL_MS = 60 * 1000
 const SUMMARY_TTL_MS = 5 * 60 * 1000
+const LINKS_TTL_MS = 5 * 60 * 1000
 const CONCURRENCY = 8
 
 async function mapLimit<T, R>(items: readonly T[], fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -58,6 +61,7 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
   const identities = createCache<Identity | null>(RING_TTL_MS)
   const rings = createCache<RingView | null>(RING_TTL_MS)
   const summaries = createCache<RingSummary | null>(SUMMARY_TTL_MS)
+  const links = createCache<LinkStatus | null>(LINKS_TTL_MS)
 
   function identity(identifier: string, fresh = false) {
     return identities.get(identifier, () => network.resolveIdentity(identifier), fresh)
@@ -176,9 +180,25 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
     }
   }
 
+  async function loadLinks(identifier: string, rkey: string, siteUri: string): Promise<LinkStatus | null> {
+    const owner = await identity(identifier)
+    if (!owner || hidden.ring(owner.did, rkey) || hidden.account(authorOf(siteUri))) return null
+    const record = await network.getRecord(siteUri)
+    const site = record ? normalizeSite(record.value) : null
+    if (site?.ring?.uri !== ringUri(owner.did, rkey)) return null
+
+    const html = await network.readPage(site.url).catch(() => null)
+    if (html === null) return 'unreachable'
+    return hasRingLinks(html, [owner.did, ...(owner.handle ? [owner.handle] : [])], rkey) ? 'found' : 'missing'
+  }
+
+  function getLinks(identifier: string, rkey: string, siteUri: string, fresh = false): Promise<LinkStatus | null> {
+    return links.get(`${identifier} ${rkey} ${siteUri}`, () => loadLinks(identifier, rkey, siteUri), fresh)
+  }
+
   async function getBlob(id: Identity, cid: string) {
     return hidden.account(id.did) ? null : network.getBlob(id, cid)
   }
 
-  return { actor: getActor, blob: getBlob, identity, listRings, ring: getRing }
+  return { actor: getActor, blob: getBlob, identity, links: getLinks, listRings, ring: getRing }
 }

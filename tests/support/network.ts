@@ -5,6 +5,7 @@ export interface FakeNetworkData {
   records?: RawRecord[]
   backlinks?: Record<string, Backlink[]>
   blobs?: Record<string, BlobBytes>
+  pages?: Record<string, string>
 }
 
 export function createFakeNetwork(data: FakeNetworkData = {}): Network & { calls: string[] } {
@@ -25,6 +26,10 @@ export function createFakeNetwork(data: FakeNetworkData = {}): Network & { calls
     async getRecord(uri) {
       calls.push(`record ${uri}`)
       return records.find((r) => r.uri === uri) ?? null
+    },
+    async readPage(url) {
+      calls.push(`page ${url}`)
+      return data.pages?.[url] ?? null
     },
     async listRecords(identity, collection) {
       calls.push(`list ${identity.did} ${collection}`)

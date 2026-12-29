@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Odkrywaj",
-    "headline": "Webringi dla każdego z kontem atmosphere",
-    "intro": "Załóż krąg osobistych stron albo dodaj swoją do jednego z nich.",
+    "headline": "Przeskakuj z jednej małej strony na następną",
+    "intro": "Webring to krąg stron internetowych. Każda prowadzi do strony przed nią i po niej, więc możesz klikać „Następna”, aż wrócisz do punktu wyjścia.",
     "create": "Utwórz webring",
     "allRings": "Najnowsze webringi",
     "search": "Szukaj webringów",
@@ -86,7 +86,12 @@
     "error": "Nie udało się wczytać webringów.",
     "kicker": "Gracz 1, naciśnij start",
     "hudRings": "Ringi",
-    "hudSites": "Strony"
+    "hudSites": "Strony",
+    "tryTitle": "Wypróbuj: kliknij „Następna”",
+    "joinTitle": "Dodaj własną stronę",
+    "step1": "Znajdź webring pasujący do twojej strony albo załóż nowy.",
+    "step2": "Dodaj do niego swoją stronę i skopiuj linki kręgu.",
+    "step3": "Wklej linki na swoją stronę, żeby odwiedzający mogli przejść do następnej."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Nadaj swojej stronie nazwę.",
     "siteDescription": "Krótki opis",
     "submit": "Dodaj moją stronę",
-    "joined": "Twoja strona jest w ringu",
+    "joined": "Dodano. Teraz umieść linki na swojej stronie",
     "requested": "Twoja prośba została wysłana do właściciela ringu",
     "yourSite": "Twoja strona",
     "listed": "Na liście",
@@ -156,7 +161,8 @@
     "edit": "Edytuj stronę",
     "leave": "Opuść ring",
     "leaveConfirm": "Usunąć Twoją stronę z tego ringu?",
-    "left": "Twoja strona opuściła ring"
+    "left": "Twoja strona opuściła ring",
+    "twoSteps": "Dołączenie ma dwa kroki. Dodaj tutaj swoją stronę, a potem umieść na niej linki kręgu. Bez nich odwiedzający twoją stronę nie mogą przejść do następnej."
   },
   "members": {
     "title": "Strony",
@@ -183,7 +189,13 @@
     "copy": "Kopiuj kod",
     "copied": "Skopiowano",
     "hint": "Ostyluj linki, jak chcesz. Adres w każdym linku mówi webring.space, na której stronie jesteś. {link} wyjaśnia każdą opcję.",
-    "docs": "Dokumentacja dla programistów"
+    "docs": "Dokumentacja dla programistów",
+    "title": "Ostatni krok: umieść linki na swojej stronie",
+    "found": "Znaleziono linki kręgu",
+    "missing": "Brak linków kręgu",
+    "unreachable": "Nie udało się sprawdzić strony",
+    "check": "Sprawdź moją stronę",
+    "missingBody": "Otworzyliśmy adres twojej strony i nie znaleźliśmy linków tego kręgu. Jeśli właśnie je dodano, poczekaj, aż strona się zaktualizuje, i sprawdź ponownie. Linków, które pojawiają się dopiero po uruchomieniu skryptu, nie da się znaleźć."
   },
   "profile": {
     "mine": "Moje webringi",

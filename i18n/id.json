@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Jelajahi",
-    "headline": "Webring untuk semua orang yang punya akun atmosphere",
-    "intro": "Mulai lingkaran situs pribadi, atau tambahkan situsmu ke salah satunya.",
+    "headline": "Lompat dari satu situs kecil ke situs berikutnya",
+    "intro": "Webring adalah lingkaran situs web. Setiap situs menautkan ke situs sebelum dan sesudahnya, jadi kamu bisa terus mengklik “Berikutnya” sampai kembali ke tempat awal.",
     "create": "Buat webring",
     "allRings": "Webring terbaru",
     "search": "Cari webring",
@@ -86,7 +86,12 @@
     "error": "Tidak bisa memuat webring.",
     "kicker": "Pemain 1, tekan start",
     "hudRings": "Ring",
-    "hudSites": "Situs"
+    "hudSites": "Situs",
+    "tryTitle": "Coba: klik “Berikutnya”",
+    "joinTitle": "Tambahkan situsmu sendiri",
+    "step1": "Cari webring yang cocok dengan situsmu, atau buat baru.",
+    "step2": "Tambahkan situsmu dan salin tautan cincinnya.",
+    "step3": "Tempel tautan itu di situsmu agar pengunjung bisa lanjut ke situs berikutnya."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Beri nama situsmu.",
     "siteDescription": "Deskripsi singkat",
     "submit": "Tambahkan situsku",
-    "joined": "Situsmu sudah masuk ring",
+    "joined": "Ditambahkan. Sekarang pasang tautan di situsmu",
     "requested": "Permintaanmu sudah dikirim ke pemilik ring",
     "yourSite": "Situsmu",
     "listed": "Terdaftar",
@@ -156,7 +161,8 @@
     "edit": "Edit situs",
     "leave": "Keluar dari ring",
     "leaveConfirm": "Keluarkan situsmu dari ring ini?",
-    "left": "Situsmu sudah keluar dari ring"
+    "left": "Situsmu sudah keluar dari ring",
+    "twoSteps": "Bergabung perlu dua langkah. Tambahkan situsmu di sini, lalu pasang tautan cincin di situsmu. Tanpa tautan itu, pengunjung situsmu tidak bisa lanjut ke situs berikutnya."
   },
   "members": {
     "title": "Situs",
@@ -183,7 +189,13 @@
     "copy": "Salin kode",
     "copied": "Disalin",
     "hint": "Atur gaya tautannya sesukamu. Alamat di setiap tautan memberi tahu webring.space situs mana yang sedang kamu buka. {link} menjelaskan setiap opsi.",
-    "docs": "Dokumentasi pengembang"
+    "docs": "Dokumentasi pengembang",
+    "title": "Langkah terakhir: pasang tautan di situsmu",
+    "found": "Tautan cincin ditemukan",
+    "missing": "Belum ada tautan cincin",
+    "unreachable": "Situs tidak dapat diperiksa",
+    "check": "Periksa situsku",
+    "missingBody": "Kami membuka alamat situsmu dan tidak menemukan tautan cincin ini. Jika baru saja kamu tambahkan, tunggu sampai situsmu diperbarui lalu periksa lagi. Tautan yang baru muncul setelah skrip berjalan tidak bisa ditemukan."
   },
   "profile": {
     "mine": "Webring saya",

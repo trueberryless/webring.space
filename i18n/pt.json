@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Explorar",
-    "headline": "Webrings para todas as pessoas com uma conta atmosphere",
-    "intro": "Cria um círculo de sites pessoais ou junta o teu a um.",
+    "headline": "Salte de um pequeno site para o seguinte",
+    "intro": "Um webring é um círculo de sites. Cada um tem ligações para o site anterior e para o seguinte, por isso pode continuar a clicar em «Seguinte» até voltar ao ponto de partida.",
     "create": "Criar um webring",
     "allRings": "Webrings recentes",
     "search": "Pesquisar webrings",
@@ -86,7 +86,12 @@
     "error": "Não foi possível carregar os webrings.",
     "kicker": "Jogador 1, carrega em Start",
     "hudRings": "Rings",
-    "hudSites": "Sites"
+    "hudSites": "Sites",
+    "tryTitle": "Experimente: clique em «Seguinte»",
+    "joinTitle": "Adicione o seu próprio site",
+    "step1": "Encontre um webring que combine com o seu site ou crie um.",
+    "step2": "Adicione o seu site e copie as ligações do anel.",
+    "step3": "Cole as ligações no seu site, para que os visitantes possam passar ao seguinte."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Dá um nome ao teu site.",
     "siteDescription": "Descrição curta",
     "submit": "Adicionar o meu site",
-    "joined": "O teu site está no ring",
+    "joined": "Adicionado. Agora coloque as ligações no seu site",
     "requested": "O teu pedido foi enviado a quem gere o ring",
     "yourSite": "O teu site",
     "listed": "Listado",
@@ -156,7 +161,8 @@
     "edit": "Editar site",
     "leave": "Sair do ring",
     "leaveConfirm": "Tirar o teu site deste ring?",
-    "left": "O teu site saiu do ring"
+    "left": "O teu site saiu do ring",
+    "twoSteps": "Aderir tem dois passos. Adicione o seu site aqui e depois coloque nele as ligações do anel. Sem elas, quem chega ao seu site não consegue passar ao seguinte."
   },
   "members": {
     "title": "Sites",
@@ -183,7 +189,13 @@
     "copy": "Copiar código",
     "copied": "Copiado",
     "hint": "Dá às ligações o estilo que quiseres. O endereço em cada ligação diz ao webring.space em que site estás. A {link} explica cada opção.",
-    "docs": "documentação para programadores"
+    "docs": "documentação para programadores",
+    "title": "Último passo: coloque as ligações no seu site",
+    "found": "Ligações do anel encontradas",
+    "missing": "Ainda sem ligações do anel",
+    "unreachable": "Não foi possível verificar o site",
+    "check": "Verificar o meu site",
+    "missingBody": "Abrimos o endereço do seu site e não encontrámos ligações deste anel. Se acabou de as adicionar, espere que o site seja atualizado e verifique de novo. Não é possível encontrar ligações que só aparecem depois de um script ser executado."
   },
   "profile": {
     "mine": "Os meus webrings",

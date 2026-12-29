@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Explorează",
-    "headline": "Webringuri pentru oricine are un cont atmosphere",
-    "intro": "Pornește un cerc de site-uri personale sau adaugă-l pe al tău într-unul.",
+    "headline": "Treci de la un site mic la următorul",
+    "intro": "Un webring este un cerc de site-uri. Fiecare trimite la site-ul dinainte și la cel de după, așa că poți apăsa „Următor” până ajungi înapoi de unde ai pornit.",
     "create": "Creează un webring",
     "allRings": "Webringuri recente",
     "search": "Caută webringuri",
@@ -86,7 +86,12 @@
     "error": "Nu s-au putut încărca webringurile.",
     "kicker": "Jucătorul 1, apasă start",
     "hudRings": "Ringuri",
-    "hudSites": "Site-uri"
+    "hudSites": "Site-uri",
+    "tryTitle": "Încearcă: apasă „Următor”",
+    "joinTitle": "Adaugă propriul site",
+    "step1": "Găsește un webring care se potrivește cu site-ul tău sau creează unul.",
+    "step2": "Adaugă-ți site-ul și copiază linkurile inelului.",
+    "step3": "Pune linkurile pe site-ul tău, ca vizitatorii să poată trece la următorul."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Dă un nume site-ului tău.",
     "siteDescription": "Descriere scurtă",
     "submit": "Adaugă site-ul meu",
-    "joined": "Site-ul tău e în ring",
+    "joined": "Adăugat. Acum pune linkurile pe site-ul tău",
     "requested": "Cererea ta a fost trimisă proprietarului ringului",
     "yourSite": "Site-ul tău",
     "listed": "Listat",
@@ -156,7 +161,8 @@
     "edit": "Editează site-ul",
     "leave": "Părăsește ringul",
     "leaveConfirm": "Scoți site-ul tău din acest ring?",
-    "left": "Site-ul tău a părăsit ringul"
+    "left": "Site-ul tău a părăsit ringul",
+    "twoSteps": "Te alături în doi pași. Adaugă-ți site-ul aici, apoi pune pe el linkurile inelului. Fără ele, cei care ajung pe site-ul tău nu pot trece la următorul."
   },
   "members": {
     "title": "Site-uri",
@@ -183,7 +189,13 @@
     "copy": "Copiază codul",
     "copied": "Copiat",
     "hint": "Stilizează linkurile cum vrei. Adresa din fiecare link îi spune lui webring.space pe ce site ești. {link} explică fiecare opțiune.",
-    "docs": "Documentația pentru dezvoltatori"
+    "docs": "Documentația pentru dezvoltatori",
+    "title": "Ultimul pas: pune linkurile pe site-ul tău",
+    "found": "Linkurile inelului au fost găsite",
+    "missing": "Încă nu există linkuri ale inelului",
+    "unreachable": "Site-ul nu a putut fi verificat",
+    "check": "Verifică site-ul meu",
+    "missingBody": "Am deschis adresa site-ului tău și nu am găsit linkuri ale acestui inel. Dacă tocmai le-ai adăugat, așteaptă până se actualizează site-ul și verifică din nou. Linkurile care apar abia după rularea unui script nu pot fi găsite."
   },
   "profile": {
     "mine": "Webringurile mele",

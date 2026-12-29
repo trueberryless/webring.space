@@ -11,6 +11,7 @@ interface FakeEvent {
 
 const appview = vi.hoisted(() => ({
   ring: vi.fn(),
+  links: vi.fn(),
   listRings: vi.fn(),
   actor: vi.fn(),
   identity: vi.fn(),
@@ -135,6 +136,34 @@ describe('api routes', () => {
     const e = event({ actor: 'did:plc:x' })
     expect(await (await load('../../server/api/actors/[actor].get'))(e)).toMatchObject({ did: 'did:plc:x' })
     expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=60')
+  })
+})
+
+describe('links route', () => {
+  const links = () => load('../../server/api/rings/[actor]/[rkey]/links.get')
+  const params = { actor: 'owner.test', rkey: 'r1' }
+  const site = 'at://did:plc:x/space.webring.site/s1'
+
+  it('returns the status of a site', async () => {
+    appview.links.mockResolvedValueOnce('found')
+    const e = event(params, { site })
+    expect(await (await links())(e)).toEqual({ status: 'found' })
+    expect(appview.links).toHaveBeenCalledWith('owner.test', 'r1', site, false)
+    expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=300')
+  })
+
+  it('only accepts site records of the ring', async () => {
+    const handler = await links()
+    const queries: Record<string, string>[] = [
+      {},
+      { site: 'https://a.test/' },
+      { site: 'at://did:plc:x/space.webring.ring/r1' },
+    ]
+    for (const query of queries) {
+      await expect(handler(event(params, query))).rejects.toMatchObject({ status: 400 })
+    }
+    appview.links.mockResolvedValueOnce(null)
+    await expect(handler(event(params, { site }))).rejects.toMatchObject({ status: 404 })
   })
 })
 

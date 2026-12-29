@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Felfedezés",
-    "headline": "Webringek mindenkinek, akinek van atmosphere-fiókja",
-    "intro": "Indíts egy kört személyes weboldalakból, vagy csatlakozz a sajátoddal egyhez.",
+    "headline": "Ugorj egyik kis weboldalról a következőre",
+    "intro": "A webring weboldalak köre. Mindegyik az előtte és az utána lévő oldalra hivatkozik, így addig kattinthatsz a „Következő” gombra, amíg vissza nem érsz oda, ahonnan indultál.",
     "create": "Webring létrehozása",
     "allRings": "Legújabb webringek",
     "search": "Webringek keresése",
@@ -86,7 +86,12 @@
     "error": "Nem sikerült betölteni a webringeket.",
     "kicker": "1. játékos, nyomd meg a startot",
     "hudRings": "Ringek",
-    "hudSites": "Oldalak"
+    "hudSites": "Oldalak",
+    "tryTitle": "Próbáld ki: kattints a „Következő” gombra",
+    "joinTitle": "Add hozzá a saját oldalad",
+    "step1": "Keress egy oldaladhoz illő webringet, vagy indíts egyet.",
+    "step2": "Add hozzá az oldalad, és másold ki a gyűrű linkjeit.",
+    "step3": "Illeszd be a linkeket az oldaladba, hogy a látogatók továbbmehessenek a következőre."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Adj nevet az oldaladnak.",
     "siteDescription": "Rövid leírás",
     "submit": "Az oldalam hozzáadása",
-    "joined": "Az oldalad bekerült a ringbe",
+    "joined": "Hozzáadva. Most tedd ki a linkeket az oldaladra",
     "requested": "A kérésed elküldtük a ring tulajdonosának",
     "yourSite": "Az oldalad",
     "listed": "Listázva",
@@ -156,7 +161,8 @@
     "edit": "Oldal szerkesztése",
     "leave": "Kilépés a ringből",
     "leaveConfirm": "Kiveszed az oldaladat ebből a ringből?",
-    "left": "Az oldalad kilépett a ringből"
+    "left": "Az oldalad kilépett a ringből",
+    "twoSteps": "A csatlakozás két lépés. Add hozzá itt az oldalad, majd tedd rá a gyűrű linkjeit. A linkek nélkül az oldalad látogatói nem tudnak továbbmenni a következőre."
   },
   "members": {
     "title": "Oldalak",
@@ -183,7 +189,13 @@
     "copy": "Kód másolása",
     "copied": "Másolva",
     "hint": "A linkeket tetszés szerint formázhatod. Az egyes linkekben szereplő cím mondja meg a webring.space-nek, melyik oldalon vagy. A {link} minden lehetőséget elmagyaráz.",
-    "docs": "fejlesztői dokumentáció"
+    "docs": "fejlesztői dokumentáció",
+    "title": "Utolsó lépés: tedd ki a linkeket az oldaladra",
+    "found": "A gyűrű linkjei megvannak",
+    "missing": "Még nincsenek linkek",
+    "unreachable": "Az oldalt nem sikerült ellenőrizni",
+    "check": "Oldalam ellenőrzése",
+    "missingBody": "Megnyitottuk az oldalad címét, és nem találtuk rajta ennek a gyűrűnek a linkjeit. Ha most adtad hozzá őket, várd meg, amíg az oldalad frissül, és ellenőrizd újra. A csak szkript futása után megjelenő linkek nem találhatók meg."
   },
   "profile": {
     "mine": "Saját webringek",

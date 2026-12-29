@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Keşfet",
-    "headline": "atmosphere hesabı olan herkes için webring'ler",
-    "intro": "Kişisel web sitelerinden bir halka başlat ya da kendi siteni birine ekle.",
+    "headline": "Küçük bir siteden bir sonrakine geç",
+    "intro": "Webring, web sitelerinden oluşan bir halkadır. Her site kendinden önceki ve sonraki siteye bağlantı verir; başladığın yere dönene kadar “Sonraki”ye tıklayabilirsin.",
     "create": "Webring oluştur",
     "allRings": "Yeni webring'ler",
     "search": "Webring ara",
@@ -86,7 +86,12 @@
     "error": "Webring'ler yüklenemedi.",
     "kicker": "Oyuncu 1, start'a bas",
     "hudRings": "Halkalar",
-    "hudSites": "Siteler"
+    "hudSites": "Siteler",
+    "tryTitle": "Dene: “Sonraki”ye tıkla",
+    "joinTitle": "Kendi siteni ekle",
+    "step1": "Sitene uygun bir webring bul ya da yeni bir tane başlat.",
+    "step2": "Siteni ekle ve halka bağlantılarını kopyala.",
+    "step3": "Bağlantıları sitene yapıştır; böylece ziyaretçiler bir sonrakine geçebilir."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Sitene bir ad ver.",
     "siteDescription": "Kısa açıklama",
     "submit": "Sitemi ekle",
-    "joined": "Siten halkada",
+    "joined": "Eklendi. Şimdi bağlantıları sitene koy",
     "requested": "İsteğin halkanın sahibine gönderildi",
     "yourSite": "Siten",
     "listed": "Listelendi",
@@ -156,7 +161,8 @@
     "edit": "Siteyi düzenle",
     "leave": "Halkadan ayrıl",
     "leaveConfirm": "Siten bu halkadan çıkarılsın mı?",
-    "left": "Siten halkadan ayrıldı"
+    "left": "Siten halkadan ayrıldı",
+    "twoSteps": "Katılmak iki adım sürer. Siteni buraya ekle, sonra halka bağlantılarını sitene koy. Bağlantılar olmadan sitene gelen ziyaretçiler bir sonrakine geçemez."
   },
   "members": {
     "title": "Siteler",
@@ -183,7 +189,13 @@
     "copy": "Kodu kopyala",
     "copied": "Kopyalandı",
     "hint": "Bağlantıları istediğin gibi biçimlendir. Her bağlantıdaki adres, webring.space'e hangi sitede olduğunu söyler. {link} her seçeneği açıklar.",
-    "docs": "Geliştirici belgeleri"
+    "docs": "Geliştirici belgeleri",
+    "title": "Son adım: bağlantıları sitene koy",
+    "found": "Halka bağlantıları bulundu",
+    "missing": "Henüz halka bağlantısı yok",
+    "unreachable": "Site kontrol edilemedi",
+    "check": "Sitemi kontrol et",
+    "missingBody": "Sitenin adresini açtık ve bu halkanın bağlantılarını bulamadık. Yeni eklediysen sitenin güncellenmesini bekleyip yeniden kontrol et. Yalnızca bir betik çalıştıktan sonra görünen bağlantılar bulunamaz."
   },
   "profile": {
     "mine": "Webring'lerim",

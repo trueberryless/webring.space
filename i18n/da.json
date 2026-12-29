@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Udforsk",
-    "headline": "Webrings for alle med en atmosphere-konto",
-    "intro": "Start en kreds af personlige websites, eller føj dit eget til en.",
+    "headline": "Hop fra den ene lille hjemmeside til den næste",
+    "intro": "En webring er en cirkel af hjemmesider. Hver af dem linker til siden før og siden efter, så du kan blive ved med at klikke på »Næste«, til du er tilbage, hvor du startede.",
     "create": "Opret en webring",
     "allRings": "Nye webrings",
     "search": "Søg i webrings",
@@ -86,7 +86,12 @@
     "error": "Kunne ikke indlæse webrings.",
     "kicker": "Spiller 1, tryk start",
     "hudRings": "Ringe",
-    "hudSites": "Sider"
+    "hudSites": "Sider",
+    "tryTitle": "Prøv det: klik på »Næste«",
+    "joinTitle": "Tilføj din egen side",
+    "step1": "Find en webring, der passer til din side, eller start en.",
+    "step2": "Tilføj din side, og kopiér ringens links.",
+    "step3": "Sæt linkene ind på din side, så besøgende kan komme videre til den næste."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Giv din side et navn.",
     "siteDescription": "Kort beskrivelse",
     "submit": "Tilføj min side",
-    "joined": "Din side er med i ringen",
+    "joined": "Tilføjet. Sæt nu linkene på din side",
     "requested": "Din anmodning blev sendt til ringens ejer",
     "yourSite": "Din side",
     "listed": "På listen",
@@ -156,7 +161,8 @@
     "edit": "Rediger side",
     "leave": "Forlad ring",
     "leaveConfirm": "Tag din side ud af denne ring?",
-    "left": "Din side har forladt ringen"
+    "left": "Din side har forladt ringen",
+    "twoSteps": "Du bliver medlem i to trin. Tilføj din side her, og sæt derefter ringens links på den. Uden linkene kan besøgende på din side ikke komme videre til den næste."
   },
   "members": {
     "title": "Sider",
@@ -183,7 +189,13 @@
     "copy": "Kopiér kode",
     "copied": "Kopieret",
     "hint": "Style linksene, som du vil. Adressen i hvert link fortæller webring.space, hvilken side du er på. {link} forklarer alle muligheder.",
-    "docs": "Udviklerdokumentationen"
+    "docs": "Udviklerdokumentationen",
+    "title": "Sidste trin: sæt linkene på din side",
+    "found": "Ringens links er fundet",
+    "missing": "Ingen ringlinks endnu",
+    "unreachable": "Siden kunne ikke tjekkes",
+    "check": "Tjek min side",
+    "missingBody": "Vi åbnede din sides adresse og fandt ingen links fra denne ring. Hvis du lige har tilføjet dem, så vent, til din side er opdateret, og tjek igen. Links, der først vises, når et script kører, kan ikke findes."
   },
   "profile": {
     "mine": "Mine webrings",

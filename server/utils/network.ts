@@ -1,3 +1,5 @@
+import { createPublicFetch } from './public-fetch'
+
 const CONSTELLATION = 'https://constellation.microcosm.blue'
 const SLINGSHOT = 'https://slingshot.microcosm.blue'
 const USER_AGENT = 'webring.space (https://webring.space)'
@@ -5,6 +7,8 @@ const TIMEOUT_MS = 8000
 const PAGE_LIMIT = 100
 const MAX_PAGES = 20
 const BLOB_MAX_BYTES = 1_000_000
+const PAGE_MAX_BYTES = 3_000_000
+const MAX_REDIRECTS = 5
 const PRIVATE_HOST_RE = /^(localhost|.*\.local|.*\.internal|\[.*\]|\d+\.\d+\.\d+\.\d+)$/i
 
 export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>
@@ -32,7 +36,7 @@ export interface Backlink {
   rkey: string
 }
 
-export function createNetwork(fetcher: Fetcher = fetch) {
+export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = createPublicFetch()) {
   async function json<T>(url: URL): Promise<T | null> {
     const res = await fetcher(url.href, {
       headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
@@ -116,16 +120,58 @@ export function createNetwork(fetcher: Fetcher = fetch) {
     return { bytes, type: res.headers.get('content-type') ?? '' }
   }
 
-  return { backlinks, getBlob, getRecord, listRecords, resolveIdentity }
+  async function readPage(address: string): Promise<string | null> {
+    const signal = AbortSignal.timeout(TIMEOUT_MS)
+    let url = address
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      if (!isPublicPage(url)) return null
+      const res = await pageFetcher(url, {
+        headers: { 'user-agent': USER_AGENT, accept: 'text/html' },
+        redirect: 'manual',
+        signal,
+      })
+      const location = res.headers.get('location')
+      if (res.status >= 300 && res.status < 400 && location) {
+        await res.body?.cancel()
+        url = new URL(location, url).href
+        continue
+      }
+      return res.ok ? readText(res, PAGE_MAX_BYTES) : null
+    }
+    return null
+  }
+
+  return { backlinks, getBlob, getRecord, listRecords, readPage, resolveIdentity }
 }
 
 export type Network = ReturnType<typeof createNetwork>
 
 export function isPublicService(service: string): boolean {
+  return isPublicPage(service) && new URL(service).protocol === 'https:'
+}
+
+function isPublicPage(address: string): boolean {
   try {
-    const url = new URL(service)
-    return url.protocol === 'https:' && !url.username && !url.password && !PRIVATE_HOST_RE.test(url.hostname)
+    const url = new URL(address)
+    const host = url.hostname.replace(/\.$/, '')
+    return /^https?:$/.test(url.protocol) && !url.username && !url.password && !PRIVATE_HOST_RE.test(host)
   } catch {
     return false
   }
+}
+
+async function readText(res: Response, maxBytes: number): Promise<string | null> {
+  const reader = res.body?.getReader()
+  if (!reader) return ''
+  const decoder = new TextDecoder()
+  let text = ''
+  let size = 0
+  while (size <= maxBytes) {
+    const { done, value } = await reader.read()
+    if (done) return text + decoder.decode()
+    size += value.byteLength
+    text += decoder.decode(value, { stream: true })
+  }
+  await reader.cancel()
+  return null
 }

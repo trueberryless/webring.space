@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Tutki",
-    "headline": "Webringejä kaikille, joilla on atmosphere-tili",
-    "intro": "Perusta henkilökohtaisten sivustojen piiri tai liitä omasi johonkin.",
+    "headline": "Hyppää pieneltä sivustolta seuraavalle",
+    "intro": "Webring on sivustojen ympyrä. Jokainen sivusto linkittää edelliseen ja seuraavaan, joten voit painaa ”Seuraava”, kunnes olet taas siellä, mistä aloitit.",
     "create": "Luo webring",
     "allRings": "Uusimmat webringit",
     "search": "Hae webringejä",
@@ -86,7 +86,12 @@
     "error": "Webringejä ei voitu ladata.",
     "kicker": "Pelaaja 1, paina starttia",
     "hudRings": "Ringit",
-    "hudSites": "Sivustot"
+    "hudSites": "Sivustot",
+    "tryTitle": "Kokeile: paina ”Seuraava”",
+    "joinTitle": "Lisää oma sivustosi",
+    "step1": "Etsi sivustollesi sopiva webring tai perusta uusi.",
+    "step2": "Lisää sivustosi siihen ja kopioi renkaan linkit.",
+    "step3": "Liitä linkit sivustollesi, jotta kävijät pääsevät seuraavalle."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Anna sivustollesi nimi.",
     "siteDescription": "Lyhyt kuvaus",
     "submit": "Lisää sivustoni",
-    "joined": "Sivustosi on ringissä",
+    "joined": "Lisätty. Laita nyt linkit sivustollesi",
     "requested": "Pyyntösi lähetettiin ringin omistajalle",
     "yourSite": "Sivustosi",
     "listed": "Listattu",
@@ -156,7 +161,8 @@
     "edit": "Muokkaa sivustoa",
     "leave": "Poistu ringistä",
     "leaveConfirm": "Poistetaanko sivustosi tästä ringistä?",
-    "left": "Sivustosi poistui ringistä"
+    "left": "Sivustosi poistui ringistä",
+    "twoSteps": "Liittymisessä on kaksi vaihetta. Lisää sivustosi tähän ja laita sitten renkaan linkit sivustollesi. Ilman linkkejä sivustosi kävijät eivät pääse seuraavalle."
   },
   "members": {
     "title": "Sivustot",
@@ -183,7 +189,13 @@
     "copy": "Kopioi koodi",
     "copied": "Kopioitu",
     "hint": "Muotoile linkit haluamallasi tavalla. Kunkin linkin osoite kertoo webring.spacelle, millä sivustolla olet. {link} selittää jokaisen vaihtoehdon.",
-    "docs": "Kehittäjädokumentaatio"
+    "docs": "Kehittäjädokumentaatio",
+    "title": "Viimeinen vaihe: laita linkit sivustollesi",
+    "found": "Renkaan linkit löytyivät",
+    "missing": "Ei vielä renkaan linkkejä",
+    "unreachable": "Sivustoa ei voitu tarkistaa",
+    "check": "Tarkista sivustoni",
+    "missingBody": "Avasimme sivustosi osoitteen emmekä löytäneet tämän renkaan linkkejä. Jos lisäsit ne juuri, odota, että sivustosi päivittyy, ja tarkista uudelleen. Linkkejä, jotka ilmestyvät vasta skriptin suorituksen jälkeen, ei voida löytää."
   },
   "profile": {
     "mine": "Omat webringit",

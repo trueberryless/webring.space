@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Istraži",
-    "headline": "Webringovi za svakoga s atmosphere računom",
-    "intro": "Pokreni krug osobnih web-stranica ili dodaj svoju u neki od njih.",
+    "headline": "Skoči s jedne male stranice na sljedeću",
+    "intro": "Webring je krug web-stranica. Svaka vodi na stranicu prije i na stranicu poslije sebe, pa možeš klikati „Sljedeća” dok se ne vratiš na početak.",
     "create": "Izradi webring",
     "allRings": "Novi webringovi",
     "search": "Pretraži webringove",
@@ -86,7 +86,12 @@
     "error": "Webringovi se nisu mogli učitati.",
     "kicker": "Igrač 1, pritisni start",
     "hudRings": "Ringovi",
-    "hudSites": "Stranice"
+    "hudSites": "Stranice",
+    "tryTitle": "Isprobaj: klikni „Sljedeća”",
+    "joinTitle": "Dodaj svoju stranicu",
+    "step1": "Pronađi webring koji odgovara tvojoj stranici ili pokreni novi.",
+    "step2": "Dodaj svoju stranicu i kopiraj poveznice prstena.",
+    "step3": "Zalijepi poveznice na svoju stranicu kako bi posjetitelji mogli prijeći na sljedeću."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Daj svojoj stranici ime.",
     "siteDescription": "Kratak opis",
     "submit": "Dodaj moju stranicu",
-    "joined": "Tvoja stranica je u ringu",
+    "joined": "Dodano. Sada stavi poveznice na svoju stranicu",
     "requested": "Tvoj zahtjev poslan je vlasniku ringa",
     "yourSite": "Tvoja stranica",
     "listed": "Na popisu",
@@ -156,7 +161,8 @@
     "edit": "Uredi stranicu",
     "leave": "Napusti ring",
     "leaveConfirm": "Ukloniti tvoju stranicu iz ovog ringa?",
-    "left": "Tvoja stranica napustila je ring"
+    "left": "Tvoja stranica napustila je ring",
+    "twoSteps": "Pridruživanje ima dva koraka. Dodaj svoju stranicu ovdje, a zatim na nju stavi poveznice prstena. Bez njih posjetitelji tvoje stranice ne mogu prijeći na sljedeću."
   },
   "members": {
     "title": "Stranice",
@@ -183,7 +189,13 @@
     "copy": "Kopiraj kod",
     "copied": "Kopirano",
     "hint": "Stiliziraj poveznice kako želiš. Adresa u svakoj poveznici govori webring.space na kojoj si stranici. {link} objašnjava svaku opciju.",
-    "docs": "Dokumentacija za programere"
+    "docs": "Dokumentacija za programere",
+    "title": "Zadnji korak: stavi poveznice na svoju stranicu",
+    "found": "Poveznice prstena pronađene",
+    "missing": "Još nema poveznica prstena",
+    "unreachable": "Stranicu nije moguće provjeriti",
+    "check": "Provjeri moju stranicu",
+    "missingBody": "Otvorili smo adresu tvoje stranice i nismo pronašli poveznice ovog prstena. Ako si ih tek sad dodao, pričekaj da se stranica ažurira pa provjeri ponovno. Poveznice koje se pojave tek nakon pokretanja skripte ne mogu se pronaći."
   },
   "profile": {
     "mine": "Moji webringovi",

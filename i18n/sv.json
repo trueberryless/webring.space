@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Utforska",
-    "headline": "Webbringar för alla med ett atmosphere-konto",
-    "intro": "Starta en krets av personliga webbplatser, eller lägg till din egen i en.",
+    "headline": "Hoppa från en liten webbplats till nästa",
+    "intro": "En webbring är en cirkel av webbplatser. Var och en länkar till webbplatsen före och efter, så du kan fortsätta klicka på ”Nästa” tills du är tillbaka där du började.",
     "create": "Skapa en webbring",
     "allRings": "Nya webbringar",
     "search": "Sök webbringar",
@@ -86,7 +86,12 @@
     "error": "Det gick inte att läsa in webbringarna.",
     "kicker": "Spelare 1, tryck start",
     "hudRings": "Ringar",
-    "hudSites": "Sajter"
+    "hudSites": "Sajter",
+    "tryTitle": "Prova: klicka på ”Nästa”",
+    "joinTitle": "Lägg till din egen webbplats",
+    "step1": "Hitta en webbring som passar din webbplats, eller starta en.",
+    "step2": "Lägg till din webbplats och kopiera ringens länkar.",
+    "step3": "Klistra in länkarna på din webbplats så att besökare kan gå vidare till nästa."
   },
   "ring": {
     "title": "Webbring",
@@ -147,7 +152,7 @@
     "titleRequired": "Ge din sajt ett namn.",
     "siteDescription": "Kort beskrivning",
     "submit": "Lägg till min sajt",
-    "joined": "Din sajt är med i ringen",
+    "joined": "Tillagd. Sätt nu länkarna på din webbplats",
     "requested": "Din förfrågan skickades till ringens ägare",
     "yourSite": "Din sajt",
     "listed": "Listad",
@@ -156,7 +161,8 @@
     "edit": "Redigera sajt",
     "leave": "Lämna ringen",
     "leaveConfirm": "Ta bort din sajt från den här ringen?",
-    "left": "Din sajt har lämnat ringen"
+    "left": "Din sajt har lämnat ringen",
+    "twoSteps": "Du går med i två steg. Lägg till din webbplats här och sätt sedan ringens länkar på den. Utan länkarna kan besökare på din webbplats inte gå vidare till nästa."
   },
   "members": {
     "title": "Sajter",
@@ -183,7 +189,13 @@
     "copy": "Kopiera kod",
     "copied": "Kopierad",
     "hint": "Styla länkarna hur du vill. Adressen i varje länk talar om för webring.space vilken sajt du är på. {link} förklarar alla alternativ.",
-    "docs": "Utvecklardokumentationen"
+    "docs": "Utvecklardokumentationen",
+    "title": "Sista steget: sätt länkarna på din webbplats",
+    "found": "Ringens länkar hittades",
+    "missing": "Inga ringlänkar än",
+    "unreachable": "Webbplatsen kunde inte kontrolleras",
+    "check": "Kontrollera min webbplats",
+    "missingBody": "Vi öppnade adressen till din webbplats och hittade inga länkar från den här ringen. Om du precis har lagt till dem, vänta tills webbplatsen är uppdaterad och kontrollera igen. Länkar som visas först när ett skript har körts kan inte hittas."
   },
   "profile": {
     "mine": "Mina webbringar",

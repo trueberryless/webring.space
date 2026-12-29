@@ -11,7 +11,7 @@ webring.space lets anyone with an atmosphere account start a webring or put thei
 - Decide whether new sites are listed right away or after you accept them
 - Join a ring with your site, edit it or leave again at any time
 - Remove sites from your ring, and unblock their owners later
-- Copy a snippet of plain HTML links for your site, with no script and no tracking
+- Copy a snippet of plain HTML links for your site, with no script and no tracking, and check that your site has them
 - Prev, next and random links that always find the right neighbour, even as people join and leave
 - Sign in with any ATproto account, on Bluesky or your own PDS
 - Dark and light mode, accent colors and full keyboard support

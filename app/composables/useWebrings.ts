@@ -1,5 +1,6 @@
 import type { IconChoice, ResolvedIcon } from '~/utils/ring-icon'
 import { iconFields, resolveIcon } from '~/utils/ring-icon'
+import type { LinkStatus } from '~~/shared/webring/links'
 import type { ActorView, JoinedRing, RingSummary, RingView, StrongRef } from '~~/shared/webring/ring'
 import { DIRECTORY_URL, normalizeAccept, normalizeBlock, rkeyOf } from '~~/shared/webring/ring'
 
@@ -56,6 +57,14 @@ export function fetchRing(actor: string, rkey: string, fresh = false) {
   return $fetch<RingView>(`/api/rings/${encodeURIComponent(actor)}/${encodeURIComponent(rkey)}`, {
     query: fresh ? { fresh: Date.now() } : {},
   })
+}
+
+export async function fetchLinkStatus(ring: { did: string; rkey: string }, siteUri: string, fresh = false) {
+  const { status } = await $fetch<{ status: LinkStatus }>(
+    `/api/rings/${encodeURIComponent(ring.did)}/${encodeURIComponent(ring.rkey)}/links`,
+    { query: { site: siteUri, ...(fresh ? { fresh: Date.now() } : {}) } },
+  )
+  return status
 }
 
 export function fetchActor(actor: string, fresh = false) {

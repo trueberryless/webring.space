@@ -42,6 +42,13 @@ const myStatus = computed(() =>
   mySite.value && ring.value?.members.some((m) => m.uri === mySite.value!.uri) ? 'listed' : 'pending',
 )
 
+const { check, checking, statusOf } = useRingLinks(
+  () => ring.value,
+  () =>
+    isOwner.value ? (ring.value?.members ?? []) : mySite.value && myStatus.value === 'listed' ? [mySite.value] : [],
+)
+const myLinks = computed(() => (mySite.value ? statusOf(mySite.value) : undefined))
+
 const joining = ref(false)
 const editingSite = ref(false)
 const editingRing = ref(false)
@@ -292,6 +299,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
       <ClientOnly>
         <section v-if="joining" class="max-w-2xl space-y-4" aria-labelledby="join-heading">
           <h2 id="join-heading" class="text-lg font-semibold">{{ $t('join.title') }}</h2>
+          <p class="text-muted text-sm">{{ $t('join.twoSteps') }}</p>
           <p v-if="ring.joinPolicy === 'approval' && !isOwner" class="text-muted text-sm">
             {{ $t('join.approvalNote') }}
           </p>
@@ -317,7 +325,21 @@ const notFound = computed(() => error.value?.statusCode === 404)
           />
           <template v-else>
             <MemberList :members="[mySite]" />
-            <RingWidget v-if="myStatus === 'listed'" :ring="ring" :site-url="mySite.url" />
+            <div v-if="myStatus === 'listed'" class="space-y-3">
+              <h3 class="font-semibold">{{ $t('widget.title') }}</h3>
+              <RingWidget :ring="ring" :site-url="mySite.url" />
+              <div class="flex flex-wrap items-center gap-3">
+                <UButton
+                  icon="i-pixelarticons-search"
+                  :label="$t('widget.check')"
+                  :loading="checking"
+                  :disabled="checking"
+                  @click="check(mySite)"
+                />
+                <span role="status"><LinkBadge v-if="myLinks" :status="myLinks" /></span>
+              </div>
+              <p v-if="myLinks === 'missing'" class="text-muted text-sm">{{ $t('widget.missingBody') }}</p>
+            </div>
             <p v-else class="text-muted text-sm">{{ $t('join.pendingBody') }}</p>
             <div class="flex flex-wrap gap-2">
               <UButton
@@ -374,6 +396,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
         <h2 id="members-heading" class="text-lg font-semibold">{{ $t('members.title') }}</h2>
         <MemberList v-if="ring.members.length" :members="ring.members">
           <template v-if="isOwner" #actions="{ member }">
+            <LinkBadge v-if="statusOf(member) === 'missing'" status="missing" />
             <ConfirmPopover
               v-if="member.did !== me"
               :title="$t('members.removeConfirm')"

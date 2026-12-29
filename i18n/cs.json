@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Objevovat",
-    "headline": "Webringy pro každého s účtem atmosphere",
-    "intro": "Založ kruh osobních webů, nebo do jednoho přidej ten svůj.",
+    "headline": "Skákej z jednoho malého webu na další",
+    "intro": "Webring je kruh webů. Každý odkazuje na web před sebou a na web za sebou, takže můžeš klikat na „Další“, dokud se nevrátíš tam, kde jsi začal.",
     "create": "Vytvořit webring",
     "allRings": "Nejnovější webringy",
     "search": "Hledat webringy",
@@ -86,7 +86,12 @@
     "error": "Webringy se nepodařilo načíst.",
     "kicker": "Hráč 1, stiskni start",
     "hudRings": "Ringy",
-    "hudSites": "Weby"
+    "hudSites": "Weby",
+    "tryTitle": "Vyzkoušej to: klikni na „Další“",
+    "joinTitle": "Přidej svůj web",
+    "step1": "Najdi webring, který se k tvému webu hodí, nebo založ nový.",
+    "step2": "Přidej do něj svůj web a zkopíruj odkazy kruhu.",
+    "step3": "Vlož odkazy na svůj web, aby návštěvníci mohli pokračovat na další."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Pojmenuj svůj web.",
     "siteDescription": "Krátký popis",
     "submit": "Přidat můj web",
-    "joined": "Tvůj web je v ringu",
+    "joined": "Přidáno. Teď dej odkazy na svůj web",
     "requested": "Tvoje žádost byla odeslána vlastníkovi ringu",
     "yourSite": "Tvůj web",
     "listed": "Uvedený",
@@ -156,7 +161,8 @@
     "edit": "Upravit web",
     "leave": "Opustit ring",
     "leaveConfirm": "Vyjmout tvůj web z tohoto ringu?",
-    "left": "Tvůj web opustil ring"
+    "left": "Tvůj web opustil ring",
+    "twoSteps": "Připojení má dva kroky. Přidej svůj web sem a pak na něj dej odkazy kruhu. Bez odkazů se návštěvníci tvého webu nedostanou na další."
   },
   "members": {
     "title": "Weby",
@@ -183,7 +189,13 @@
     "copy": "Kopírovat kód",
     "copied": "Zkopírováno",
     "hint": "Nastyluj odkazy, jak chceš. Adresa v každém odkazu říká webring.space, na kterém webu jsi. {link} vysvětluje každou možnost.",
-    "docs": "Dokumentace pro vývojáře"
+    "docs": "Dokumentace pro vývojáře",
+    "title": "Poslední krok: dej odkazy na svůj web",
+    "found": "Odkazy kruhu nalezeny",
+    "missing": "Zatím žádné odkazy kruhu",
+    "unreachable": "Web se nepodařilo zkontrolovat",
+    "check": "Zkontrolovat můj web",
+    "missingBody": "Otevřeli jsme adresu tvého webu a nenašli žádné odkazy tohoto kruhu. Pokud jsi je právě přidal, počkej, až se web aktualizuje, a zkontroluj to znovu. Odkazy, které se objeví až po spuštění skriptu, najít nejde."
   },
   "profile": {
     "mine": "Moje webringy",

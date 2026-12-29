@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Explora",
-    "headline": "Webrings per a tothom que tingui un compte atmosphere",
-    "intro": "Crea un cercle de webs personals o afegeix-hi la teva.",
+    "headline": "Salta d'un petit web al següent",
+    "intro": "Un webring és un cercle de webs. Cadascun enllaça amb el web anterior i amb el següent, així que pots anar clicant «Següent» fins a tornar on has començat.",
     "create": "Crea un webring",
     "allRings": "Webrings recents",
     "search": "Cerca webrings",
@@ -86,7 +86,12 @@
     "error": "No s'han pogut carregar els webrings.",
     "kicker": "Jugador 1, prem Start",
     "hudRings": "Rings",
-    "hudSites": "Webs"
+    "hudSites": "Webs",
+    "tryTitle": "Prova-ho: clica «Següent»",
+    "joinTitle": "Afegeix el teu web",
+    "step1": "Troba un webring que encaixi amb el teu web o crea'n un.",
+    "step2": "Afegeix-hi el teu web i copia els enllaços de l'anell.",
+    "step3": "Enganxa els enllaços al teu web perquè els visitants puguin passar al següent."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Posa un nom a la teva web.",
     "siteDescription": "Descripció breu",
     "submit": "Afegeix la meva web",
-    "joined": "La teva web ja és al ring",
+    "joined": "Afegit. Ara posa els enllaços al teu web",
     "requested": "La teva sol·licitud s'ha enviat a qui gestiona el ring",
     "yourSite": "La teva web",
     "listed": "Llistada",
@@ -156,7 +161,8 @@
     "edit": "Edita la web",
     "leave": "Surt del ring",
     "leaveConfirm": "Vols treure la teva web d'aquest ring?",
-    "left": "La teva web ha sortit del ring"
+    "left": "La teva web ha sortit del ring",
+    "twoSteps": "Unir-s'hi té dos passos. Afegeix el teu web aquí i després posa-hi els enllaços de l'anell. Sense els enllaços, qui arriba al teu web no pot passar al següent."
   },
   "members": {
     "title": "Webs",
@@ -183,7 +189,13 @@
     "copy": "Copia el codi",
     "copied": "Copiat",
     "hint": "Dona als enllaços l'estil que vulguis. L'adreça de cada enllaç indica a webring.space en quina web ets. La {link} explica cada opció.",
-    "docs": "documentació per a desenvolupadors"
+    "docs": "documentació per a desenvolupadors",
+    "title": "Últim pas: posa els enllaços al teu web",
+    "found": "S'han trobat els enllaços",
+    "missing": "Encara no hi ha enllaços",
+    "unreachable": "No s'ha pogut comprovar el web",
+    "check": "Comprova el meu web",
+    "missingBody": "Hem obert l'adreça del teu web i no hi hem trobat cap enllaç d'aquest anell. Si els acabes d'afegir, espera que el web s'actualitzi i torna-ho a comprovar. Els enllaços que només apareixen quan s'executa un script no es poden trobar."
   },
   "profile": {
     "mine": "Els meus webrings",

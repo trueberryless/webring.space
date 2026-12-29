@@ -76,8 +76,8 @@
   },
   "explore": {
     "title": "Gundua",
-    "headline": "Webring kwa kila mtu mwenye akaunti ya atmosphere",
-    "intro": "Anzisha mduara wa tovuti binafsi, au ongeza tovuti yako kwenye mmoja.",
+    "headline": "Ruka kutoka tovuti ndogo moja hadi inayofuata",
+    "intro": "Webring ni duara la tovuti. Kila moja ina viungo vya tovuti iliyotangulia na inayofuata, kwa hiyo unaweza kuendelea kubofya “Inayofuata” hadi urudi ulipoanzia.",
     "create": "Unda webring",
     "allRings": "Webring mpya",
     "search": "Tafuta webring",
@@ -86,7 +86,12 @@
     "error": "Imeshindwa kupakia webring.",
     "kicker": "Mchezaji 1, bonyeza anza",
     "hudRings": "Pete",
-    "hudSites": "Tovuti"
+    "hudSites": "Tovuti",
+    "tryTitle": "Jaribu: bofya “Inayofuata”",
+    "joinTitle": "Ongeza tovuti yako",
+    "step1": "Tafuta webring inayofaa tovuti yako, au anzisha moja.",
+    "step2": "Ongeza tovuti yako na unakili viungo vya duara.",
+    "step3": "Bandika viungo kwenye tovuti yako ili wageni waweze kwenda kwenye inayofuata."
   },
   "ring": {
     "title": "Webring",
@@ -147,7 +152,7 @@
     "titleRequired": "Ipe tovuti yako jina.",
     "siteDescription": "Maelezo mafupi",
     "submit": "Ongeza tovuti yangu",
-    "joined": "Tovuti yako iko kwenye pete",
+    "joined": "Imeongezwa. Sasa weka viungo kwenye tovuti yako",
     "requested": "Ombi lako limetumwa kwa mmiliki wa pete",
     "yourSite": "Tovuti yako",
     "listed": "Imeorodheshwa",
@@ -156,7 +161,8 @@
     "edit": "Hariri tovuti",
     "leave": "Ondoka kwenye pete",
     "leaveConfirm": "Uondoe tovuti yako kwenye pete hii?",
-    "left": "Tovuti yako imeondoka kwenye pete"
+    "left": "Tovuti yako imeondoka kwenye pete",
+    "twoSteps": "Kujiunga kuna hatua mbili. Ongeza tovuti yako hapa, kisha weka viungo vya duara kwenye tovuti hiyo. Bila viungo, wageni wa tovuti yako hawawezi kwenda kwenye inayofuata."
   },
   "members": {
     "title": "Tovuti",
@@ -183,7 +189,13 @@
     "copy": "Nakili msimbo",
     "copied": "Imenakiliwa",
     "hint": "Pamba viungo upendavyo. Anwani katika kila kiungo huiambia webring.space uko kwenye tovuti gani. {link} yanaeleza kila chaguo.",
-    "docs": "Maelezo ya wasanidi"
+    "docs": "Maelezo ya wasanidi",
+    "title": "Hatua ya mwisho: weka viungo kwenye tovuti yako",
+    "found": "Viungo vya duara vimepatikana",
+    "missing": "Bado hakuna viungo vya duara",
+    "unreachable": "Tovuti haikuweza kukaguliwa",
+    "check": "Kagua tovuti yangu",
+    "missingBody": "Tulifungua anwani ya tovuti yako na hatukupata viungo vya duara hili. Ikiwa umeviongeza sasa hivi, subiri tovuti yako isasishwe kisha ukague tena. Viungo vinavyoonekana tu baada ya hati kuendeshwa haviwezi kupatikana."
   },
   "profile": {
     "mine": "Webring zangu",

@@ -21,6 +21,14 @@ test('lists webrings and filters them by search', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Cozy personal sites/ })).toBeVisible()
 })
 
+test('explains a webring with links to try', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Hop from one small website to the next', level: 1 })).toBeVisible()
+  await expect(page.getByText('alice.example')).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByText('bob.example')).toBeVisible()
+})
+
 test('requests the list once when the page is opened directly', async ({ page }) => {
   const requests: string[] = []
   page.on('request', (request) => {
