@@ -47,12 +47,18 @@ export function useGroupRings() {
   async function connectGroup(identifier: string, signal?: AbortSignal): Promise<string> {
     if (isOwnAccount(identifier)) throw Object.assign(new Error('This is not a group.'), { error: 'UnsupportedPolicy' })
     const { groupAccountScopes } = await import('~~/shared/atproto/collections')
-    const did = await activate(
-      (oauth) => oauth.client.signInPopup(identifier, { scope: groupAccountScopes.join(' '), signal }),
-      signal,
-    )
-    rememberGroup(did)
-    return did
+    let opened: GroupSession | undefined
+    try {
+      const did = await activate(async (oauth) => {
+        opened = await oauth.client.signInPopup(identifier, { scope: groupAccountScopes.join(' '), signal })
+        return opened
+      }, signal)
+      rememberGroup(did)
+      return did
+    } catch (error) {
+      if (opened && !rememberedGroups().includes(opened.did)) void opened.signOut().catch(() => undefined)
+      throw error
+    }
   }
 
   async function restoreGroup(did: string): Promise<void> {

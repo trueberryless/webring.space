@@ -93,16 +93,33 @@ describe('managing as a group', () => {
     expect(useConnectedGroups().value).toEqual([])
   })
 
-  it('does not connect the group when cancelled while the session opens', async () => {
-    signIn()
+  function cancelWhileOpening() {
     const controller = new AbortController()
+    const session = createSession(GROUP)
+    oauth.client.signInPopup.mockResolvedValueOnce(session)
     oauth.client.restore.mockImplementationOnce(async (did: string) => {
       controller.abort()
       return createSession(did)
     })
-    await expect(useGroupRings().connectGroup('club.test', controller.signal)).rejects.toThrow()
+    return { session, signal: controller.signal }
+  }
+
+  it('ends the session of the group when cancelled while it opens', async () => {
+    signIn()
+    const { session, signal } = cancelWhileOpening()
+    await expect(useGroupRings().connectGroup('club.test', signal)).rejects.toThrow()
+    expect(session.signOut).toHaveBeenCalledOnce()
     expect(useConnectedGroups().value).toEqual([])
     expect(rememberedGroups()).toEqual([])
+  })
+
+  it('keeps the session of a remembered group when cancelled', async () => {
+    signIn()
+    rememberGroup(GROUP)
+    const { session, signal } = cancelWhileOpening()
+    await expect(useGroupRings().connectGroup('club.test', signal)).rejects.toThrow()
+    expect(session.signOut).not.toHaveBeenCalled()
+    expect(rememberedGroups()).toEqual([GROUP])
   })
 
   it('picks up a remembered group and keeps it when that fails', async () => {
