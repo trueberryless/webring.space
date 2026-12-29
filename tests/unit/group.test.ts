@@ -103,7 +103,29 @@ describe('createGroupSource', () => {
     expect(await createGroupSource().read(REF)).toEqual([])
   })
 
-  it('fails instead of leaving members out when it runs out of time', async () => {
+  it('keeps the sites it could read when many servers hang', async () => {
+    const controller = new AbortController()
+    vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(controller.signal)
+    const hanging = Array.from({ length: 9 }, (_, index) => `did:plc:hanging${index}`)
+    lex.current.space.writers.mockImplementationOnce(async function* () {
+      for (const repo of [...hanging, 'did:plc:friend']) yield { $type: 'com.atproto.space.defs#repoWrite', repo }
+    })
+    lex.current.space.listRecords.mockImplementation(
+      async ({ repo, signal }: { repo: string; signal: AbortSignal }) => {
+        if (repo === 'did:plc:friend')
+          return { body: { records: [{ rkey: 's1', value: { url: 'https://friend.test' } }] } }
+        return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)))
+      },
+    )
+    const reading = createGroupSource().read(REF)
+    reading.catch(() => undefined)
+    await vi.waitFor(() => expect(lex.current.space.listRecords.mock.calls.length).toBeGreaterThanOrEqual(8))
+    await new Promise((resolve) => setTimeout(resolve))
+    controller.abort()
+    expect((await reading).map((record) => record.repo)).toEqual(['did:plc:friend'])
+  })
+
+  it('fails when it runs out of time before reading any site', async () => {
     const controller = new AbortController()
     vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(controller.signal)
     lex.current.space.listRecords.mockImplementation(async () => {

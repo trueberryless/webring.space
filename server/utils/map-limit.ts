@@ -1,6 +1,10 @@
 const CONCURRENCY = 8
 
-export async function mapLimit<T, R>(items: readonly T[], fn: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapLimit<T, R>(
+  items: readonly T[],
+  fn: (item: T) => Promise<R>,
+  limit = CONCURRENCY,
+): Promise<R[]> {
   const results: R[] = Array.from({ length: items.length })
   let next = 0
   async function worker() {
@@ -9,6 +13,6 @@ export async function mapLimit<T, R>(items: readonly T[], fn: (item: T) => Promi
       results[index] = await fn(items[index]!)
     }
   }
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker))
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
   return results
 }

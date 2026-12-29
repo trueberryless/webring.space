@@ -3,6 +3,7 @@ import { groupSpaceUri } from '../../shared/webring/group'
 import { mapLimit } from './map-limit'
 
 const PAGE_LIMIT = 100
+const REPO_CONCURRENCY = 32
 const REPO_TIMEOUT_MS = 5000
 const TIMEOUT_MS = 8000
 const SITE = 'space.webring.site'
@@ -50,13 +51,9 @@ export function createGroupSource(): GroupSource {
         if (GONE_ERRORS.has(String((error as { error?: unknown }).error))) return []
         throw error
       }
-      const sites = await mapLimit([...repos], (repo) =>
-        readRepo(repo).catch((error) => {
-          if (signal.aborted) throw error
-          return []
-        }),
-      )
-      return sites.flat()
+      const sites = await mapLimit([...repos], (repo) => readRepo(repo).catch(() => null), REPO_CONCURRENCY)
+      if (sites.every((site) => site === null)) signal.throwIfAborted()
+      return sites.flatMap((site) => site ?? [])
     },
   }
 }
