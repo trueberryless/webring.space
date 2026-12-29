@@ -193,6 +193,18 @@ describe('useDeleteAllData', () => {
     _setPrivateBackend(null)
   })
 
+  it('keeps the session and the records when the private rings cannot be found', async () => {
+    const airspace = signIn('did:plc:owner')
+    airspace.ring.rows.set('r1', {})
+    const backend = createFakePrivateBackend('did:plc:owner')
+    backend.discover.mockRejectedValueOnce(new Error('offline'))
+    _setPrivateBackend(backend)
+    await expect(useDeleteAllData().deleteAll()).rejects.toThrow('offline')
+    expect(airspace.ring.rows.size).toBe(1)
+    expect(sessionStorage.getItem(DATA_DELETED_KEY)).toBeNull()
+    expect(useAuthUser().value?.did).toBe('did:plc:owner')
+  })
+
   it('keeps the session and the records when the group rings cannot be found', async () => {
     const airspace = signIn('did:plc:owner')
     airspace.ring.rows.set('r1', {})

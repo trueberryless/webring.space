@@ -31,7 +31,7 @@ export function useDeleteAllData() {
     const backend = privateBackend()
     const did = useAuthUser().value?.did
     if (!backend || !did) return
-    for (const ref of await backend.discover().catch(() => [])) {
+    for (const ref of await backend.discover()) {
       await retryOnRateLimit(() => (ref.authority === did ? backend.destroy(ref) : backend.leave(ref)))
     }
   }
