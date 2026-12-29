@@ -407,9 +407,9 @@
     "manage": "Administrer som gruppen",
     "joinNote": "Denne ring tilhører en gruppe. Hvis du ikke er medlem endnu, beder du også om at blive medlem, når du tilføjer din side.",
     "pending": "Du har bedt om at blive medlem af gruppen. Tilføj din side igen, når dens administratorer har lukket dig ind.",
-    "access": "Grupperinge kræver tilladelse til at melde dig ind i grupper og gemme din side der.",
-    "allow": "Tillad grupperinge",
-    "listTitle": "Grupperinge"
+    "access": "Webringe for grupper kræver tilladelse til at melde dig ind i grupper og gemme din side der.",
+    "allow": "Tillad webringe for grupper",
+    "listTitle": "Webringe for grupper"
   },
   "private": {
     "title": "Privat webring",
