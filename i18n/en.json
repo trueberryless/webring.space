@@ -147,7 +147,7 @@
     "titleRequired": "Give your site a name.",
     "siteDescription": "Short description",
     "submit": "Add my site",
-    "joined": "Your site is in the ring",
+    "joined": "Added. Now put the links on your site",
     "requested": "Your request was sent to the ring's owner",
     "yourSite": "Your site",
     "listed": "Listed",
@@ -156,7 +156,8 @@
     "edit": "Edit site",
     "leave": "Leave ring",
     "leaveConfirm": "Take your site out of this ring?",
-    "left": "Your site left the ring"
+    "left": "Your site left the ring",
+    "twoSteps": "Joining takes two steps. Add your site here, then put the ring links on it. Without the links, visitors who reach your site can't move on to the next one."
   },
   "members": {
     "title": "Sites",
@@ -183,7 +184,13 @@
     "copy": "Copy code",
     "copied": "Copied",
     "hint": "Style the links however you like. The address in each link tells webring.space which site you are on. The {link} explain every option.",
-    "docs": "developer docs"
+    "docs": "developer docs",
+    "title": "Last step: put the links on your site",
+    "found": "Ring links found",
+    "missing": "No ring links yet",
+    "unreachable": "Site could not be checked",
+    "check": "Check my site",
+    "missingBody": "We opened the address of your site and found no links of this ring. If you just added them, wait until your site is updated and check again. Links that only appear after a script runs can't be found."
   },
   "profile": {
     "mine": "My webrings",

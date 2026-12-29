@@ -147,7 +147,7 @@
     "titleRequired": "Ponle un nombre a tu sitio.",
     "siteDescription": "Descripción breve",
     "submit": "Añadir mi sitio",
-    "joined": "Tu sitio ya está en el ring",
+    "joined": "Añadido. Ahora pon los enlaces en tu sitio",
     "requested": "Tu solicitud se envió a quien gestiona el ring",
     "yourSite": "Tu sitio",
     "listed": "Listado",
@@ -156,7 +156,8 @@
     "edit": "Editar sitio",
     "leave": "Salir del ring",
     "leaveConfirm": "¿Sacar tu sitio de este ring?",
-    "left": "Tu sitio salió del ring"
+    "left": "Tu sitio salió del ring",
+    "twoSteps": "Unirse lleva dos pasos. Añade tu sitio aquí y después pon en él los enlaces del anillo. Sin los enlaces, quienes lleguen a tu sitio no podrán pasar al siguiente."
   },
   "members": {
     "title": "Sitios",
@@ -183,7 +184,13 @@
     "copy": "Copiar código",
     "copied": "Copiado",
     "hint": "Dale a los enlaces el estilo que quieras. La dirección de cada enlace le dice a webring.space en qué sitio estás. La {link} explica cada opción.",
-    "docs": "documentación para desarrolladores"
+    "docs": "documentación para desarrolladores",
+    "title": "Último paso: pon los enlaces en tu sitio",
+    "found": "Enlaces del anillo encontrados",
+    "missing": "Aún no hay enlaces del anillo",
+    "unreachable": "No se pudo comprobar el sitio",
+    "check": "Comprobar mi sitio",
+    "missingBody": "Hemos abierto la dirección de tu sitio y no hemos encontrado enlaces de este anillo. Si acabas de añadirlos, espera a que tu sitio se actualice y vuelve a comprobarlo. No se pueden encontrar los enlaces que solo aparecen al ejecutarse un script."
   },
   "profile": {
     "mine": "Mis webrings",

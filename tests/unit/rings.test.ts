@@ -140,6 +140,42 @@ describe('listRings', () => {
   })
 })
 
+describe('links', () => {
+  const SITE = 'at://did:plc:alice/space.webring.site/a1'
+  const NEXT = '<a href="https://webring.space/go/owner.test/r1/next">Next</a>'
+
+  function withPage(page?: string) {
+    const net = network()
+    net.readPage = async () => page ?? null
+    return net
+  }
+
+  it('tells whether a site links to the ring', async () => {
+    expect(await createRings(withPage(NEXT)).links('owner.test', 'r1', SITE)).toBe('found')
+    expect(await createRings(withPage('<p>hi</p>')).links('owner.test', 'r1', SITE)).toBe('missing')
+    expect(await createRings(withPage()).links('owner.test', 'r1', SITE)).toBe('unreachable')
+  })
+
+  it('checks again only when fresh data is asked for', async () => {
+    const net = withPage('<p>hi</p>')
+    const rings = createRings(net)
+    expect(await rings.links('owner.test', 'r1', SITE)).toBe('missing')
+    net.readPage = async () => NEXT
+    expect(await rings.links('owner.test', 'r1', SITE)).toBe('missing')
+    expect(await rings.links('owner.test', 'r1', SITE, true)).toBe('found')
+  })
+
+  it('opens no page for sites of other rings, unknown rings and hidden accounts', async () => {
+    const net = network()
+    const rings = createRings(net)
+    expect(await rings.links('owner.test', 'r1', 'at://did:plc:alice/space.webring.site/a2')).toBeNull()
+    expect(await rings.links('owner.test', 'r1', 'at://did:plc:alice/space.webring.site/none')).toBeNull()
+    expect(await rings.links('nobody.test', 'r1', SITE)).toBeNull()
+    expect(await createRings(net, parseHidden('did:plc:alice')).links('owner.test', 'r1', SITE)).toBeNull()
+    expect(net.calls.filter((call) => call.startsWith('page'))).toEqual([])
+  })
+})
+
 describe('blob', () => {
   it('reads a blob from the network', async () => {
     const bytes = { bytes: new Uint8Array([1]), type: 'image/png' }

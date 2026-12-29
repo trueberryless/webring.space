@@ -147,7 +147,7 @@
     "titleRequired": "Beri nama situsmu.",
     "siteDescription": "Deskripsi singkat",
     "submit": "Tambahkan situsku",
-    "joined": "Situsmu sudah masuk ring",
+    "joined": "Ditambahkan. Sekarang pasang tautan di situsmu",
     "requested": "Permintaanmu sudah dikirim ke pemilik ring",
     "yourSite": "Situsmu",
     "listed": "Terdaftar",
@@ -156,7 +156,8 @@
     "edit": "Edit situs",
     "leave": "Keluar dari ring",
     "leaveConfirm": "Keluarkan situsmu dari ring ini?",
-    "left": "Situsmu sudah keluar dari ring"
+    "left": "Situsmu sudah keluar dari ring",
+    "twoSteps": "Bergabung perlu dua langkah. Tambahkan situsmu di sini, lalu pasang tautan cincin di situsmu. Tanpa tautan itu, pengunjung situsmu tidak bisa lanjut ke situs berikutnya."
   },
   "members": {
     "title": "Situs",
@@ -183,7 +184,13 @@
     "copy": "Salin kode",
     "copied": "Disalin",
     "hint": "Atur gaya tautannya sesukamu. Alamat di setiap tautan memberi tahu webring.space situs mana yang sedang kamu buka. {link} menjelaskan setiap opsi.",
-    "docs": "Dokumentasi pengembang"
+    "docs": "Dokumentasi pengembang",
+    "title": "Langkah terakhir: pasang tautan di situsmu",
+    "found": "Tautan cincin ditemukan",
+    "missing": "Belum ada tautan cincin",
+    "unreachable": "Situs tidak dapat diperiksa",
+    "check": "Periksa situsku",
+    "missingBody": "Kami membuka alamat situsmu dan tidak menemukan tautan cincin ini. Jika baru saja kamu tambahkan, tunggu sampai situsmu diperbarui lalu periksa lagi. Tautan yang baru muncul setelah skrip berjalan tidak bisa ditemukan."
   },
   "profile": {
     "mine": "Webring saya",

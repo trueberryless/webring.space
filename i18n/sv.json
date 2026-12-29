@@ -147,7 +147,7 @@
     "titleRequired": "Ge din sajt ett namn.",
     "siteDescription": "Kort beskrivning",
     "submit": "Lägg till min sajt",
-    "joined": "Din sajt är med i ringen",
+    "joined": "Tillagd. Sätt nu länkarna på din webbplats",
     "requested": "Din förfrågan skickades till ringens ägare",
     "yourSite": "Din sajt",
     "listed": "Listad",
@@ -156,7 +156,8 @@
     "edit": "Redigera sajt",
     "leave": "Lämna ringen",
     "leaveConfirm": "Ta bort din sajt från den här ringen?",
-    "left": "Din sajt har lämnat ringen"
+    "left": "Din sajt har lämnat ringen",
+    "twoSteps": "Du går med i två steg. Lägg till din webbplats här och sätt sedan ringens länkar på den. Utan länkarna kan besökare på din webbplats inte gå vidare till nästa."
   },
   "members": {
     "title": "Sajter",
@@ -183,7 +184,13 @@
     "copy": "Kopiera kod",
     "copied": "Kopierad",
     "hint": "Styla länkarna hur du vill. Adressen i varje länk talar om för webring.space vilken sajt du är på. {link} förklarar alla alternativ.",
-    "docs": "Utvecklardokumentationen"
+    "docs": "Utvecklardokumentationen",
+    "title": "Sista steget: sätt länkarna på din webbplats",
+    "found": "Ringens länkar hittades",
+    "missing": "Inga ringlänkar än",
+    "unreachable": "Webbplatsen kunde inte kontrolleras",
+    "check": "Kontrollera min webbplats",
+    "missingBody": "Vi öppnade adressen till din webbplats och hittade inga länkar från den här ringen. Om du precis har lagt till dem, vänta tills webbplatsen är uppdaterad och kontrollera igen. Länkar som visas först när ett skript har körts kan inte hittas."
   },
   "profile": {
     "mine": "Mina webbringar",

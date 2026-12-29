@@ -147,7 +147,7 @@
     "titleRequired": "Geef je site een naam.",
     "siteDescription": "Korte beschrijving",
     "submit": "Mijn site toevoegen",
-    "joined": "Je site zit in de ring",
+    "joined": "Toegevoegd. Zet nu de links op je site",
     "requested": "Je verzoek is naar de eigenaar van de ring gestuurd",
     "yourSite": "Jouw site",
     "listed": "Vermeld",
@@ -156,7 +156,8 @@
     "edit": "Site bewerken",
     "leave": "Ring verlaten",
     "leaveConfirm": "Je site uit deze ring halen?",
-    "left": "Je site heeft de ring verlaten"
+    "left": "Je site heeft de ring verlaten",
+    "twoSteps": "Meedoen gaat in twee stappen. Voeg je site hier toe en zet daarna de links van de ring erop. Zonder die links kunnen bezoekers van je site niet door naar de volgende."
   },
   "members": {
     "title": "Sites",
@@ -183,7 +184,13 @@
     "copy": "Code kopiëren",
     "copied": "Gekopieerd",
     "hint": "Geef de links elke stijl die je wilt. Het adres in elke link vertelt webring.space op welke site je bent. De {link} leggen elke optie uit.",
-    "docs": "documentatie voor ontwikkelaars"
+    "docs": "documentatie voor ontwikkelaars",
+    "title": "Laatste stap: zet de links op je site",
+    "found": "Ringlinks gevonden",
+    "missing": "Nog geen ringlinks",
+    "unreachable": "Site kon niet worden gecontroleerd",
+    "check": "Mijn site controleren",
+    "missingBody": "We hebben het adres van je site geopend en geen links van deze ring gevonden. Heb je ze net toegevoegd, wacht dan tot je site is bijgewerkt en controleer opnieuw. Links die pas verschijnen nadat een script draait, kunnen niet worden gevonden."
   },
   "profile": {
     "mine": "Mijn webrings",

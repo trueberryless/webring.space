@@ -147,7 +147,7 @@
     "titleRequired": "Beri nama kepada laman anda.",
     "siteDescription": "Penerangan ringkas",
     "submit": "Tambah laman saya",
-    "joined": "Laman anda kini dalam ring",
+    "joined": "Ditambah. Sekarang letakkan pautan pada laman anda",
     "requested": "Permintaan anda telah dihantar kepada pemilik ring",
     "yourSite": "Laman anda",
     "listed": "Tersenarai",
@@ -156,7 +156,8 @@
     "edit": "Sunting laman",
     "leave": "Keluar dari ring",
     "leaveConfirm": "Keluarkan laman anda dari ring ini?",
-    "left": "Laman anda telah keluar dari ring"
+    "left": "Laman anda telah keluar dari ring",
+    "twoSteps": "Menyertai mengambil dua langkah. Tambah laman anda di sini, kemudian letakkan pautan gelang padanya. Tanpa pautan, pelawat laman anda tidak boleh terus ke laman seterusnya."
   },
   "members": {
     "title": "Laman",
@@ -183,7 +184,13 @@
     "copy": "Salin kod",
     "copied": "Disalin",
     "hint": "Gayakan pautan mengikut citarasa anda. Alamat dalam setiap pautan memberitahu webring.space laman mana yang anda berada. {link} menerangkan setiap pilihan.",
-    "docs": "Dokumentasi pembangun"
+    "docs": "Dokumentasi pembangun",
+    "title": "Langkah terakhir: letakkan pautan pada laman anda",
+    "found": "Pautan gelang ditemui",
+    "missing": "Belum ada pautan gelang",
+    "unreachable": "Laman tidak dapat disemak",
+    "check": "Semak laman saya",
+    "missingBody": "Kami membuka alamat laman anda dan tidak menemui pautan gelang ini. Jika anda baru menambahnya, tunggu sehingga laman anda dikemas kini dan semak semula. Pautan yang hanya muncul selepas skrip dijalankan tidak dapat ditemui."
   },
   "profile": {
     "mine": "Webring saya",

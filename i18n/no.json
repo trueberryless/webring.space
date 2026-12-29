@@ -147,7 +147,7 @@
     "titleRequired": "Gi siden din et navn.",
     "siteDescription": "Kort beskrivelse",
     "submit": "Legg til siden min",
-    "joined": "Siden din er med i ringen",
+    "joined": "Lagt til. Sett nå lenkene på nettstedet ditt",
     "requested": "Forespørselen din ble sendt til eieren av ringen",
     "yourSite": "Siden din",
     "listed": "Oppført",
@@ -156,7 +156,8 @@
     "edit": "Rediger side",
     "leave": "Forlat ringen",
     "leaveConfirm": "Ta siden din ut av denne ringen?",
-    "left": "Siden din har forlatt ringen"
+    "left": "Siden din har forlatt ringen",
+    "twoSteps": "Du blir med i to trinn. Legg til nettstedet ditt her, og sett så ringlenkene på det. Uten lenkene kan ikke besøkende gå videre fra nettstedet ditt til det neste."
   },
   "members": {
     "title": "Sider",
@@ -183,7 +184,13 @@
     "copy": "Kopier kode",
     "copied": "Kopiert",
     "hint": "Style lenkene slik du vil. Adressen i hver lenke forteller webring.space hvilken side du er på. {link} forklarer alle valg.",
-    "docs": "Utviklerdokumentasjonen"
+    "docs": "Utviklerdokumentasjonen",
+    "title": "Siste trinn: sett lenkene på nettstedet ditt",
+    "found": "Ringlenker funnet",
+    "missing": "Ingen ringlenker ennå",
+    "unreachable": "Nettstedet kunne ikke sjekkes",
+    "check": "Sjekk nettstedet mitt",
+    "missingBody": "Vi åpnet adressen til nettstedet ditt og fant ingen lenker fra denne ringen. Hvis du nettopp la dem til, vent til nettstedet er oppdatert og sjekk igjen. Lenker som først vises etter at et skript har kjørt, kan ikke finnes."
   },
   "profile": {
     "mine": "Mine webringer",

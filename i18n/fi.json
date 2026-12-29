@@ -147,7 +147,7 @@
     "titleRequired": "Anna sivustollesi nimi.",
     "siteDescription": "Lyhyt kuvaus",
     "submit": "Lisää sivustoni",
-    "joined": "Sivustosi on ringissä",
+    "joined": "Lisätty. Laita nyt linkit sivustollesi",
     "requested": "Pyyntösi lähetettiin ringin omistajalle",
     "yourSite": "Sivustosi",
     "listed": "Listattu",
@@ -156,7 +156,8 @@
     "edit": "Muokkaa sivustoa",
     "leave": "Poistu ringistä",
     "leaveConfirm": "Poistetaanko sivustosi tästä ringistä?",
-    "left": "Sivustosi poistui ringistä"
+    "left": "Sivustosi poistui ringistä",
+    "twoSteps": "Liittymisessä on kaksi vaihetta. Lisää sivustosi tähän ja laita sitten renkaan linkit sivustollesi. Ilman linkkejä sivustosi kävijät eivät pääse seuraavalle."
   },
   "members": {
     "title": "Sivustot",
@@ -183,7 +184,13 @@
     "copy": "Kopioi koodi",
     "copied": "Kopioitu",
     "hint": "Muotoile linkit haluamallasi tavalla. Kunkin linkin osoite kertoo webring.spacelle, millä sivustolla olet. {link} selittää jokaisen vaihtoehdon.",
-    "docs": "Kehittäjädokumentaatio"
+    "docs": "Kehittäjädokumentaatio",
+    "title": "Viimeinen vaihe: laita linkit sivustollesi",
+    "found": "Renkaan linkit löytyivät",
+    "missing": "Ei vielä renkaan linkkejä",
+    "unreachable": "Sivustoa ei voitu tarkistaa",
+    "check": "Tarkista sivustoni",
+    "missingBody": "Avasimme sivustosi osoitteen emmekä löytäneet tämän renkaan linkkejä. Jos lisäsit ne juuri, odota, että sivustosi päivittyy, ja tarkista uudelleen. Linkkejä, jotka ilmestyvät vasta skriptin suorituksen jälkeen, ei voida löytää."
   },
   "profile": {
     "mine": "Omat webringit",

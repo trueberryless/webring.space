@@ -147,7 +147,7 @@
     "titleRequired": "Dai un nome al tuo sito.",
     "siteDescription": "Breve descrizione",
     "submit": "Aggiungi il mio sito",
-    "joined": "Il tuo sito è nel ring",
+    "joined": "Aggiunto. Ora metti i link sul tuo sito",
     "requested": "La tua richiesta è stata inviata a chi gestisce il ring",
     "yourSite": "Il tuo sito",
     "listed": "In elenco",
@@ -156,7 +156,8 @@
     "edit": "Modifica sito",
     "leave": "Lascia il ring",
     "leaveConfirm": "Togliere il tuo sito da questo ring?",
-    "left": "Il tuo sito ha lasciato il ring"
+    "left": "Il tuo sito ha lasciato il ring",
+    "twoSteps": "Per unirsi servono due passaggi. Aggiungi qui il tuo sito, poi inserisci i link dell'anello. Senza i link, chi arriva sul tuo sito non può passare al successivo."
   },
   "members": {
     "title": "Siti",
@@ -183,7 +184,13 @@
     "copy": "Copia codice",
     "copied": "Copiato",
     "hint": "Dai ai link lo stile che preferisci. L'indirizzo in ogni link dice a webring.space su quale sito ti trovi. La {link} spiega ogni opzione.",
-    "docs": "documentazione per sviluppatori"
+    "docs": "documentazione per sviluppatori",
+    "title": "Ultimo passaggio: metti i link sul tuo sito",
+    "found": "Link dell'anello trovati",
+    "missing": "Ancora nessun link dell'anello",
+    "unreachable": "Impossibile controllare il sito",
+    "check": "Controlla il mio sito",
+    "missingBody": "Abbiamo aperto l'indirizzo del tuo sito e non abbiamo trovato link di questo anello. Se li hai appena aggiunti, aspetta che il sito si aggiorni e controlla di nuovo. I link che compaiono solo dopo l'esecuzione di uno script non possono essere trovati."
   },
   "profile": {
     "mine": "I miei webring",

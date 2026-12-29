@@ -147,7 +147,7 @@
     "titleRequired": "Hãy đặt tên cho trang của bạn.",
     "siteDescription": "Mô tả ngắn",
     "submit": "Thêm trang của tôi",
-    "joined": "Trang của bạn đã vào vòng",
+    "joined": "Đã thêm. Giờ hãy đặt liên kết lên trang của bạn",
     "requested": "Yêu cầu của bạn đã được gửi tới chủ vòng",
     "yourSite": "Trang của bạn",
     "listed": "Đã hiển thị",
@@ -156,7 +156,8 @@
     "edit": "Sửa trang",
     "leave": "Rời vòng",
     "leaveConfirm": "Đưa trang của bạn ra khỏi vòng này?",
-    "left": "Trang của bạn đã rời vòng"
+    "left": "Trang của bạn đã rời vòng",
+    "twoSteps": "Tham gia gồm hai bước. Thêm trang của bạn tại đây, rồi đặt các liên kết của vòng lên trang. Không có liên kết, khách đến trang của bạn không thể sang trang tiếp theo."
   },
   "members": {
     "title": "Trang",
@@ -183,7 +184,13 @@
     "copy": "Sao chép mã",
     "copied": "Đã sao chép",
     "hint": "Tạo kiểu cho liên kết theo ý bạn. Địa chỉ trong mỗi liên kết cho webring.space biết bạn đang ở trang nào. {link} giải thích mọi tùy chọn.",
-    "docs": "Tài liệu cho nhà phát triển"
+    "docs": "Tài liệu cho nhà phát triển",
+    "title": "Bước cuối: đặt liên kết lên trang của bạn",
+    "found": "Đã tìm thấy liên kết của vòng",
+    "missing": "Chưa có liên kết của vòng",
+    "unreachable": "Không thể kiểm tra trang",
+    "check": "Kiểm tra trang của tôi",
+    "missingBody": "Chúng tôi đã mở địa chỉ trang của bạn và không thấy liên kết nào của vòng này. Nếu bạn vừa thêm, hãy đợi trang cập nhật rồi kiểm tra lại. Không thể tìm thấy các liên kết chỉ hiện ra sau khi chạy script."
   },
   "profile": {
     "mine": "Webring của tôi",

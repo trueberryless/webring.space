@@ -147,7 +147,7 @@
     "titleRequired": "Gib deiner Seite einen Namen.",
     "siteDescription": "Kurze Beschreibung",
     "submit": "Meine Seite hinzufügen",
-    "joined": "Deine Seite ist im Ring",
+    "joined": "Hinzugefügt. Setze jetzt die Links auf deine Website",
     "requested": "Deine Anfrage wurde an die Person geschickt, der der Ring gehört",
     "yourSite": "Deine Seite",
     "listed": "Gelistet",
@@ -156,7 +156,8 @@
     "edit": "Seite bearbeiten",
     "leave": "Ring verlassen",
     "leaveConfirm": "Deine Seite aus diesem Ring nehmen?",
-    "left": "Deine Seite hat den Ring verlassen"
+    "left": "Deine Seite hat den Ring verlassen",
+    "twoSteps": "Beitreten geht in zwei Schritten: Füge deine Website hier hinzu und setze dann die Ring-Links auf deine Website. Ohne die Links kommen Besucher von deiner Website nicht zur nächsten weiter."
   },
   "members": {
     "title": "Seiten",
@@ -183,7 +184,13 @@
     "copy": "Code kopieren",
     "copied": "Kopiert",
     "hint": "Gestalte die Links, wie du magst. Die Adresse in jedem Link sagt webring.space, auf welcher Seite du bist. Die {link} erklären jede Option.",
-    "docs": "Entwickler-Docs"
+    "docs": "Entwickler-Docs",
+    "title": "Letzter Schritt: Setze die Links auf deine Website",
+    "found": "Ring-Links gefunden",
+    "missing": "Noch keine Ring-Links",
+    "unreachable": "Website konnte nicht geprüft werden",
+    "check": "Meine Website prüfen",
+    "missingBody": "Wir haben die Adresse deiner Website geöffnet und keine Links dieses Rings gefunden. Wenn du sie gerade erst eingefügt hast, warte, bis deine Website aktualisiert ist, und prüfe noch einmal. Links, die erst durch ein Skript erscheinen, können nicht gefunden werden."
   },
   "profile": {
     "mine": "Meine Webringe",

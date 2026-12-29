@@ -147,7 +147,7 @@
     "titleRequired": "Donne un nom à ton site.",
     "siteDescription": "Courte description",
     "submit": "Ajouter mon site",
-    "joined": "Ton site fait partie du ring",
+    "joined": "Ajouté. Placez maintenant les liens sur votre site",
     "requested": "Ta demande a été envoyée à la personne qui gère le ring",
     "yourSite": "Ton site",
     "listed": "Affiché",
@@ -156,7 +156,8 @@
     "edit": "Modifier le site",
     "leave": "Quitter le ring",
     "leaveConfirm": "Retirer ton site de ce ring ?",
-    "left": "Ton site a quitté le ring"
+    "left": "Ton site a quitté le ring",
+    "twoSteps": "Rejoindre un anneau se fait en deux étapes. Ajoutez votre site ici, puis placez-y les liens de l’anneau. Sans ces liens, les visiteurs de votre site ne peuvent pas passer au suivant."
   },
   "members": {
     "title": "Sites",
@@ -183,7 +184,13 @@
     "copy": "Copier le code",
     "copied": "Copié",
     "hint": "Stylise les liens comme tu veux. L'adresse dans chaque lien indique à webring.space sur quel site tu te trouves. La {link} explique chaque option.",
-    "docs": "documentation pour développeurs"
+    "docs": "documentation pour développeurs",
+    "title": "Dernière étape : placez les liens sur votre site",
+    "found": "Liens de l’anneau trouvés",
+    "missing": "Pas encore de liens de l’anneau",
+    "unreachable": "Impossible de vérifier le site",
+    "check": "Vérifier mon site",
+    "missingBody": "Nous avons ouvert l’adresse de votre site sans y trouver de lien de cet anneau. Si vous venez de les ajouter, attendez que votre site soit à jour et vérifiez à nouveau. Les liens qui n’apparaissent qu’après l’exécution d’un script ne peuvent pas être trouvés."
   },
   "profile": {
     "mine": "Mes webrings",

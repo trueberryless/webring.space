@@ -21,6 +21,7 @@ export const privateRings = createPrivateRings(
 
 const ACTOR_RE = /^(did:[a-z]+:[a-zA-Z0-9._:%-]+|([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*)$/i
 const RKEY_RE = /^[a-zA-Z0-9._:~-]{1,512}$/
+const SITE_URI_RE = /^at:\/\/did:[a-z]+:[a-zA-Z0-9._:%-]+\/space\.webring\.site\/[a-zA-Z0-9._:~-]{1,512}$/
 const DID_RE = /^did:[a-z]+:[a-zA-Z0-9._:%-]+$/
 
 export function actorParam(event: H3Event): string {
@@ -39,6 +40,14 @@ export function rkeyParam(event: H3Event): string {
   const rkey = getRouterParam(event, 'rkey') ?? ''
   if (!RKEY_RE.test(rkey)) throw new HTTPError({ status: 400, message: 'That is not a record key.' })
   return rkey
+}
+
+export function siteQuery(event: H3Event): string {
+  const { site } = getQuery(event)
+  if (typeof site !== 'string' || !SITE_URI_RE.test(site)) {
+    throw new HTTPError({ status: 400, message: 'That is not the address of a site record.' })
+  }
+  return site
 }
 
 export function wantsFresh(event: H3Event): boolean {
