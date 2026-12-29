@@ -391,6 +391,26 @@
     "home": "Naar de startpagina",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Wie hem beheert",
+    "me": "Alleen jij",
+    "meHint": "Jij zorgt voor de ring en bepaalt wie mee mag doen.",
+    "group": "Een Atmosphere-groep",
+    "groupHint": "Leden van de groep kunnen hun sites toevoegen en de beheerders zorgen samen voor de ring.",
+    "handle": "Handle van de groep",
+    "handleRequired": "Vul de handle van de groep in.",
+    "window": "De server van de groep opent in een nieuw venster. Log daar in als beheerder van de groep om de ring toe te staan.",
+    "notGroup": "Dit account is geen Atmosphere-groep.",
+    "notAdmin": "De groep stond dit niet toe. Vraag het aan een van de beheerders.",
+    "closed": "Deze groep laat alleen genodigden toe.",
+    "badge": "Voor leden van een groep",
+    "manage": "Beheren als de groep",
+    "joinNote": "Deze ring is van een groep. Ben je nog geen lid, dan vraag je met je site ook aan om lid te worden van de groep.",
+    "pending": "Je hebt gevraagd om lid te worden van de groep. Voeg je site opnieuw toe zodra de beheerders je toelaten.",
+    "access": "Groepsringen hebben toestemming nodig om lid te worden van groepen en je site daar op te slaan.",
+    "allow": "Groepsringen toestaan",
+    "listTitle": "Groepsringen"
+  },
   "private": {
     "title": "Privé-webring",
     "badge": "Privé",

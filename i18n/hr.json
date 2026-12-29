@@ -391,6 +391,26 @@
     "home": "Na početnu stranicu",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Tko ga vodi",
+    "me": "Samo ti",
+    "meHint": "Ti brineš o ringu i odlučuješ tko se može pridružiti.",
+    "group": "Atmosphere grupa",
+    "groupHint": "Članovi grupe mogu dodati svoje stranice, a njezini administratori zajedno brinu o ringu.",
+    "handle": "Korisničko ime grupe",
+    "handleRequired": "Upiši korisničko ime grupe.",
+    "window": "Poslužitelj grupe otvara se u novom prozoru. Prijavi se ondje kao administrator grupe da dopustiš ring.",
+    "notGroup": "Ovaj račun nije Atmosphere grupa.",
+    "notAdmin": "Grupa to nije dopustila. Pitaj nekog od njezinih administratora.",
+    "closed": "Ova grupa prima samo pozvane ljude.",
+    "badge": "Za članove grupe",
+    "manage": "Upravljaj kao grupa",
+    "joinNote": "Ovaj ring pripada grupi. Ako još nisi član, dodavanjem stranice tražiš i pristup grupi.",
+    "pending": "Zatražen je pristup grupi. Dodaj svoju stranicu ponovno kad te administratori prime.",
+    "access": "Grupni ringovi trebaju dopuštenje za pridruživanje grupama i spremanje tvoje stranice ondje.",
+    "allow": "Dopusti grupne ringove",
+    "listTitle": "Grupni ringovi"
+  },
   "private": {
     "title": "Privatni webring",
     "badge": "Privatni",

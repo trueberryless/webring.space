@@ -19,6 +19,10 @@ export function createFakeNetwork(data: FakeNetworkData = {}): Network & { calls
       calls.push(`identity ${identifier}`)
       return identities.find((i) => i.did === identifier || i.handle === identifier) ?? null
     },
+    async describeHost(service) {
+      calls.push(`host ${service}`)
+      return `did:web:${new URL(service).host}`
+    },
     async getBlob(identity, cid) {
       calls.push(`blob ${identity.did} ${cid}`)
       return data.blobs?.[`${identity.did} ${cid}`] ?? null

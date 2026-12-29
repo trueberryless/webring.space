@@ -65,6 +65,34 @@ export function rememberIdentity(user: AuthUser | null): void {
   } catch {}
 }
 
+const GROUPS_KEY = 'webring-groups'
+
+export function rememberedGroups(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '[]')
+    return Array.isArray(parsed) ? parsed.filter((did) => typeof did === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+export function rememberGroup(did: string): void {
+  saveGroups([...new Set([...rememberedGroups(), did])])
+}
+
+export async function disconnectGroups(oauth: BrowserOAuth | null): Promise<void> {
+  const groups = rememberedGroups()
+  saveGroups([])
+  await Promise.allSettled(groups.map((did) => oauth?.revoke(did)))
+}
+
+function saveGroups(dids: readonly string[]): void {
+  try {
+    if (dids.length) localStorage.setItem(GROUPS_KEY, JSON.stringify(dids))
+    else localStorage.removeItem(GROUPS_KEY)
+  } catch {}
+}
+
 export type PrivateAccess = 'unknown' | 'granted' | 'missing'
 
 export function usePrivateAccess() {
@@ -73,6 +101,14 @@ export function usePrivateAccess() {
 
 export function useUploadAccess() {
   return useState<PrivateAccess>('webring-upload-access', () => 'unknown')
+}
+
+export function useGroupAccess() {
+  return useState<PrivateAccess>('webring-group-access', () => 'unknown')
+}
+
+export function requestGroupAccess(): Promise<void> {
+  return reauthorize(false)
 }
 
 export function requestPrivateAccess(): Promise<void> {
@@ -129,6 +165,7 @@ export async function signOut(): Promise<void> {
   const user = useAuthUser()
   try {
     const oauth = user.value ? await loadOAuth() : null
+    await disconnectGroups(oauth)
     if (oauth && user.value) await oauth.revoke(user.value.did)
   } catch {}
   rememberIdentity(null)

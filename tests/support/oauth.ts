@@ -10,6 +10,9 @@ export const oauth = {
   revoke: vi.fn(async () => undefined),
   client: {
     readCallbackParams: vi.fn((): URLSearchParams | null => null),
+    signInPopup: vi.fn(async (_identifier: string, _options?: unknown): Promise<unknown> =>
+      createSession('did:plc:group'),
+    ),
     restore: vi.fn(async (did: string, _refresh?: boolean): Promise<unknown> => createSession(did)),
   },
 }

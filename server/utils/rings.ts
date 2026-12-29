@@ -13,8 +13,11 @@ import {
 import type { LinkStatus } from '../../shared/webring/links'
 import { hasRingLinks } from '../../shared/webring/links'
 import { createCache } from './cache'
+import { blockedAccounts, groupMembers, parseGroupSiteUri } from '../../shared/webring/group'
+import type { GroupSource } from './group-space'
 import type { Hidden } from './hidden'
 import { parseHidden } from './hidden'
+import { mapLimit } from './map-limit'
 import type { Identity, Network } from './network'
 
 const RING = 'space.webring.ring'
@@ -26,20 +29,6 @@ const DIRECTORY_SOURCE = `${RING}:directory`
 const RING_TTL_MS = 60 * 1000
 const SUMMARY_TTL_MS = 5 * 60 * 1000
 const LINKS_TTL_MS = 5 * 60 * 1000
-const CONCURRENCY = 8
-
-async function mapLimit<T, R>(items: readonly T[], fn: (item: T) => Promise<R>): Promise<R[]> {
-  const results: R[] = Array.from({ length: items.length })
-  let next = 0
-  async function worker() {
-    while (next < items.length) {
-      const index = next++
-      results[index] = await fn(items[index]!)
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker))
-  return results
-}
 
 function summarize(ring: RingView): RingSummary {
   return {
@@ -57,7 +46,9 @@ function summarize(ring: RingView): RingSummary {
   }
 }
 
-export function createRings(network: Network, hidden: Hidden = parseHidden('')) {
+const NO_GROUPS: GroupSource = { read: async () => [] }
+
+export function createRings(network: Network, hidden: Hidden = parseHidden(''), groups: GroupSource = NO_GROUPS) {
   const identities = createCache<Identity | null>(RING_TTL_MS)
   const rings = createCache<RingView | null>(RING_TTL_MS)
   const summaries = createCache<RingSummary | null>(SUMMARY_TTL_MS)
@@ -91,6 +82,29 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
     const record = await network.getRecord(uri)
     const value = record ? normalizeRing(record.value) : null
     if (!record || !value) return null
+
+    if (value.joinPolicy === 'group') {
+      const [records, blocks, groupHost] = await Promise.all([
+        groups.read({ authority: owner.did, skey: rkey }),
+        network.listRecords(owner, BLOCK),
+        network.describeHost(owner.pds).catch(() => null),
+      ])
+      const blocked = blockedAccounts(uri, blocks)
+      return {
+        uri,
+        cid: record.cid,
+        did: owner.did,
+        rkey,
+        ...(owner.handle ? { handle: owner.handle } : {}),
+        ...value,
+        ...(groupHost ? { groupHost } : {}),
+        members: groupMembers({ authority: owner.did, skey: rkey }, records).filter(
+          (member) => !blocked.includes(member.did) && !hidden.account(member.did),
+        ),
+        pending: [],
+        blocked,
+      }
+    }
 
     const [sites, accepts, blocks] = await Promise.all([
       sitesOf(uri),
@@ -180,14 +194,29 @@ export function createRings(network: Network, hidden: Hidden = parseHidden('')) 
     }
   }
 
-  async function loadLinks(identifier: string, rkey: string, siteUri: string): Promise<LinkStatus | null> {
-    const owner = await identity(identifier)
-    if (!owner || hidden.ring(owner.did, rkey) || hidden.account(authorOf(siteUri))) return null
+  async function siteUrl(owner: Identity, rkey: string, siteUri: string): Promise<string | null> {
+    if (parseGroupSiteUri(siteUri)) {
+      const ring = await getRing(owner.did, rkey)
+      return ring?.members.find((member) => member.uri === siteUri)?.url ?? null
+    }
     const record = await network.getRecord(siteUri)
     const site = record ? normalizeSite(record.value) : null
-    if (site?.ring?.uri !== ringUri(owner.did, rkey)) return null
+    return site?.ring?.uri === ringUri(owner.did, rkey) ? site.url : null
+  }
 
-    const html = await network.readPage(site.url).catch(() => null)
+  async function loadLinks(identifier: string, rkey: string, siteUri: string): Promise<LinkStatus | null> {
+    const owner = await identity(identifier)
+    if (
+      !owner ||
+      hidden.ring(owner.did, rkey) ||
+      hidden.account(parseGroupSiteUri(siteUri)?.repo ?? authorOf(siteUri))
+    ) {
+      return null
+    }
+    const url = await siteUrl(owner, rkey, siteUri)
+    if (!url) return null
+
+    const html = await network.readPage(url).catch(() => null)
     if (html === null) return 'unreachable'
     return hasRingLinks(html, [owner.did, ...(owner.handle ? [owner.handle] : [])], rkey) ? 'found' : 'missing'
   }

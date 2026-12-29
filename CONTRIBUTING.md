@@ -54,12 +54,25 @@ Open the [review page](https://webring.space/translations/review), pick your lan
 
 Everything lives in the accounts of the people who use it, as public records under `space.webring`, defined in [`shared/atproto/lexicons.ts`](shared/atproto/lexicons.ts):
 
-- `space.webring.ring` is a ring, in the repo of the account that started it. Its `joinPolicy` is `open` or `approval`. A ring with `directory: "https://webring.space"` is listed on the explore page; without it the ring is unlisted, but anyone with the link can see and join it.
+- `space.webring.ring` is a ring, in the repo of the account that started it. Its `joinPolicy` is `open`, `approval` or `group`. A ring with `directory: "https://webring.space"` is listed on the explore page; without it the ring is unlisted, but anyone with the link can see and join it.
 - `space.webring.site` is a website in a ring, in the repo of the person who added it. It points at the ring with a strong reference. Sites are ordered by their `createdAt`, so the ring keeps its order when someone edits their site.
 - `space.webring.accept` is the owner accepting a site into an `approval` ring. The owner's own sites are always listed.
 - `space.webring.block` is the owner removing an account from a ring. Its sites are hidden in both kinds of rings until the block is deleted.
 
 Private rings live in a `space.webring.private` space instead, with the ring's record key as the space key and a member list policy. The owner writes the ring record (`joinPolicy: "invite"`) into the space, invites people by adding them to the member list, and every member writes their `space.webring.site` records to their own repo in the space. Only members can see the ring. The browser talks to private rings with [`@atproto/lex-space`](https://npmx.dev/package/@atproto/lex-space) in [`app/utils/private-backend.ts`](app/utils/private-backend.ts), which needs the `space:space.webring.private` OAuth scopes. Accounts that signed in before see an "Allow private rings" button, and a PDS that refuses the scopes falls back to public rings only.
+
+### Rings of an Atmosphere group
+
+A ring can also belong to an [Atmosphere group](https://atmospheregroups.org/spec/), an account that several people run together. Its `space.webring.ring` record has `joinPolicy: "group"` and lives in the public repo of the group, so the explore page, ring links and icons work like for any other ring. The sites live in the `space.webring.group` space of the group, with the record key of the ring as the space key. The space is readable by anyone, but the group's host only lists sites of accounts with the `member` or `admin` role, so a site disappears when its owner leaves the group.
+
+- To create or manage such a ring, an admin signs in as the group in a popup at the group's host ([`app/composables/useGroupRings.ts`](app/composables/useGroupRings.ts)). They stay signed in to webring.space with their own account. The app asks the group only for the `groupAccountScopes` in [`shared/atproto/collections.ts`](shared/atproto/collections.ts).
+- To add a site, the browser calls `org.atgrp.requestJoin` as the visitor. Once the group has admitted them, the `space.webring.site` record goes into their own repo in the space. This needs the `groupScopes`, and accounts that signed in before see an "Allow group rings" button.
+- Admins can remove a site with a `space.webring.block` record in the group's repo. This does not remove its owner from the group.
+- The appview reads the space without an account in [`server/utils/group-space.ts`](server/utils/group-space.ts).
+
+Only hosts that serve the `org.atgrp.*` lexicons work. The spec is still in beta, and a PDS only grants access to `space.webring.group` once its lexicon is published.
+
+### The appview
 
 The appview in [`server/utils`](server/utils) has no database. Everything public comes from [Constellation](https://constellation.microcosm.blue) and [Slingshot](https://slingshot.microcosm.blue): the explore page lists the newest backlinks to `https://webring.space` from `space.webring.ring:directory`, a ring's sites are the backlinks to the ring from `space.webring.site:ring.uri`, and records and handles are read through Slingshot. The owner's accepts and blocks come straight from their PDS. Constellation only indexes links, which is why a ring has to link the directory to be listed. The membership rules are plain functions in [`shared/webring/ring.ts`](shared/webring/ring.ts).
 

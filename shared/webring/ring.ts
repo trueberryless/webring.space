@@ -1,7 +1,7 @@
 import type { Emblem, IconRef } from './icon'
 import { normalizeEmblem, normalizeIcon } from './icon'
 
-type JoinPolicy = 'open' | 'approval' | 'invite'
+type JoinPolicy = 'open' | 'approval' | 'invite' | 'group'
 
 export const DIRECTORY_URL = 'https://webring.space'
 
@@ -73,6 +73,7 @@ export interface RingView {
   emblem?: Emblem
   directory?: string
   joinPolicy: JoinPolicy
+  groupHost?: string
   createdAt: string
   members: Member[]
   pending: Member[]
@@ -109,7 +110,7 @@ export interface ActorView {
 export type Direction = 'next' | 'prev' | 'random'
 
 const EPOCH = new Date(0).toISOString()
-const JOIN_POLICIES: readonly JoinPolicy[] = ['open', 'approval', 'invite']
+const JOIN_POLICIES: readonly JoinPolicy[] = ['open', 'approval', 'invite', 'group']
 
 function str(value: unknown): string | undefined {
   return typeof value === 'string' && value ? value : undefined

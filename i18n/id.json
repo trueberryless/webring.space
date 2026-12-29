@@ -391,6 +391,26 @@
     "home": "Ke halaman awal",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Siapa yang mengelola",
+    "me": "Hanya kamu",
+    "meHint": "Kamu mengurus ring ini dan menentukan siapa yang bisa bergabung.",
+    "group": "Grup Atmosphere",
+    "groupHint": "Anggota grup bisa menambahkan situs mereka, dan para adminnya mengurus ring bersama.",
+    "handle": "Handle grup",
+    "handleRequired": "Masukkan handle grup.",
+    "window": "Server grup terbuka di jendela baru. Masuk di sana sebagai admin grup untuk mengizinkan ring ini.",
+    "notGroup": "Akun ini bukan grup Atmosphere.",
+    "notAdmin": "Grup tidak mengizinkan ini. Tanyakan kepada salah satu adminnya.",
+    "closed": "Grup ini hanya menerima orang yang diundang.",
+    "badge": "Untuk anggota grup",
+    "manage": "Kelola sebagai grup",
+    "joinNote": "Ring ini milik sebuah grup. Kalau kamu belum menjadi anggota, menambahkan situsmu juga meminta untuk bergabung dengan grup.",
+    "pending": "Kamu sudah meminta bergabung dengan grup. Tambahkan situsmu lagi setelah adminnya menerimamu.",
+    "access": "Ring grup butuh izin untuk bergabung dengan grup dan menyimpan situsmu di sana.",
+    "allow": "Izinkan ring grup",
+    "listTitle": "Ring grup"
+  },
   "private": {
     "title": "Webring privat",
     "badge": "Privat",

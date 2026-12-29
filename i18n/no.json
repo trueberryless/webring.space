@@ -391,6 +391,26 @@
     "home": "Gå til startsiden",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Hvem driver den",
+    "me": "Bare du",
+    "meHint": "Du tar vare på ringen og bestemmer hvem som kan bli med.",
+    "group": "En Atmosphere-gruppe",
+    "groupHint": "Medlemmer av gruppen kan legge til sidene sine, og administratorene tar vare på ringen sammen.",
+    "handle": "Brukernavnet til gruppen",
+    "handleRequired": "Skriv inn brukernavnet til gruppen.",
+    "window": "Serveren til gruppen åpnes i et nytt vindu. Logg inn der som administrator for gruppen for å tillate ringen.",
+    "notGroup": "Denne kontoen er ikke en Atmosphere-gruppe.",
+    "notAdmin": "Gruppen tillot ikke dette. Spør en av administratorene.",
+    "closed": "Denne gruppen slipper bare inn inviterte.",
+    "badge": "For medlemmer av en gruppe",
+    "manage": "Administrer som gruppen",
+    "joinNote": "Denne ringen tilhører en gruppe. Hvis du ikke er medlem ennå, ber du også om å bli med i gruppen når du legger til siden din.",
+    "pending": "Du har bedt om å bli med i gruppen. Legg til siden din igjen når administratorene har sluppet deg inn.",
+    "access": "Grupperinger trenger tillatelse til å bli med i grupper og lagre siden din der.",
+    "allow": "Tillat grupperinger",
+    "listTitle": "Grupperinger"
+  },
   "private": {
     "title": "Privat webring",
     "badge": "Privat",

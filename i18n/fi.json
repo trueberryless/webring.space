@@ -391,6 +391,26 @@
     "home": "Siirry etusivulle",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Kuka sitä ylläpitää",
+    "me": "Vain sinä",
+    "meHint": "Sinä huolehdit ringistä ja päätät, kuka voi liittyä.",
+    "group": "Atmosphere-ryhmä",
+    "groupHint": "Ryhmän jäsenet voivat lisätä sivustonsa, ja sen ylläpitäjät huolehtivat ringistä yhdessä.",
+    "handle": "Ryhmän käyttäjätunnus",
+    "handleRequired": "Kirjoita ryhmän käyttäjätunnus.",
+    "window": "Ryhmän palvelin avautuu uuteen ikkunaan. Kirjaudu siellä sisään ryhmän ylläpitäjänä ja salli ringi.",
+    "notGroup": "Tämä tili ei ole Atmosphere-ryhmä.",
+    "notAdmin": "Ryhmä ei sallinut tätä. Kysy joltakin sen ylläpitäjältä.",
+    "closed": "Tähän ryhmään pääsevät vain kutsutut.",
+    "badge": "Ryhmän jäsenille",
+    "manage": "Hallitse ryhmänä",
+    "joinNote": "Tämä ringi kuuluu ryhmälle. Jos et ole vielä jäsen, sivuston lisääminen lähettää samalla pyynnön liittyä ryhmään.",
+    "pending": "Pyysit päästä ryhmään. Lisää sivustosi uudelleen, kun ylläpitäjät ovat hyväksyneet sinut.",
+    "access": "Ryhmien ringit tarvitsevat luvan liittyä ryhmiin ja tallentaa sivustosi niihin.",
+    "allow": "Salli ryhmien ringit",
+    "listTitle": "Ryhmien ringit"
+  },
   "private": {
     "title": "Yksityinen webring",
     "badge": "Yksityinen",

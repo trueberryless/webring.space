@@ -1,3 +1,4 @@
+import { groupBackend } from '~/utils/group-rings'
 import { privateBackend } from '~/utils/private-rings'
 import { ringUri } from '~~/shared/webring/ring'
 
@@ -35,6 +36,14 @@ export function useDeleteAllData() {
     }
   }
 
+  async function deleteGroupSites() {
+    const backend = groupBackend()
+    if (!backend) return
+    for (const ref of await backend.discover().catch(() => [])) {
+      await retryOnRateLimit(() => backend.leave(ref))
+    }
+  }
+
   async function deleteAll(): Promise<void> {
     if (running.value) return
     const airspace = requireAirspace()
@@ -53,6 +62,7 @@ export function useDeleteAllData() {
       await deleteVault()
       done.value += 1
       await deletePrivateRings()
+      await deleteGroupSites()
 
       for (const { name, rkeys } of plan) {
         for (const chunk of chunks(rkeys)) {

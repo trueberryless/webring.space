@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { _markAuthReady, _setOAuth, loadOAuth, useAuthUser, useHydrated } from '~/composables/useAirspace'
 import airspacePlugin from '~/plugins/airspace.client'
+import { groupBackend } from '~/utils/group-rings'
 import { privateBackend } from '~/utils/private-rings'
 import hydratedPlugin from '~/plugins/hydrated.client'
 import { createBrowserOAuth, createSession, oauth } from '../support/oauth'
 import '../support/reset'
 
+vi.mock('~/utils/group-backend', () => ({ createGroupBackend: vi.fn(async () => ({})) }))
 vi.mock('~/utils/private-backend', () => ({ createPrivateBackend: vi.fn(async () => ({})) }))
 
 vi.mock('airspace', async (importOriginal) => {
@@ -85,6 +87,28 @@ describe('with a stored session', () => {
       await run(airspacePlugin)
       await vi.waitFor(() => expect(usePrivateAccess().value).toBe('granted'))
       expect(privateBackend()).not.toBeNull()
+    })
+
+    it('enables group rings when the session was granted the group scopes', async () => {
+      const { scopes } = await import('~~/shared/atproto/collections')
+      const granted = { ...createSession(), getTokenInfo: vi.fn(async () => ({ scope: scopes.join(' ') })) }
+      oauth.init.mockResolvedValue({ did: 'did:plc:me', session: granted })
+      await run(airspacePlugin)
+      await vi.waitFor(() => expect(useGroupAccess().value).toBe('granted'))
+      expect(groupBackend()).not.toBeNull()
+    })
+
+    it('keeps private rings and uploads when group rings fail', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => undefined)
+      const { createGroupBackend } = await import('~/utils/group-backend')
+      vi.mocked(createGroupBackend).mockRejectedValueOnce(new Error('broken'))
+      const { scopes } = await import('~~/shared/atproto/collections')
+      const granted = { ...createSession(), getTokenInfo: vi.fn(async () => ({ scope: scopes.join(' ') })) }
+      oauth.init.mockResolvedValue({ did: 'did:plc:me', session: granted })
+      await run(airspacePlugin)
+      await vi.waitFor(() => expect(useGroupAccess().value).toBe('missing'))
+      await vi.waitFor(() => expect(usePrivateAccess().value).toBe('granted'))
+      expect(useUploadAccess().value).toBe('granted')
     })
 
     it('knows whether the session may upload ring pictures', async () => {

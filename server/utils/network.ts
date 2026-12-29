@@ -56,6 +56,12 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
     return { did: doc.did, pds: doc.pds, ...(handle ? { handle } : {}) }
   }
 
+  async function describeHost(service: string): Promise<string | null> {
+    if (!isPublicService(service)) return null
+    const body = await json<{ did?: string }>(new URL('/xrpc/com.atproto.server.describeServer', service))
+    return body?.did ?? null
+  }
+
   async function getRecord(uri: string): Promise<RawRecord | null> {
     const [did, collection, rkey] = uri.replace(/^at:\/\//, '').split('/')
     if (!did || !collection || !rkey) return null
@@ -141,7 +147,7 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
     return null
   }
 
-  return { backlinks, getBlob, getRecord, listRecords, readPage, resolveIdentity }
+  return { backlinks, describeHost, getBlob, getRecord, listRecords, readPage, resolveIdentity }
 }
 
 export type Network = ReturnType<typeof createNetwork>

@@ -33,6 +33,7 @@ watchEffect(() => {
           />
         </div>
         <ProfileRings :actor="user.did" self />
+        <GroupRingList />
         <PrivateRingList />
       </template>
       <template #fallback>

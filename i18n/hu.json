@@ -391,6 +391,26 @@
     "home": "Ugrás a kezdőlapra",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Ki kezeli",
+    "me": "Csak te",
+    "meHint": "Te gondozod a ringet, és te döntöd el, ki csatlakozhat.",
+    "group": "Egy Atmosphere-csoport",
+    "groupHint": "A csoport tagjai hozzáadhatják az oldalukat, az adminjai pedig együtt gondozzák a ringet.",
+    "handle": "A csoport felhasználóneve",
+    "handleRequired": "Add meg a csoport felhasználónevét.",
+    "window": "A csoport szervere új ablakban nyílik meg. Jelentkezz be ott a csoport adminjaként, és engedélyezd a ringet.",
+    "notGroup": "Ez a fiók nem Atmosphere-csoport.",
+    "notAdmin": "A csoport ezt nem engedélyezte. Kérdezd meg az egyik adminját.",
+    "closed": "Ez a csoport csak meghívottakat fogad.",
+    "badge": "Egy csoport tagjainak",
+    "manage": "Kezelés a csoport nevében",
+    "joinNote": "Ez a ring egy csoporté. Ha még nem vagy tag, az oldalad hozzáadásával a csoporthoz is csatlakozást kérsz.",
+    "pending": "Csatlakozást kértél a csoporthoz. Add hozzá újra az oldaladat, ha az adminok beengedtek.",
+    "access": "A csoportos ringekhez engedély kell, hogy csoportokhoz csatlakozzanak, és ott elmentsék az oldaladat.",
+    "allow": "Csoportos ringek engedélyezése",
+    "listTitle": "Csoportos ringek"
+  },
   "private": {
     "title": "Privát webring",
     "badge": "Privát",

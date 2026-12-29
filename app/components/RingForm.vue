@@ -27,20 +27,33 @@ const homepage = ref(initial?.homepage ?? '')
 const joinPolicy = ref<RingInput['joinPolicy']>(initial?.joinPolicy ?? 'open')
 const icon = ref<IconChoice | null>(initial?.icon ?? null)
 const visibility = ref<RingVisibility>(mode === 'private' ? 'private' : (initial?.visibility ?? 'listed'))
+const runBy = ref<'me' | 'group'>(initial?.joinPolicy === 'group' ? 'group' : 'me')
+const group = ref('')
 const touched = ref(false)
 const form = useTemplateRef('form')
 
 const homepageInvalid = computed(() => Boolean(homepage.value.trim()) && !httpUrl(homepage.value))
-const valid = computed(() => Boolean(name.value.trim()) && !homepageInvalid.value)
+const groupHandle = computed(() => group.value.trim().replace(/^@/, ''))
+const groupMissing = computed(() => mode === 'new' && runBy.value === 'group' && !groupHandle.value)
+const valid = computed(() => Boolean(name.value.trim()) && !homepageInvalid.value && !groupMissing.value)
 const allowUpload = computed(() => visibility.value !== 'private')
 const privateBlocked = computed(() => visibility.value === 'private' && privateAccess.value !== 'granted')
 const visibilityItems = computed(() => [
   { value: 'listed', label: t('ringForm.listed'), description: t('ringForm.listedHint') },
   { value: 'unlisted', label: t('ringForm.unlisted'), description: t('ringForm.unlistedHint') },
-  ...(mode === 'new'
+  ...(mode === 'new' && runBy.value === 'me'
     ? [{ value: 'private', label: t('ringForm.private'), description: t('ringForm.privateHint') }]
     : []),
 ])
+
+const runByItems = computed(() => [
+  { value: 'me' as const, label: t('group.me'), description: t('group.meHint') },
+  { value: 'group' as const, label: t('group.group'), description: t('group.groupHint') },
+])
+
+watch(runBy, () => {
+  if (runBy.value === 'group' && visibility.value === 'private') visibility.value = 'listed'
+})
 
 const joinItems = computed(() => [
   { value: 'open' as const, label: t('ringForm.open'), description: t('ringForm.openHint') },
@@ -59,7 +72,8 @@ async function submit() {
     description: description.value.trim() || undefined,
     homepage: httpUrl(homepage.value),
     icon: allowUpload.value || icon.value?.kind === 'emblem' ? icon.value : null,
-    joinPolicy: joinPolicy.value,
+    joinPolicy: runBy.value === 'group' ? 'group' : joinPolicy.value,
+    ...(mode === 'new' && runBy.value === 'group' ? { group: groupHandle.value } : {}),
     visibility: visibility.value,
   })
 }
@@ -97,6 +111,29 @@ async function submit() {
       <UInput v-model="homepage" type="url" class="w-full" inputmode="url" dir="ltr" placeholder="https://" />
     </UFormField>
 
+    <div v-if="mode === 'new'" class="space-y-3">
+      <ChoiceList v-model="runBy" :legend="$t('group.runBy')" :items="runByItems" />
+      <UFormField
+        v-if="runBy === 'group'"
+        :label="$t('group.handle')"
+        name="group"
+        required
+        :help="$t('group.window')"
+        :error="touched && groupMissing ? $t('group.handleRequired') : undefined"
+      >
+        <div dir="ltr">
+          <UInput
+            v-model="group"
+            class="w-full"
+            icon="i-pixelarticons-at-sign"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          />
+        </div>
+      </UFormField>
+    </div>
+
     <div v-if="mode !== 'private'" class="space-y-2">
       <ChoiceList v-model="visibility" :legend="$t('ringForm.visibility')" :items="visibilityItems" />
       <UAlert
@@ -117,7 +154,7 @@ async function submit() {
     </div>
 
     <ChoiceList
-      v-if="visibility !== 'private'"
+      v-if="visibility !== 'private' && runBy === 'me'"
       v-model="joinPolicy"
       :legend="$t('ringForm.joinPolicy')"
       :items="joinItems"

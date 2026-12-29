@@ -391,6 +391,26 @@
     "home": "Prejsť na úvodnú stránku",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Kto ho spravuje",
+    "me": "Len ty",
+    "meHint": "Staráš sa o ring a rozhoduješ, kto sa môže pridať.",
+    "group": "Skupina na Atmosphere",
+    "groupHint": "Členovia skupiny môžu pridávať svoje weby a jej správcovia sa o ring starajú spoločne.",
+    "handle": "Handle skupiny",
+    "handleRequired": "Zadaj handle skupiny.",
+    "window": "Server skupiny sa otvorí v novom okne. Prihlás sa tam ako správca skupiny a ring povoľ.",
+    "notGroup": "Tento účet nie je skupina na Atmosphere.",
+    "notAdmin": "Skupina to nepovolila. Opýtaj sa niektorého z jej správcov.",
+    "closed": "Táto skupina prijíma len pozvaných ľudí.",
+    "badge": "Pre členov skupiny",
+    "manage": "Spravovať za skupinu",
+    "joinNote": "Tento ring patrí skupine. Ak ešte nie si členom, pridaním webu zároveň požiadaš o vstup do skupiny.",
+    "pending": "Tvoja žiadosť o vstup do skupiny je odoslaná. Keď ťa správcovia prijmú, pridaj svoj web znova.",
+    "access": "Skupinové ringy potrebujú povolenie vstupovať do skupín a ukladať tam tvoj web.",
+    "allow": "Povoliť skupinové ringy",
+    "listTitle": "Skupinové ringy"
+  },
   "private": {
     "title": "Súkromný webring",
     "badge": "Súkromný",

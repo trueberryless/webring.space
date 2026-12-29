@@ -391,6 +391,26 @@
     "home": "Vai alla pagina iniziale",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Chi lo gestisce",
+    "me": "Solo tu",
+    "meHint": "Ti occupi del ring e decidi chi può partecipare.",
+    "group": "Un gruppo Atmosphere",
+    "groupHint": "I membri del gruppo possono aggiungere i loro siti e i suoi amministratori si occupano insieme del ring.",
+    "handle": "Handle del gruppo",
+    "handleRequired": "Inserisci l'handle del gruppo.",
+    "window": "Il server del gruppo si apre in una nuova finestra. Accedi lì come amministratore del gruppo per consentire il ring.",
+    "notGroup": "Questo account non è un gruppo Atmosphere.",
+    "notAdmin": "Il gruppo non lo ha consentito. Chiedi a uno dei suoi amministratori.",
+    "closed": "Questo gruppo accetta solo persone invitate.",
+    "badge": "Per i membri di un gruppo",
+    "manage": "Gestisci come gruppo",
+    "joinNote": "Questo ring appartiene a un gruppo. Se non sei ancora membro, aggiungendo il tuo sito chiedi anche di entrare nel gruppo.",
+    "pending": "Hai chiesto di entrare nel gruppo. Aggiungi di nuovo il tuo sito quando gli amministratori ti avranno accettato.",
+    "access": "I ring di gruppo richiedono il permesso di entrare nei gruppi e salvarvi il tuo sito.",
+    "allow": "Consenti i ring di gruppo",
+    "listTitle": "Ring di gruppo"
+  },
   "private": {
     "title": "Webring privato",
     "badge": "Privata",

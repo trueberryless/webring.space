@@ -391,6 +391,26 @@
     "home": "Mergi la pagina de start",
     "gameOver": "Game over"
   },
+  "group": {
+    "runBy": "Cine îl administrează",
+    "me": "Doar tu",
+    "meHint": "Tu ai grijă de ring și decizi cine se poate alătura.",
+    "group": "Un grup Atmosphere",
+    "groupHint": "Membrii grupului își pot adăuga site-urile, iar administratorii lui au grijă împreună de ring.",
+    "handle": "Numele de utilizator al grupului",
+    "handleRequired": "Introdu numele de utilizator al grupului.",
+    "window": "Serverul grupului se deschide într-o fereastră nouă. Conectează-te acolo ca administrator al grupului ca să permiți ringul.",
+    "notGroup": "Acest cont nu este un grup Atmosphere.",
+    "notAdmin": "Grupul nu a permis asta. Întreabă unul dintre administratori.",
+    "closed": "Acest grup primește doar persoane invitate.",
+    "badge": "Pentru membrii unui grup",
+    "manage": "Administrează ca grup",
+    "joinNote": "Acest ring aparține unui grup. Dacă nu ești încă membru, adăugarea site-ului tău trimite și o cerere de alăturare la grup.",
+    "pending": "Ai cerut să te alături grupului. Adaugă-ți site-ul din nou după ce te acceptă administratorii.",
+    "access": "Ringurile de grup au nevoie de permisiune să se alăture grupurilor și să salveze acolo site-ul tău.",
+    "allow": "Permite ringuri de grup",
+    "listTitle": "Ringuri de grup"
+  },
   "private": {
     "title": "Webring privat",
     "badge": "Privată",

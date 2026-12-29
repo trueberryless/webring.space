@@ -23,7 +23,8 @@ export function applyOverlay(view: RingView, overlay: RingOverlay): RingView {
   const known = new Set([...view.members, ...view.pending].map((m) => m.uri))
   const fresh = overlay.added.filter((m) => !known.has(m.uri))
   const owner = view.did
-  const isListed = (m: Member) => ring.joinPolicy === 'open' || m.did === owner || overlay.accepted.includes(m.uri)
+  const isListed = (m: Member) =>
+    ring.joinPolicy === 'open' || ring.joinPolicy === 'group' || m.did === owner || overlay.accepted.includes(m.uri)
 
   const all = [...view.members, ...view.pending, ...fresh]
     .filter((m) => !overlay.left.includes(m.uri) && !overlay.removed.includes(m.did))
