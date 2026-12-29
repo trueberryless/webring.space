@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Luo webring",
-    "createIntro": "Ring tallennetaan ATproto-tilillesi. Voit muuttaa kaikkea myöhemmin.",
+    "createIntro": "Voit muuttaa kaikkea myöhemmin.",
     "editTitle": "Muokkaa webringiä",
     "create": "Luo webring",
     "created": "Webringisi on valmis",

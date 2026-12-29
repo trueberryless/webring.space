@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "创建网环",
-    "createIntro": "网环会保存在你的 ATproto 账号中。之后可以随时修改。",
+    "createIntro": "之后可以随时修改。",
     "editTitle": "编辑网环",
     "create": "创建网环",
     "created": "你的网环已就绪",

@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "ウェブリングを作る",
-    "createIntro": "リングはあなたの ATproto アカウントに保存されます。あとからすべて変更できます。",
+    "createIntro": "あとからすべて変更できます。",
     "editTitle": "ウェブリングを編集",
     "create": "ウェブリングを作る",
     "created": "ウェブリングができました",

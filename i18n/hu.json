@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Webring létrehozása",
-    "createIntro": "A ring az ATproto-fiókodba kerül. Később bármit megváltoztathatsz.",
+    "createIntro": "Később bármit megváltoztathatsz.",
     "editTitle": "Webring szerkesztése",
     "create": "Webring létrehozása",
     "created": "A webringed elkészült",

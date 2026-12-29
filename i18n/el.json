@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Δημιουργία webring",
-    "createIntro": "Το ring αποθηκεύεται στον λογαριασμό σου ATproto. Μπορείς να αλλάξεις τα πάντα αργότερα.",
+    "createIntro": "Μπορείς να αλλάξεις τα πάντα αργότερα.",
     "editTitle": "Επεξεργασία webring",
     "create": "Δημιουργία webring",
     "created": "Το webring σου είναι έτοιμο",

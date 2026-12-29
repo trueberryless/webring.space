@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Webring oluştur",
-    "createIntro": "Halka ATproto hesabına kaydedilir. Her şeyi daha sonra değiştirebilirsin.",
+    "createIntro": "Her şeyi daha sonra değiştirebilirsin.",
     "editTitle": "Webring'i düzenle",
     "create": "Webring oluştur",
     "created": "Webring'in hazır",

@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Créer un webring",
-    "createIntro": "Le ring est enregistré dans ton compte ATproto. Tu pourras tout modifier plus tard.",
+    "createIntro": "Tu pourras tout modifier plus tard.",
     "editTitle": "Modifier le webring",
     "create": "Créer le webring",
     "created": "Ton webring est prêt",

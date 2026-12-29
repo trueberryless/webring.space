@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Lag en webring",
-    "createIntro": "Ringen lagres på ATproto-kontoen din. Du kan endre alt senere.",
+    "createIntro": "Du kan endre alt senere.",
     "editTitle": "Rediger webring",
     "create": "Lag webring",
     "created": "Webringen din er klar",

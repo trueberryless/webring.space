@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Skapa en webbring",
-    "createIntro": "Ringen sparas på ditt ATproto-konto. Du kan ändra allt senare.",
+    "createIntro": "Du kan ändra allt senare.",
     "editTitle": "Redigera webbring",
     "create": "Skapa webbring",
     "created": "Din webbring är klar",

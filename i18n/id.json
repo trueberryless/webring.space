@@ -116,7 +116,7 @@
   },
   "ringForm": {
     "createTitle": "Buat webring",
-    "createIntro": "Ring disimpan di akun ATproto-mu. Kamu bisa mengubah semuanya nanti.",
+    "createIntro": "Kamu bisa mengubah semuanya nanti.",
     "editTitle": "Edit webring",
     "create": "Buat webring",
     "created": "Webring-mu sudah siap",
