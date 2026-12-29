@@ -46,6 +46,52 @@ describe('useRingLinks', () => {
     expect(queries.at(-1)?.has('fresh')).toBe(true)
   })
 
+  it('asks for fresh data when a site moves to another address', async () => {
+    const a = site('a')
+    const sites = ref([a])
+    const queries: URLSearchParams[] = []
+    registerEndpoint('/api/rings/owner.test/moved/links', (event) => {
+      queries.push(new URL(event.path, 'https://webring.test').searchParams)
+      return { status: queries.length === 1 ? 'found' : 'missing' }
+    })
+    const links = await inSetup(() =>
+      useRingLinks(
+        () => ({ ...RING, rkey: 'moved' }),
+        () => sites.value,
+      ),
+    )
+    await vi.waitFor(() => expect(links.statusOf(a)).toBe('found'))
+    const moved = { ...a, url: 'https://new.test/' }
+    sites.value = [moved]
+    await vi.waitFor(() => expect(links.statusOf(moved)).toBe('missing'))
+    expect(queries.map((query) => query.has('fresh'))).toEqual([false, true])
+  })
+
+  it('keeps the result of a manual check when the first check answers later', async () => {
+    const a = site('a')
+    let answerFirst!: (value: { status: string }) => void
+    let answered = false
+    registerEndpoint('/api/rings/owner.test/race/links', async (event) => {
+      if (new URL(event.path, 'https://webring.test').searchParams.has('fresh')) return { status: 'found' }
+      const answer = await new Promise((resolve) => (answerFirst = resolve))
+      answered = true
+      return answer
+    })
+    const links = await inSetup(() =>
+      useRingLinks(
+        () => ({ ...RING, rkey: 'race' }),
+        () => [a],
+      ),
+    )
+    await vi.waitFor(() => expect(answerFirst).toBeDefined())
+    await links.check(a)
+    answerFirst({ status: 'missing' })
+    await vi.waitFor(() => expect(answered).toBe(true))
+    await new Promise((resolve) => setImmediate(resolve))
+    await nextTick()
+    expect(links.statusOf(a)).toBe('found')
+  })
+
   it('reports a site as unreachable when the check fails and waits for the ring', async () => {
     const a = site('a')
     const failing = await inSetup(() =>

@@ -6,12 +6,17 @@ const PARALLEL_CHECKS = 4
 export function useRingLinks(ring: () => { did: string; rkey: string } | null, sites: () => readonly Member[]) {
   const statuses = ref<Record<string, LinkStatus>>({})
   const checking = ref(false)
+  const latest = new Map<string, number>()
   const keyOf = (site: Member) => `${site.uri} ${site.url}`
 
   async function load(site: Member, fresh: boolean) {
     const target = ring()
     if (!target) return
-    statuses.value[keyOf(site)] = await fetchLinkStatus(target, site.uri, fresh).catch(() => 'unreachable' as const)
+    const key = keyOf(site)
+    const run = (latest.get(key) ?? 0) + 1
+    latest.set(key, run)
+    const status = await fetchLinkStatus(target, site.uri, fresh).catch(() => 'unreachable' as const)
+    if (latest.get(key) === run) statuses.value[key] = status
   }
 
   async function check(site: Member) {
@@ -21,14 +26,18 @@ export function useRingLinks(ring: () => { did: string; rkey: string } | null, s
   }
 
   onMounted(() => {
-    const requested = new Set<string>()
+    const requested = new Map<string, string>()
     watch(
       () => sites().map(keyOf).join('\n'),
       async () => {
-        const queue = sites().filter((site) => !requested.has(keyOf(site)))
-        for (const site of queue) requested.add(keyOf(site))
+        const queue = sites()
+          .filter((site) => requested.get(site.uri) !== site.url)
+          .map((site) => ({ moved: requested.has(site.uri), site }))
+        for (const { site } of queue) requested.set(site.uri, site.url)
         async function work() {
-          for (let site = queue.shift(); site; site = queue.shift()) await load(site, false)
+          for (let next = queue.shift(); next; next = queue.shift()) {
+            if (next.moved || !latest.has(keyOf(next.site))) await load(next.site, next.moved)
+          }
         }
         await Promise.all(Array.from({ length: PARALLEL_CHECKS }, work))
       },
