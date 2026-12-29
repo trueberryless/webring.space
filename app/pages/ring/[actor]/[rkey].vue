@@ -47,6 +47,7 @@ const webrings = useWebrings(() =>
     ? requireGroupAccount(ring.value.did).airspace
     : requireAirspace(),
 )
+const isBlocked = computed(() => Boolean(me.value && ring.value?.blocked.includes(me.value)))
 const groupPending = ref(false)
 
 watch(
@@ -320,7 +321,7 @@ const notFound = computed(() => error.value?.statusCode === 404)
         <ClientOnly>
           <div class="flex flex-wrap gap-2">
             <UButton
-              v-if="isLoggedIn && !mySite && !joining"
+              v-if="isLoggedIn && !mySite && !joining && !isBlocked"
               icon="i-pixelarticons-plus"
               :label="ring.joinPolicy === 'approval' && !isOwner ? $t('join.request') : $t('join.button')"
               @click="joining = true"

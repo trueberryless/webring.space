@@ -20,8 +20,11 @@ function byJoin(a: Member, b: Member): number {
 
 export function applyOverlay(view: RingView, overlay: RingOverlay): RingView {
   const ring = { ...view, ...overlay.ring }
+  const blocked = [...new Set([...view.blocked, ...overlay.removed])]
+    .filter((did) => !overlay.unblocked.includes(did))
+    .sort()
   const known = new Set([...view.members, ...view.pending].map((m) => m.uri))
-  const fresh = overlay.added.filter((m) => !known.has(m.uri))
+  const fresh = overlay.added.filter((m) => !known.has(m.uri) && !blocked.includes(m.did))
   const owner = view.did
   const isListed = (m: Member) =>
     ring.joinPolicy === 'open' || ring.joinPolicy === 'group' || m.did === owner || overlay.accepted.includes(m.uri)
@@ -33,9 +36,6 @@ export function applyOverlay(view: RingView, overlay: RingOverlay): RingView {
   const members = all.filter((m) => wasListed.has(m.uri) || isListed(m)).sort(byJoin)
   const listed = new Set(members.map((m) => m.uri))
   const pending = all.filter((m) => !listed.has(m.uri)).sort(byJoin)
-  const blocked = [...new Set([...view.blocked, ...overlay.removed])]
-    .filter((did) => !overlay.unblocked.includes(did))
-    .sort()
 
   return { ...ring, members, pending, blocked }
 }

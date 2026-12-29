@@ -33,6 +33,15 @@ describe('applyOverlay', () => {
     expect(applyOverlay(view({ joinPolicy: 'open' }), overlay).members.map((m) => m.did)).toEqual(['a', 'b', 'c'])
   })
 
+  it('does not show the join of a blocked account until it is unblocked', () => {
+    const overlay = { ...emptyOverlay(), added: [member('z', '3')] }
+    const blocked = applyOverlay(view({ joinPolicy: 'group' }), overlay)
+    expect(blocked.members.map((m) => m.did)).not.toContain('z')
+    expect(blocked.pending.map((m) => m.did)).not.toContain('z')
+    const unblocked = applyOverlay(view({ joinPolicy: 'group' }), { ...overlay, unblocked: ['z'] })
+    expect(unblocked.members.map((m) => m.did)).toContain('z')
+  })
+
   it('does not show a join twice once the server knows it', () => {
     const overlay = { ...emptyOverlay(), added: [member('b', '2')] }
     expect(applyOverlay(view(), overlay).pending).toHaveLength(1)
