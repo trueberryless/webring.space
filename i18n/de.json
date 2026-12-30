@@ -162,11 +162,12 @@
     "leave": "Ring verlassen",
     "leaveConfirm": "Deine Seite aus diesem Ring nehmen?",
     "left": "Deine Seite hat den Ring verlassen",
-    "twoSteps": "Beitreten geht in zwei Schritten: Füge deine Website hier hinzu und setze dann die Ring-Links auf deine Website. Ohne die Links kommen Besucher von deiner Website nicht zur nächsten weiter."
+    "twoSteps": "Beitreten geht in zwei Schritten: Füge deine Website hier hinzu und setze dann die Ring-Links auf deine Website. Der Ring überspringt deine Website, bis die Links darauf sind."
   },
   "members": {
     "title": "Seiten",
     "empty": "In diesem Ring sind noch keine Seiten.",
+    "skipped": "Die Ring-Links überspringen Websites, die sie nicht haben.",
     "pending": "{count} Seite wartet auf Bestätigung | {count} Seiten warten auf Bestätigung",
     "accept": "Annehmen",
     "decline": "Ablehnen",
@@ -195,7 +196,7 @@
     "missing": "Noch keine Ring-Links",
     "unreachable": "Website konnte nicht geprüft werden",
     "check": "Meine Website prüfen",
-    "missingBody": "Wir haben die Adresse deiner Website geöffnet und keine Links dieses Rings gefunden. Wenn du sie gerade erst eingefügt hast, warte, bis deine Website aktualisiert ist, und prüfe noch einmal. Links, die erst durch ein Skript erscheinen, können nicht gefunden werden."
+    "missingBody": "Wir haben die Adresse deiner Website geöffnet und keine Links dieses Rings gefunden. Wenn du sie gerade erst eingefügt hast, warte, bis deine Website aktualisiert ist, und prüfe noch einmal. Links, die erst durch ein Skript erscheinen, können nicht gefunden werden. Der Ring überspringt deine Website, bis die Links darauf sind."
   },
   "profile": {
     "mine": "Meine Webringe",
@@ -353,7 +354,7 @@
     "title": "Datenschutzerklärung",
     "updated": "Zuletzt aktualisiert im Dezember 2026",
     "s1Title": "Wo deine Daten liegen",
-    "s1Body": "Alles, was du auf webring.space erstellst, also deine Ringe, die Seiten, die du hinzufügst, und die Seiten, die du annimmst oder entfernst, wird in deinem eigenen ATproto-Account gespeichert. Öffentliche und nicht gelistete Ringe sind öffentliche Einträge, die alle lesen können, genau wie ein öffentlicher Post. Private Ringe und ihre Seiten liegen in einem privaten Space, den nur die in den Ring eingeladenen Personen lesen können, zusammen mit dem eigenen Account von webring.space, der sie nur liest, um Besucher zur nächsten Seite zu schicken. webring.space hat keine eigene Datenbank. Du kannst dir deine Einträge auf {link} ansehen.",
+    "s1Body": "Alles, was du auf webring.space erstellst, also deine Ringe, die Seiten, die du hinzufügst, und die Seiten, die du annimmst oder entfernst, wird in deinem eigenen ATproto-Account gespeichert. Öffentliche und nicht gelistete Ringe sind öffentliche Einträge, die alle lesen können, genau wie ein öffentlicher Post. Private Ringe und ihre Seiten liegen in einem privaten Space, den nur die in den Ring eingeladenen Personen lesen können, zusammen mit dem eigenen Account von webring.space, der sie nur liest, um Besucher zur nächsten Seite zu schicken. webring.space hat keine eigene Datenbank. Gespeichert werden nur eine Kopie der öffentlichen Seitenlisten und ob jede Seite die Ring-Links hat. Du kannst dir deine Einträge auf {link} ansehen.",
     "s1Icons": "Ein Ringbild wird in deinem Browser zugeschnitten und neu gezeichnet. Dabei werden Standort, Kameradaten und andere versteckte Daten entfernt, bevor es hochgeladen wird. Es wird als öffentliche Datei in deinem Konto gespeichert. webring.space zeigt es über den eigenen Server an, damit Besucher es nie von deinem PDS laden.",
     "s2Title": "Authentifizierung",
     "s2Body": "Die Anmeldung nutzt ATproto OAuth. Tokens werden in deinem Browser verarbeitet und dort gespeichert. webring.space sieht dein Passwort nie, weil du dich direkt bei deinem Personal Data Server anmeldest.",
@@ -437,12 +438,12 @@
     "title": "Für Entwickler:innen",
     "intro": "Ringe und Seiten sind öffentliche ATproto-Einträge, und webring.space liest sie über ein paar kleine Endpunkte, die du auch nutzen kannst.",
     "linksTitle": "Ring-Links",
-    "linksBody": "Jeder öffentliche Ring hat drei Links. {owner} ist das Handle oder die DID der Person, die den Ring erstellt hat, und {ring} ist der letzte Teil der Adresse des Rings auf webring.space.",
+    "linksBody": "Jeder öffentliche Ring hat drei Links. {owner} ist das Handle oder die DID der Person, die den Ring erstellt hat, und {ring} ist der letzte Teil der Adresse des Rings auf webring.space. Die Ring-Links überspringen Websites, die sie nicht haben.",
     "next": "Führt zur Seite nach deiner.",
     "prev": "Führt zur Seite vor deiner.",
     "random": "Führt zu einer zufälligen anderen Seite im Ring.",
     "fromBody": "Hänge {from} mit der Adresse deiner Seite an, damit der Link weiß, wo du bist. Ohne das schaut webring.space auf den {referer}-Header. Passt keins davon zu einer Seite im Ring, führt der Weiter-Link zur ersten Seite und der Zurück-Link zur letzten.",
-    "privateBody": "Links von privaten Ringen beginnen mit {path} und funktionieren genauso. Kopiere sie von der Seite des Rings, denn sie funktionieren nur für Ringe, die webring.space lesen kann.",
+    "privateBody": "Links von privaten Ringen beginnen mit {path} und funktionieren genauso. Kopiere sie von der Seite des Rings, denn sie funktionieren nur für Ringe, die webring.space lesen kann. Private Ringe überspringen keine Websites.",
     "apiTitle": "JSON-API",
     "apiBody": "Diese Endpunkte antworten mit JSON und werden mindestens eine Minute gecacht, daher können Änderungen einen Moment brauchen.",
     "rings": "Alle gelisteten Ringe, die neuesten zuerst.",

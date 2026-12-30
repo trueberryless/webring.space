@@ -162,11 +162,12 @@
     "leave": "Ring verlaten",
     "leaveConfirm": "Je site uit deze ring halen?",
     "left": "Je site heeft de ring verlaten",
-    "twoSteps": "Meedoen gaat in twee stappen. Voeg je site hier toe en zet daarna de links van de ring erop. Zonder die links kunnen bezoekers van je site niet door naar de volgende."
+    "twoSteps": "Meedoen gaat in twee stappen. Voeg je site hier toe en zet daarna de links van de ring erop. De ring slaat je site over tot de links erop staan."
   },
   "members": {
     "title": "Sites",
     "empty": "Nog geen sites in deze ring.",
+    "skipped": "De links van de ring slaan sites over die ze niet hebben.",
     "pending": "{count} site wacht op goedkeuring | {count} sites wachten op goedkeuring",
     "accept": "Accepteren",
     "decline": "Weigeren",
@@ -195,7 +196,7 @@
     "missing": "Nog geen ringlinks",
     "unreachable": "Site kon niet worden gecontroleerd",
     "check": "Mijn site controleren",
-    "missingBody": "We hebben het adres van je site geopend en geen links van deze ring gevonden. Heb je ze net toegevoegd, wacht dan tot je site is bijgewerkt en controleer opnieuw. Links die pas verschijnen nadat een script draait, kunnen niet worden gevonden."
+    "missingBody": "We hebben het adres van je site geopend en geen links van deze ring gevonden. Heb je ze net toegevoegd, wacht dan tot je site is bijgewerkt en controleer opnieuw. Links die pas verschijnen nadat een script draait, kunnen niet worden gevonden. De ring slaat je site over tot de links erop staan."
   },
   "profile": {
     "mine": "Mijn webrings",
@@ -353,7 +354,7 @@
     "title": "Privacybeleid",
     "updated": "Laatst bijgewerkt in december 2026",
     "s1Title": "Waar je gegevens staan",
-    "s1Body": "Alles wat je op webring.space maakt, je rings, de sites die je toevoegt en de sites die je accepteert of weghaalt, wordt opgeslagen in je eigen ATproto-account. Openbare en niet-vermelde rings zijn openbare records die iedereen kan lezen, net als een openbare post. Privé-rings en hun sites worden opgeslagen in een privéruimte die alleen de mensen die voor de ring zijn uitgenodigd kunnen lezen, samen met het eigen account van webring.space, dat ze alleen leest om bezoekers naar de volgende site te sturen. webring.space heeft geen eigen database. Je kunt je records bekijken op {link}.",
+    "s1Body": "Alles wat je op webring.space maakt, je rings, de sites die je toevoegt en de sites die je accepteert of weghaalt, wordt opgeslagen in je eigen ATproto-account. Openbare en niet-vermelde rings zijn openbare records die iedereen kan lezen, net als een openbare post. Privé-rings en hun sites worden opgeslagen in een privéruimte die alleen de mensen die voor de ring zijn uitgenodigd kunnen lezen, samen met het eigen account van webring.space, dat ze alleen leest om bezoekers naar de volgende site te sturen. webring.space heeft geen eigen database. Er wordt alleen een kopie van de openbare lijsten met sites bewaard en of elke site de links van de ring heeft. Je kunt je records bekijken op {link}.",
     "s1Icons": "Een ringafbeelding wordt in je browser bijgesneden en opnieuw getekend, waardoor locatie, cameragegevens en andere verborgen gegevens verdwijnen voordat ze wordt geüpload. Ze wordt als openbaar bestand in je account opgeslagen. webring.space toont haar via de eigen server, zodat bezoekers haar nooit van je PDS laden.",
     "s2Title": "Authenticatie",
     "s2Body": "Inloggen gebruikt ATproto OAuth. Tokens worden in je browser verwerkt en daar bewaard. webring.space ziet je wachtwoord nooit, omdat je rechtstreeks inlogt bij je Personal Data Server.",
@@ -437,12 +438,12 @@
     "title": "Voor ontwikkelaars",
     "intro": "Rings en sites zijn openbare ATproto-records, en webring.space leest ze via een paar kleine endpoints die jij ook kunt gebruiken.",
     "linksTitle": "Ringlinks",
-    "linksBody": "Elke openbare ring heeft drie links. {owner} is het handle of de DID van wie de ring heeft gemaakt, en {ring} is het laatste deel van het adres van de ring op webring.space.",
+    "linksBody": "Elke openbare ring heeft drie links. {owner} is het handle of de DID van wie de ring heeft gemaakt, en {ring} is het laatste deel van het adres van de ring op webring.space. De links van de ring slaan sites over die ze niet hebben.",
     "next": "Gaat naar de site na de jouwe.",
     "prev": "Gaat naar de site voor de jouwe.",
     "random": "Gaat naar een willekeurige andere site in de ring.",
     "fromBody": "Voeg {from} toe met het adres van je site, zodat de link weet waar je bent. Zonder dat kijkt webring.space naar de {referer}-header. Als geen van beide bij een site in de ring past, gaat de volgende-link naar de eerste site en de vorige-link naar de laatste.",
-    "privateBody": "Links van privé-rings beginnen met {path} en werken hetzelfde. Kopieer ze vanaf de pagina van de ring, want ze werken alleen voor rings die webring.space kan lezen.",
+    "privateBody": "Links van privé-rings beginnen met {path} en werken hetzelfde. Kopieer ze vanaf de pagina van de ring, want ze werken alleen voor rings die webring.space kan lezen. Privé-rings slaan geen sites over.",
     "apiTitle": "JSON-API",
     "apiBody": "Deze endpoints antwoorden met JSON en worden minstens een minuut gecachet, dus wijzigingen kunnen even duren.",
     "rings": "Alle vermelde rings, nieuwste eerst.",

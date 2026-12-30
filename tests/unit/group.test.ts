@@ -215,7 +215,9 @@ describe('group rings in the appview', () => {
 
   it('checks the links of sites in the space', async () => {
     const rings = createRings(network(), undefined, groups)
-    expect(await rings.links('club.test', '3ring', groupSiteUri(REF, 'did:plc:a', 's1'))).toBe('found')
+    expect(await rings.links('club.test', '3ring', groupSiteUri(REF, 'did:plc:a', 's1'))).toMatchObject({
+      status: 'found',
+    })
     expect(await rings.links('club.test', '3ring', groupSiteUri(REF, 'did:plc:nobody', 's1'))).toBeNull()
     const hidden = createRings(network(), parseHidden('did:plc:a'), groups)
     expect(await hidden.links('club.test', '3ring', groupSiteUri(REF, 'did:plc:a', 's1'))).toBeNull()

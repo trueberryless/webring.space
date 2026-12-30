@@ -23,6 +23,7 @@ export const RING: RingView = {
       title: 'Alice’s garden',
       description: 'Notes and photos.',
       joinedAt: '2026-12-02T00:00:00.000Z',
+      links: 'found',
     },
     {
       uri: 'at://did:plc:bob/space.webring.site/b',
@@ -31,6 +32,7 @@ export const RING: RingView = {
       url: 'https://bob.test/blog',
       title: 'Bob writes',
       joinedAt: '2026-12-03T00:00:00.000Z',
+      links: 'missing',
     },
   ],
   pending: [],

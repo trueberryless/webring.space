@@ -7,6 +7,7 @@ interface FakeEvent {
   query: Record<string, string>
   headers: Record<string, string>
   response: Record<string, string>
+  waitUntil: (promise: Promise<unknown>) => void
 }
 
 const appview = vi.hoisted(() => ({
@@ -18,6 +19,7 @@ const appview = vi.hoisted(() => ({
   blob: vi.fn(),
 }))
 const privateRing = vi.hoisted(() => vi.fn())
+const rotation = vi.hoisted(() => ({ hop: vi.fn(), record: vi.fn(), refresh: vi.fn(), withLinks: vi.fn() }))
 
 vi.mock('nitro/h3', () => {
   class HTTPError extends Error {
@@ -40,12 +42,13 @@ vi.mock('nitro/h3', () => {
 
 vi.mock('~~/server/utils/network', () => ({ createNetwork: () => ({}) }))
 vi.mock('~~/server/utils/rings', () => ({ createRings: () => appview }))
+vi.mock('~~/server/utils/rotation', () => ({ createRotation: () => rotation }))
 vi.mock('~~/server/utils/private', () => ({ createPrivateRings: () => ({ ring: privateRing }) }))
 vi.mock('~~/server/utils/space-reader', () => ({ createSpaceSource: () => null }))
 vi.mock('nitro/runtime-config', () => ({ useRuntimeConfig: () => ({}) }))
 
 function event(params: Record<string, string>, query: Record<string, string> = {}, headers = {}): FakeEvent {
-  return { params, query, headers, response: {} }
+  return { params, query, headers, response: {}, waitUntil: vi.fn() }
 }
 
 function member(url: string): Member {
@@ -58,6 +61,7 @@ const load = async (path: string) => (await import(path)).default as Handler
 beforeEach(() => {
   appview.ring.mockResolvedValue({ members: [member('https://a.test/'), member('https://b.test/')] })
   appview.listRings.mockResolvedValue([])
+  rotation.withLinks.mockImplementation(async (ring: unknown) => ring)
   appview.actor.mockResolvedValue({ did: 'did:plc:x', rings: [], joined: [] })
   appview.identity.mockResolvedValue({ did: 'did:plc:x', handle: 'x.test', pds: 'https://pds.test' })
   privateRing.mockResolvedValue({ members: [member('https://a.test/'), member('https://b.test/')] })
@@ -68,29 +72,29 @@ afterEach(() => vi.clearAllMocks())
 describe('go route', () => {
   const go = () => load('../../server/routes/go/[actor]/[rkey]/[direction].get')
 
-  it('sends visitors to the next site after the one in the link', async () => {
+  it('sends visitors on and refreshes the ring after the response', async () => {
+    const refreshed = Promise.resolve()
+    const refresh = vi.fn(() => refreshed)
+    rotation.hop.mockResolvedValueOnce({ refresh, url: 'https://b.test/' })
     const e = event({ actor: 'did:plc:owner', rkey: 'r1', direction: 'next' }, { from: 'https://a.test' })
     expect(await (await go())(e)).toEqual({ location: 'https://b.test/', status: 302 })
+    expect(rotation.hop).toHaveBeenCalledWith('did:plc:owner', 'r1', 'https://a.test', 'next')
+    expect(e.waitUntil).toHaveBeenCalledWith(refreshed)
     expect(e.response['cache-control']).toBe('no-store')
   })
 
   it('falls back to the referrer and to the ring page', async () => {
     const handler = await go()
-    const withReferer = event(
-      { actor: 'owner.test', rkey: 'r1', direction: 'prev' },
-      {},
-      { referer: 'https://b.test/x' },
-    )
-    expect(await handler(withReferer)).toEqual({ location: 'https://a.test/', status: 302 })
-    expect(await handler(event({ actor: 'owner.test', rkey: 'r1', direction: 'sideways' }))).toEqual({
-      location: '/ring/owner.test/r1',
-      status: 302,
-    })
-    appview.ring.mockRejectedValueOnce(new Error('down'))
-    expect(await handler(event({ actor: 'owner.test', rkey: 'r1', direction: 'next' }))).toEqual({
-      location: '/ring/owner.test/r1',
-      status: 302,
-    })
+    const page = { location: '/ring/owner.test/r1', status: 302 }
+    const params = { actor: 'owner.test', rkey: 'r1', direction: 'prev' }
+    rotation.hop.mockResolvedValueOnce({ refresh: vi.fn(), url: null })
+    expect(await handler(event(params, {}, { referer: 'https://b.test/x' }))).toEqual(page)
+    expect(rotation.hop).toHaveBeenCalledWith('owner.test', 'r1', 'https://b.test/x', 'prev')
+    expect(await handler(event({ ...params, direction: 'sideways' }))).toEqual(page)
+    rotation.hop.mockResolvedValueOnce(null)
+    expect(await handler(event(params))).toEqual(page)
+    rotation.hop.mockRejectedValueOnce(new Error('down'))
+    expect(await handler(event(params))).toEqual(page)
   })
 
   it('rejects malformed actors and record keys', async () => {
@@ -114,6 +118,7 @@ describe('api routes', () => {
       await load('../../server/api/rings/[actor]/[rkey].get')
     )(e)
     expect(appview.ring).toHaveBeenCalledWith('owner.test', 'r1', true)
+    expect(rotation.refresh).toHaveBeenCalledOnce()
     expect(e.response['cache-control']).toBe('no-store')
   })
 
@@ -145,15 +150,22 @@ describe('links route', () => {
   const site = 'at://did:plc:x/space.webring.site/s1'
 
   it('returns the status of a site', async () => {
-    appview.links.mockResolvedValueOnce('found')
+    appview.links.mockResolvedValueOnce({ status: 'found', url: 'https://a.test/' })
     const e = event(params, { site })
     expect(await (await links())(e)).toEqual({ status: 'found' })
     expect(appview.links).toHaveBeenCalledWith('owner.test', 'r1', site, false)
+    expect(rotation.record).toHaveBeenCalledWith(
+      'owner.test',
+      'r1',
+      site,
+      { status: 'found', url: 'https://a.test/' },
+      false,
+    )
     expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=300')
   })
 
   it('accepts sites in the space of a group ring', async () => {
-    appview.links.mockResolvedValueOnce('missing')
+    appview.links.mockResolvedValueOnce({ status: 'missing', url: 'https://a.test/' })
     const groupSite = 'at:space/did:plc:group/space.webring.group/r1/did:plc:x/space.webring.site/s1'
     expect(await (await links())(event(params, { site: groupSite }))).toEqual({ status: 'missing' })
     expect(appview.links).toHaveBeenCalledWith('owner.test', 'r1', groupSite, false)

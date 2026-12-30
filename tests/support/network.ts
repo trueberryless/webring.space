@@ -33,7 +33,8 @@ export function createFakeNetwork(data: FakeNetworkData = {}): Network & { calls
     },
     async readPage(url) {
       calls.push(`page ${url}`)
-      return data.pages?.[url] ?? null
+      const html = data.pages?.[url]
+      return html === undefined ? null : { html, url }
     },
     async listRecords(identity, collection) {
       calls.push(`list ${identity.did} ${collection}`)

@@ -162,11 +162,12 @@
     "leave": "Halkadan ayrıl",
     "leaveConfirm": "Siten bu halkadan çıkarılsın mı?",
     "left": "Siten halkadan ayrıldı",
-    "twoSteps": "Katılmak iki adım sürer. Siteni buraya ekle, sonra halka bağlantılarını sitene koy. Bağlantılar olmadan sitene gelen ziyaretçiler bir sonrakine geçemez."
+    "twoSteps": "Katılmak iki adım sürer. Siteni buraya ekle, sonra halka bağlantılarını sitene koy. Bağlantılar sitene eklenene kadar halka siteni atlar."
   },
   "members": {
     "title": "Siteler",
     "empty": "Bu halkada henüz site yok.",
+    "skipped": "Halka bağlantıları, bu bağlantıları içermeyen siteleri atlar.",
     "pending": "{count} site onay bekliyor | {count} site onay bekliyor",
     "accept": "Kabul et",
     "decline": "Reddet",
@@ -195,7 +196,7 @@
     "missing": "Henüz halka bağlantısı yok",
     "unreachable": "Site kontrol edilemedi",
     "check": "Sitemi kontrol et",
-    "missingBody": "Sitenin adresini açtık ve bu halkanın bağlantılarını bulamadık. Yeni eklediysen sitenin güncellenmesini bekleyip yeniden kontrol et. Yalnızca bir betik çalıştıktan sonra görünen bağlantılar bulunamaz."
+    "missingBody": "Sitenin adresini açtık ve bu halkanın bağlantılarını bulamadık. Yeni eklediysen sitenin güncellenmesini bekleyip yeniden kontrol et. Yalnızca bir betik çalıştıktan sonra görünen bağlantılar bulunamaz. Bağlantılar sitene eklenene kadar halka siteni atlar."
   },
   "profile": {
     "mine": "Webring'lerim",
@@ -353,7 +354,7 @@
     "title": "Gizlilik Politikası'nı",
     "updated": "Son güncelleme: Aralık 2026",
     "s1Title": "Verileriniz nerede duruyor",
-    "s1Body": "webring.space'te oluşturduğun her şey, yani halkaların, eklediğin siteler ve kabul ettiğin ya da kaldırdığın siteler, kendi ATproto hesabında saklanır. Herkese açık ve listelenmemiş halkalar, tıpkı herkese açık bir gönderi gibi herkesin okuyabileceği açık kayıtlardır. Özel halkalar ve içindeki siteler, yalnızca halkaya davet edilenlerin okuyabildiği özel bir alanda saklanır; webring.space'in kendi hesabı da bunları yalnızca ziyaretçileri sonraki siteye göndermek için okur. webring.space'in kendine ait bir veritabanı yoktur. Kayıtlarına {link} üzerinden bakabilirsin.",
+    "s1Body": "webring.space'te oluşturduğun her şey, yani halkaların, eklediğin siteler ve kabul ettiğin ya da kaldırdığın siteler, kendi ATproto hesabında saklanır. Herkese açık ve listelenmemiş halkalar, tıpkı herkese açık bir gönderi gibi herkesin okuyabileceği açık kayıtlardır. Özel halkalar ve içindeki siteler, yalnızca halkaya davet edilenlerin okuyabildiği özel bir alanda saklanır; webring.space'in kendi hesabı da bunları yalnızca ziyaretçileri sonraki siteye göndermek için okur. webring.space'in kendine ait bir veritabanı yoktur. Yalnızca herkese açık site listelerinin bir kopyasını ve her sitede halka bağlantılarının olup olmadığını kaydeder. Kayıtlarına {link} üzerinden bakabilirsin.",
     "s1Icons": "Bir halka resmi tarayıcında kırpılıp yeniden çizilir; bu sayede konum, kamera bilgileri ve diğer gizli veriler yüklenmeden önce silinir. Resim hesabında herkese açık bir dosya olarak saklanır. webring.space onu kendi sunucusu üzerinden gösterir, böylece ziyaretçiler onu asla senin PDS'inden yüklemez.",
     "s2Title": "Kimlik doğrulama",
     "s2Body": "Giriş, ATproto OAuth kullanır. Token'lar tarayıcında işlenir ve orada saklanır. Doğrudan kendi Personal Data Server'ına giriş yaptığın için webring.space şifreni asla görmez.",
@@ -437,12 +438,12 @@
     "title": "Geliştiriciler için",
     "intro": "Halkalar ve siteler açık ATproto kayıtlarıdır; webring.space bunları senin de kullanabileceğin birkaç küçük uç nokta üzerinden okur.",
     "linksTitle": "Halka bağlantıları",
-    "linksBody": "Her açık halkanın üç bağlantısı vardır. {owner}, halkayı oluşturan kişinin handle'ı veya DID'sidir; {ring} ise halkanın webring.space'teki adresinin son kısmıdır.",
+    "linksBody": "Her açık halkanın üç bağlantısı vardır. {owner}, halkayı oluşturan kişinin handle'ı veya DID'sidir; {ring} ise halkanın webring.space'teki adresinin son kısmıdır. Halka bağlantıları, bu bağlantıları içermeyen siteleri atlar.",
     "next": "Seninkinden sonraki siteye götürür.",
     "prev": "Seninkinden önceki siteye götürür.",
     "random": "Halkadaki rastgele başka bir siteye götürür.",
     "fromBody": "Bağlantının nerede olduğunu bilmesi için sitenin adresiyle {from} ekle. Bu olmadan webring.space {referer} başlığına bakar. İkisi de halkadaki bir siteyle eşleşmezse sonraki bağlantı ilk siteye, önceki bağlantı son siteye gider.",
-    "privateBody": "Özel halkaların bağlantıları {path} ile başlar ve aynı şekilde çalışır. Onları halkanın sayfasından kopyala, çünkü yalnızca webring.space'in okuyabildiği halkalarda çalışırlar.",
+    "privateBody": "Özel halkaların bağlantıları {path} ile başlar ve aynı şekilde çalışır. Onları halkanın sayfasından kopyala, çünkü yalnızca webring.space'in okuyabildiği halkalarda çalışırlar. Özel halkalar hiçbir siteyi atlamaz.",
     "apiTitle": "JSON API",
     "apiBody": "Bu uç noktalar JSON ile yanıt verir ve en az bir dakika önbellekte tutulur; bu yüzden değişikliklerin görünmesi biraz sürebilir.",
     "rings": "Listelenen tüm halkalar, en yeniden başlayarak.",

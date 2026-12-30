@@ -162,11 +162,12 @@
     "leave": "Poistu ringistä",
     "leaveConfirm": "Poistetaanko sivustosi tästä ringistä?",
     "left": "Sivustosi poistui ringistä",
-    "twoSteps": "Liittymisessä on kaksi vaihetta. Lisää sivustosi tähän ja laita sitten renkaan linkit sivustollesi. Ilman linkkejä sivustosi kävijät eivät pääse seuraavalle."
+    "twoSteps": "Liittymisessä on kaksi vaihetta. Lisää sivustosi tähän ja laita sitten renkaan linkit sivustollesi. Rengas ohittaa sivustosi, kunnes linkit ovat sillä."
   },
   "members": {
     "title": "Sivustot",
     "empty": "Tässä ringissä ei ole vielä sivustoja.",
+    "skipped": "Renkaan linkit ohittavat sivustot, joilla niitä ei ole.",
     "pending": "{count} sivusto odottaa hyväksyntää | {count} sivustoa odottaa hyväksyntää",
     "accept": "Hyväksy",
     "decline": "Hylkää",
@@ -195,7 +196,7 @@
     "missing": "Ei vielä renkaan linkkejä",
     "unreachable": "Sivustoa ei voitu tarkistaa",
     "check": "Tarkista sivustoni",
-    "missingBody": "Avasimme sivustosi osoitteen emmekä löytäneet tämän renkaan linkkejä. Jos lisäsit ne juuri, odota, että sivustosi päivittyy, ja tarkista uudelleen. Linkkejä, jotka ilmestyvät vasta skriptin suorituksen jälkeen, ei voida löytää."
+    "missingBody": "Avasimme sivustosi osoitteen emmekä löytäneet tämän renkaan linkkejä. Jos lisäsit ne juuri, odota, että sivustosi päivittyy, ja tarkista uudelleen. Linkkejä, jotka ilmestyvät vasta skriptin suorituksen jälkeen, ei voida löytää. Rengas ohittaa sivustosi, kunnes linkit ovat sillä."
   },
   "profile": {
     "mine": "Omat webringit",
@@ -353,7 +354,7 @@
     "title": "tietosuojakäytännön",
     "updated": "Päivitetty viimeksi joulukuussa 2026",
     "s1Title": "Missä tietosi sijaitsevat",
-    "s1Body": "Kaikki, mitä luot webring.spacessa, eli ringisi, lisäämäsi sivustot sekä hyväksymäsi tai poistamasi sivustot, tallennetaan omalle ATproto-tilillesi. Julkiset ja listaamattomat ringit ovat julkisia tietueita, joita kuka tahansa voi lukea, aivan kuten julkista julkaisua. Yksityiset ringit ja niiden sivustot tallennetaan yksityiseen tilaan, jota voivat lukea vain ringiin kutsutut sekä webring.spacen oma tili, joka lukee niitä vain ohjatakseen kävijät seuraavalle sivustolle. webring.spacella ei ole omaa tietokantaa. Voit katsoa tietueitasi palvelussa {link}.",
+    "s1Body": "Kaikki, mitä luot webring.spacessa, eli ringisi, lisäämäsi sivustot sekä hyväksymäsi tai poistamasi sivustot, tallennetaan omalle ATproto-tilillesi. Julkiset ja listaamattomat ringit ovat julkisia tietueita, joita kuka tahansa voi lukea, aivan kuten julkista julkaisua. Yksityiset ringit ja niiden sivustot tallennetaan yksityiseen tilaan, jota voivat lukea vain ringiin kutsutut sekä webring.spacen oma tili, joka lukee niitä vain ohjatakseen kävijät seuraavalle sivustolle. webring.spacella ei ole omaa tietokantaa. Se tallentaa vain kopion julkisista sivustoluetteloista ja tiedon siitä, onko sivustoilla renkaan linkit. Voit katsoa tietueitasi palvelussa {link}.",
     "s1Icons": "Ringin kuva rajataan ja piirretään uudelleen selaimessasi, mikä poistaa sijainnin, kameran tiedot ja muut piilotiedot ennen latausta. Se tallennetaan tilillesi julkisena tiedostona. webring.space näyttää sen oman palvelimensa kautta, joten kävijät eivät koskaan lataa sitä PDS:ltäsi.",
     "s2Title": "Todennus",
     "s2Body": "Kirjautuminen käyttää ATproto OAuthia. Tunnisteet käsitellään ja tallennetaan selaimessasi. webring.space ei koskaan näe salasanaasi, koska kirjaudut suoraan omaan Personal Data Serveriisi.",
@@ -437,12 +438,12 @@
     "title": "Kehittäjille",
     "intro": "Ringit ja sivustot ovat julkisia ATproto-tietueita, ja webring.space lukee niitä muutaman pienen rajapinnan kautta, joita voit käyttää myös itse.",
     "linksTitle": "Ringin linkit",
-    "linksBody": "Jokaisella julkisella ringillä on kolme linkkiä. {owner} on ringin tehneen henkilön handle tai DID, ja {ring} on ringin osoitteen viimeinen osa webring.spacessa.",
+    "linksBody": "Jokaisella julkisella ringillä on kolme linkkiä. {owner} on ringin tehneen henkilön handle tai DID, ja {ring} on ringin osoitteen viimeinen osa webring.spacessa. Renkaan linkit ohittavat sivustot, joilla niitä ei ole.",
     "next": "Vie omaasi seuraavalle sivustolle.",
     "prev": "Vie omaasi edeltävälle sivustolle.",
     "random": "Vie satunnaiselle toiselle sivustolle ringissä.",
     "fromBody": "Lisää {from} sivustosi osoitteella, jotta linkki tietää, missä olet. Ilman sitä webring.space katsoo {referer}-otsaketta. Jos kumpikaan ei vastaa ringin sivustoa, seuraava-linkki vie ensimmäiselle sivustolle ja edellinen-linkki viimeiselle.",
-    "privateBody": "Yksityisten ringien linkit alkavat {path} ja toimivat samalla tavalla. Kopioi ne ringin sivulta, sillä ne toimivat vain ringeille, joita webring.space voi lukea.",
+    "privateBody": "Yksityisten ringien linkit alkavat {path} ja toimivat samalla tavalla. Kopioi ne ringin sivulta, sillä ne toimivat vain ringeille, joita webring.space voi lukea. Yksityiset ringit eivät ohita mitään sivustoja.",
     "apiTitle": "JSON-rajapinta",
     "apiBody": "Nämä rajapinnat vastaavat JSONilla ja ovat välimuistissa vähintään minuutin, joten muutosten näkymiseen voi mennä hetki.",
     "rings": "Kaikki listatut ringit, uusimmat ensin.",

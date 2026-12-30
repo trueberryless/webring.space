@@ -162,11 +162,12 @@
     "leave": "Opuść ring",
     "leaveConfirm": "Usunąć Twoją stronę z tego ringu?",
     "left": "Twoja strona opuściła ring",
-    "twoSteps": "Dołączenie ma dwa kroki. Dodaj tutaj swoją stronę, a potem umieść na niej linki kręgu. Bez nich odwiedzający twoją stronę nie mogą przejść do następnej."
+    "twoSteps": "Dołączenie ma dwa kroki. Dodaj tutaj swoją stronę, a potem umieść na niej linki kręgu. Krąg pomija twoją stronę, dopóki nie ma na niej linków."
   },
   "members": {
     "title": "Strony",
     "empty": "W tym ringu nie ma jeszcze stron.",
+    "skipped": "Linki kręgu pomijają strony, które ich nie mają.",
     "pending": "{count} strona czeka na akceptację | {count} strony czekają na akceptację | {count} stron czeka na akceptację | {count} strony czeka na akceptację",
     "accept": "Akceptuj",
     "decline": "Odrzuć",
@@ -195,7 +196,7 @@
     "missing": "Brak linków kręgu",
     "unreachable": "Nie udało się sprawdzić strony",
     "check": "Sprawdź moją stronę",
-    "missingBody": "Otworzyliśmy adres twojej strony i nie znaleźliśmy linków tego kręgu. Jeśli właśnie je dodano, poczekaj, aż strona się zaktualizuje, i sprawdź ponownie. Linków, które pojawiają się dopiero po uruchomieniu skryptu, nie da się znaleźć."
+    "missingBody": "Otworzyliśmy adres twojej strony i nie znaleźliśmy linków tego kręgu. Jeśli właśnie je dodano, poczekaj, aż strona się zaktualizuje, i sprawdź ponownie. Linków, które pojawiają się dopiero po uruchomieniu skryptu, nie da się znaleźć. Krąg pomija twoją stronę, dopóki nie ma na niej linków."
   },
   "profile": {
     "mine": "Moje webringi",
@@ -353,7 +354,7 @@
     "title": "Politykę prywatności",
     "updated": "Ostatnia aktualizacja: grudzień 2026",
     "s1Title": "Gdzie są Twoje dane",
-    "s1Body": "Wszystko, co tworzysz na webring.space, czyli Twoje ringi, dodane strony oraz strony, które akceptujesz lub usuwasz, jest zapisywane na Twoim własnym koncie ATproto. Ringi publiczne i niewidoczne na liście to publiczne rekordy, które każdy może odczytać, tak jak publiczny post. Prywatne ringi i ich strony są zapisywane w prywatnej przestrzeni, którą mogą czytać tylko osoby zaproszone do ringu oraz konto webring.space, które czyta je tylko po to, by odsyłać odwiedzających do następnej strony. webring.space nie ma własnej bazy danych. Swoje rekordy możesz zobaczyć na {link}.",
+    "s1Body": "Wszystko, co tworzysz na webring.space, czyli Twoje ringi, dodane strony oraz strony, które akceptujesz lub usuwasz, jest zapisywane na Twoim własnym koncie ATproto. Ringi publiczne i niewidoczne na liście to publiczne rekordy, które każdy może odczytać, tak jak publiczny post. Prywatne ringi i ich strony są zapisywane w prywatnej przestrzeni, którą mogą czytać tylko osoby zaproszone do ringu oraz konto webring.space, które czyta je tylko po to, by odsyłać odwiedzających do następnej strony. webring.space nie ma własnej bazy danych. Zapisuje tylko kopię publicznych list stron i to, czy każda strona ma linki kręgu. Swoje rekordy możesz zobaczyć na {link}.",
     "s1Icons": "Obraz ringu jest przycinany i rysowany od nowa w Twojej przeglądarce, co usuwa lokalizację, dane aparatu i inne ukryte dane przed przesłaniem. Jest zapisywany na Twoim koncie jako publiczny plik. webring.space wyświetla go przez własny serwer, więc odwiedzający nigdy nie pobierają go z Twojego PDS.",
     "s2Title": "Uwierzytelnianie",
     "s2Body": "Logowanie używa ATproto OAuth. Tokeny są obsługiwane i przechowywane w Twojej przeglądarce. webring.space nigdy nie widzi Twojego hasła, bo logujesz się bezpośrednio na swoim Personal Data Server.",
@@ -437,12 +438,12 @@
     "title": "Dla programistów",
     "intro": "Ringi i strony to publiczne rekordy ATproto, a webring.space czyta je przez kilka małych endpointów, z których też możesz korzystać.",
     "linksTitle": "Linki ringu",
-    "linksBody": "Każdy publiczny ring ma trzy linki. {owner} to handle lub DID osoby, która utworzyła ring, a {ring} to ostatnia część adresu ringu na webring.space.",
+    "linksBody": "Każdy publiczny ring ma trzy linki. {owner} to handle lub DID osoby, która utworzyła ring, a {ring} to ostatnia część adresu ringu na webring.space. Linki kręgu pomijają strony, które ich nie mają.",
     "next": "Prowadzi do strony po Twojej.",
     "prev": "Prowadzi do strony przed Twoją.",
     "random": "Prowadzi do innej, losowej strony w ringu.",
     "fromBody": "Dodaj {from} z adresem swojej strony, aby link wiedział, gdzie jesteś. Bez tego webring.space patrzy na nagłówek {referer}. Jeśli żadne nie pasuje do strony w ringu, link „następna” prowadzi do pierwszej strony, a „poprzednia” do ostatniej.",
-    "privateBody": "Linki prywatnych ringów zaczynają się od {path} i działają tak samo. Skopiuj je ze strony ringu, bo działają tylko dla ringów, które webring.space może odczytać.",
+    "privateBody": "Linki prywatnych ringów zaczynają się od {path} i działają tak samo. Skopiuj je ze strony ringu, bo działają tylko dla ringów, które webring.space może odczytać. Prywatne ringi nie pomijają żadnych stron.",
     "apiTitle": "API JSON",
     "apiBody": "Te endpointy odpowiadają w formacie JSON i są buforowane co najmniej przez minutę, więc zmiany mogą pojawić się z opóźnieniem.",
     "rings": "Wszystkie ringi z listy, od najnowszych.",
