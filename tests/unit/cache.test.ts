@@ -23,6 +23,18 @@ describe('createCache', () => {
     expect(load).toHaveBeenCalledTimes(3)
   })
 
+  it('removes expired entries', async () => {
+    let time = 0
+    const cache = createCache<string>(100, () => time)
+    await cache.get('a', async () => 'a')
+    time = 50
+    await cache.get('b', async () => 'b')
+    await cache.get('a', async () => 'a', true)
+    time = 150
+    await cache.get('c', async () => 'c')
+    expect(cache.size()).toBe(1)
+  })
+
   it('forgets failed loads so the next call tries again', async () => {
     const cache = createCache<string>(1000)
     await expect(cache.get('a', () => Promise.reject(new Error('down')))).rejects.toThrow('down')
