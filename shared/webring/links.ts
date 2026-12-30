@@ -3,7 +3,8 @@ export type LinkStatus = 'found' | 'missing' | 'unreachable'
 const ENCODED_COLON_RE = /%3A/gi
 const ESCAPED_SLASH_RE = /\\u002F|\\\//gi
 const RING_LINK_RE = /\/\/webring\.space\/go\/([^/\s"'<>]+)\/([^/\s"'<>]+)\/(?:next|prev|random)\b/gi
-const ANCHOR_RE = /<a\s([^<>]{1,2000})>([^<]{0,200})/gi
+const AMPERSAND_RE = /&(?:amp|#38|#x26);/gi
+const ANCHOR_RE = /<a\s([^<>]{1,2000})>((?:(?!<\/?a[\s>]).){0,1000})/gis
 const HREF_RE = /\bhref\s*=\s*["']?([^"'\s]+)/i
 const WWW_RE = /^www\./
 const WEBRING_RE = /web-?ring/i
@@ -21,7 +22,7 @@ export function webringPages(html: string, address: string): string[] {
   const pages = new Set<string>()
   const home = new URL(address)
   for (const [, attributes, label] of html.matchAll(ANCHOR_RE)) {
-    const href = HREF_RE.exec(attributes!)?.[1]
+    const href = HREF_RE.exec(attributes!)?.[1]?.replace(AMPERSAND_RE, '&')
     if (!href || !URL.canParse(href, address)) continue
     const url = new URL(href, address)
     url.hash = ''

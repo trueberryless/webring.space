@@ -45,6 +45,18 @@ describe('webringPages', () => {
     expect(pages(html)).toEqual([])
   })
 
+  it('reads labels inside other elements but not those of the next link', () => {
+    expect(pages('<a href="/links"><svg><path d="M0 0"/></svg> <span>Webrings</span></a>')).toEqual([
+      'https://a.test/links',
+    ])
+    expect(pages('<a href="/about">About</a> <a href="/links"><b>Webrings</b></a>')).toEqual(['https://a.test/links'])
+    expect(pages('<a href="/about">About</a> <p>Webrings</p>')).toEqual([])
+  })
+
+  it('decodes ampersands in addresses', () => {
+    expect(pages('<a href="/webrings?view=all&amp;page=2">x</a>')).toEqual(['https://a.test/webrings?view=all&page=2'])
+  })
+
   it('stops after three pages', () => {
     const html = Array.from({ length: 5 }, (_, i) => `<a href="/webring/${i}">x</a>`).join('')
     expect(pages(html)).toHaveLength(3)

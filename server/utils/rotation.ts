@@ -1,4 +1,3 @@
-import type { LinkStatus } from '../../shared/webring/links'
 import type { Direction, RingView } from '../../shared/webring/ring'
 import { findMember } from '../../shared/webring/ring'
 import type { CheckResult, SavedRing, SavedSite } from '../../shared/webring/rotation'
@@ -6,7 +5,7 @@ import { dueSites, hasSameSites, linkedNeighbour, saveRing } from '../../shared/
 import type { Hidden } from './hidden'
 import { mapLimit } from './map-limit'
 import type { RingStore } from './ring-store'
-import type { createRings } from './rings'
+import type { CheckedLinks, createRings } from './rings'
 
 const MAX_AGE_MS = 24 * 60 * 60 * 1000
 const MAX_CHECKS = 12
@@ -70,11 +69,11 @@ export function createRotation(rings: Rings, store: RingStore, hidden: Hidden, n
     return run
   }
 
-  async function record(identifier: string, rkey: string, siteUri: string, status: LinkStatus, fresh: boolean) {
+  async function record(identifier: string, rkey: string, siteUri: string, checked: CheckedLinks, fresh: boolean) {
     try {
       const ring = await rings.ring(identifier, rkey, fresh)
-      const member = ring?.members.find(({ uri }) => uri === siteUri)
-      if (ring && member) await save(ring, [{ status, uri: member.uri, url: member.url }])
+      const isMember = ring?.members.some(({ uri, url }) => uri === siteUri && url === checked.url)
+      if (ring && isMember) await save(ring, [{ ...checked, uri: siteUri }])
     } catch (error) {
       console.warn(`[webring] The check of \`${siteUri}\` could not be saved.`, error)
     }

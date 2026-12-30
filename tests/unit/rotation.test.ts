@@ -201,10 +201,16 @@ describe('rotation', () => {
 
   it('saves a check someone asked for and tells the ring page about it', async () => {
     const { next, rotation, view } = setup({ a: 'found', b: 'missing', c: 'missing' })
-    await rotation.record('owner.test', 'r1', member('b').uri, 'found', true)
-    await rotation.record('owner.test', 'r1', 'at://did:plc:x/space.webring.site/s', 'found', true)
+    await rotation.record('owner.test', 'r1', member('b').uri, { status: 'found', url: member('b').url }, true)
+    await rotation.record(
+      'owner.test',
+      'r1',
+      'at://did:plc:x/space.webring.site/s',
+      { status: 'found', url: 'https://x.test/' },
+      true,
+    )
     expect(await next('a')).toBe('https://b.test/')
-    await rotation.record('owner.test', 'r1', member('c').uri, 'unreachable', false)
+    await rotation.record('owner.test', 'r1', member('c').uri, { status: 'unreachable', url: member('c').url }, false)
     expect((await rotation.withLinks(view)).members.map(({ links }) => links)).toEqual([
       undefined,
       'found',
@@ -212,11 +218,20 @@ describe('rotation', () => {
     ])
   })
 
+  it('drops a check of an address that the site has left', async () => {
+    const { rotation, store, view } = setup({ a: 'found' })
+    const old = member('a')
+    view.members = [{ ...old, url: 'https://new.test/' }]
+    await rotation.record(DID, 'r1', old.uri, { status: 'missing', url: 'https://new.test/' }, true)
+    await rotation.record(DID, 'r1', old.uri, { status: 'found', url: old.url }, false)
+    expect((await store.read(KEY))?.sites[0]?.check?.status).toBe('missing')
+  })
+
   it('survives a check that cannot be saved', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     const { rings, rotation } = setup({ a: 'found' })
     rings.ring.mockRejectedValue(new Error('down'))
-    await rotation.record(DID, 'r1', member('a').uri, 'found', false)
+    await rotation.record(DID, 'r1', member('a').uri, { status: 'found', url: member('a').url }, false)
     expect(warn).toHaveBeenCalledOnce()
   })
 })

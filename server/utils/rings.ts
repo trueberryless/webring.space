@@ -18,7 +18,12 @@ import type { GroupSource } from './group-space'
 import type { Hidden } from './hidden'
 import { parseHidden } from './hidden'
 import { mapLimit } from './map-limit'
-import type { Identity, Network } from './network'
+import type { Identity, Network, Page } from './network'
+
+export interface CheckedLinks {
+  status: LinkStatus
+  url: string
+}
 
 const RING = 'space.webring.ring'
 const SITE = 'space.webring.site'
@@ -52,7 +57,7 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
   const identities = createCache<Identity | null>(RING_TTL_MS)
   const rings = createCache<RingView | null>(RING_TTL_MS)
   const summaries = createCache<RingSummary | null>(SUMMARY_TTL_MS)
-  const links = createCache<LinkStatus | null>(LINKS_TTL_MS)
+  const links = createCache<CheckedLinks | null>(LINKS_TTL_MS)
 
   function identity(identifier: string, fresh = false) {
     return identities.get(identifier, () => network.resolveIdentity(identifier), fresh)
@@ -209,7 +214,7 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
     rkey: string,
     siteUri: string,
     fresh: boolean,
-  ): Promise<LinkStatus | null> {
+  ): Promise<CheckedLinks | null> {
     const owner = await identity(identifier)
     if (
       !owner ||
@@ -221,22 +226,22 @@ export function createRings(network: Network, hidden: Hidden = parseHidden(''), 
     const url = await siteUrl(owner, rkey, siteUri, fresh)
     if (!url) return null
 
-    return scanSite({ ...owner, rkey }, url)
+    return { status: await scanSite({ ...owner, rkey }, url), url }
   }
 
   async function scanSite(ring: { did: string; handle?: string; rkey: string }, url: string): Promise<LinkStatus> {
     const readPage = (address: string) => network.readPage(address).catch(() => null)
-    const hasLinks = (html: string | null) =>
-      html !== null && hasRingLinks(html, [ring.did, ...(ring.handle ? [ring.handle] : [])], ring.rkey)
+    const hasLinks = (page: Page | null) =>
+      page !== null && hasRingLinks(page.html, [ring.did, ...(ring.handle ? [ring.handle] : [])], ring.rkey)
 
     const home = await readPage(url)
     if (home === null) return 'unreachable'
     if (hasLinks(home)) return 'found'
-    const pages = await Promise.all(webringPages(home, url).map(readPage))
+    const pages = await Promise.all(webringPages(home.html, home.url).map(readPage))
     return pages.some(hasLinks) ? 'found' : 'missing'
   }
 
-  function getLinks(identifier: string, rkey: string, siteUri: string, fresh = false): Promise<LinkStatus | null> {
+  function getLinks(identifier: string, rkey: string, siteUri: string, fresh = false): Promise<CheckedLinks | null> {
     return links.get(`${identifier} ${rkey} ${siteUri}`, () => loadLinks(identifier, rkey, siteUri, fresh), fresh)
   }
 

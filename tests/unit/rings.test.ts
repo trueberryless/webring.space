@@ -146,14 +146,16 @@ describe('links', () => {
 
   function withPage(page?: string) {
     const net = network()
-    net.readPage = async () => page ?? null
+    net.readPage = async (url) => (page === undefined ? null : { html: page, url })
     return net
   }
 
   it('tells whether a site links to the ring', async () => {
-    expect(await createRings(withPage(NEXT)).links('owner.test', 'r1', SITE)).toBe('found')
-    expect(await createRings(withPage('<p>hi</p>')).links('owner.test', 'r1', SITE)).toBe('missing')
-    expect(await createRings(withPage()).links('owner.test', 'r1', SITE)).toBe('unreachable')
+    expect(await createRings(withPage(NEXT)).links('owner.test', 'r1', SITE)).toMatchObject({ status: 'found' })
+    expect(await createRings(withPage('<p>hi</p>')).links('owner.test', 'r1', SITE)).toMatchObject({
+      status: 'missing',
+    })
+    expect(await createRings(withPage()).links('owner.test', 'r1', SITE)).toMatchObject({ status: 'unreachable' })
   })
 
   it('finds links on a webring page of the site', async () => {
@@ -164,20 +166,33 @@ describe('links', () => {
     }
     net.readPage = async (url) => {
       if (!(url in pages)) throw new Error('down')
-      return pages[url]!
+      return { html: pages[url]!, url }
     }
-    expect(await createRings(net).links('owner.test', 'r1', SITE)).toBe('found')
+    expect(await createRings(net).links('owner.test', 'r1', SITE)).toMatchObject({ status: 'found' })
     pages['https://alice.test/webrings'] = 'nothing here'
-    expect(await createRings(net).links('owner.test', 'r1', SITE)).toBe('missing')
+    expect(await createRings(net).links('owner.test', 'r1', SITE)).toMatchObject({ status: 'missing' })
+  })
+
+  it('follows relative links from the address the site redirects to', async () => {
+    const net = network()
+    net.readPage = async (url) => {
+      if (url === 'https://alice.test/')
+        return { html: '<a href="webrings">x</a>', url: 'https://www.alice.test/blog/' }
+      return { html: url === 'https://www.alice.test/blog/webrings' ? NEXT : '', url }
+    }
+    expect(await createRings(net).links('owner.test', 'r1', SITE)).toEqual({
+      status: 'found',
+      url: 'https://alice.test/',
+    })
   })
 
   it('checks again only when fresh data is asked for', async () => {
     const net = withPage('<p>hi</p>')
     const rings = createRings(net)
-    expect(await rings.links('owner.test', 'r1', SITE)).toBe('missing')
-    net.readPage = async () => NEXT
-    expect(await rings.links('owner.test', 'r1', SITE)).toBe('missing')
-    expect(await rings.links('owner.test', 'r1', SITE, true)).toBe('found')
+    expect(await rings.links('owner.test', 'r1', SITE)).toMatchObject({ status: 'missing' })
+    net.readPage = async (url) => ({ html: NEXT, url })
+    expect(await rings.links('owner.test', 'r1', SITE)).toMatchObject({ status: 'missing' })
+    expect(await rings.links('owner.test', 'r1', SITE, true)).toMatchObject({ status: 'found' })
   })
 
   it('opens no page for sites of other rings, unknown rings and hidden accounts', async () => {

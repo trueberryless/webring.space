@@ -150,16 +150,22 @@ describe('links route', () => {
   const site = 'at://did:plc:x/space.webring.site/s1'
 
   it('returns the status of a site', async () => {
-    appview.links.mockResolvedValueOnce('found')
+    appview.links.mockResolvedValueOnce({ status: 'found', url: 'https://a.test/' })
     const e = event(params, { site })
     expect(await (await links())(e)).toEqual({ status: 'found' })
     expect(appview.links).toHaveBeenCalledWith('owner.test', 'r1', site, false)
-    expect(rotation.record).toHaveBeenCalledWith('owner.test', 'r1', site, 'found', false)
+    expect(rotation.record).toHaveBeenCalledWith(
+      'owner.test',
+      'r1',
+      site,
+      { status: 'found', url: 'https://a.test/' },
+      false,
+    )
     expect(e.response['netlify-cdn-cache-control']).toContain('s-maxage=300')
   })
 
   it('accepts sites in the space of a group ring', async () => {
-    appview.links.mockResolvedValueOnce('missing')
+    appview.links.mockResolvedValueOnce({ status: 'missing', url: 'https://a.test/' })
     const groupSite = 'at:space/did:plc:group/space.webring.group/r1/did:plc:x/space.webring.site/s1'
     expect(await (await links())(event(params, { site: groupSite }))).toEqual({ status: 'missing' })
     expect(appview.links).toHaveBeenCalledWith('owner.test', 'r1', groupSite, false)

@@ -6,9 +6,9 @@ export default defineEventHandler(async (event) => {
   const rkey = rkeyParam(event)
   const site = siteQuery(event)
   const fresh = wantsFresh(event)
-  const status = await appview.links(actor, rkey, site, fresh)
-  if (!status) throw new HTTPError({ status: 404, message: 'This site is not in this webring.' })
-  event.waitUntil(rotation.record(actor, rkey, site, status, fresh))
+  const checked = await appview.links(actor, rkey, site, fresh)
+  if (!checked) throw new HTTPError({ status: 404, message: 'This site is not in this webring.' })
+  event.waitUntil(rotation.record(actor, rkey, site, checked, fresh))
   cacheFor(event, 300)
-  return { status }
+  return { status: checked.status }
 })
