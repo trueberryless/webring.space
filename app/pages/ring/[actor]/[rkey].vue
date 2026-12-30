@@ -74,11 +74,11 @@ const myLinks = computed(() => (mySite.value ? statusOf(mySite.value) : undefine
 
 function linksOf(site: Member) {
   const checked = statusOf(site)
-  return checked === 'unreachable' ? (site.links ?? checked) : (checked ?? site.links)
+  return site.links === 'found' || checked === 'unreachable' ? (site.links ?? checked) : (checked ?? site.links)
 }
 
 const skipsSites = computed(() => ring.value?.members.some((site) => (linksOf(site) ?? 'found') !== 'found'))
-const hasLinkedSites = computed(() => ring.value?.members.some((site) => (linksOf(site) ?? 'found') === 'found'))
+const hasLinkedSites = computed(() => ring.value?.members.some((site) => linksOf(site) === 'found'))
 
 const joining = ref(false)
 const editingSite = ref(false)

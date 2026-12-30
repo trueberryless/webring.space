@@ -152,7 +152,7 @@ describe('ring page of a member', () => {
 })
 
 describe('ring page of a visitor', () => {
-  async function openRing(rkey: string, links: Member['links'][]) {
+  async function openRing(rkey: string, links: Member['links'][], did = 'did:plc:x') {
     registerEndpoint(`/api/rings/owner.test/${rkey}`, () => ({
       uri: `at://did:plc:owner/space.webring.ring/${rkey}`,
       cid: 'c',
@@ -161,7 +161,7 @@ describe('ring page of a visitor', () => {
       name: `Ring ${rkey}`,
       joinPolicy: 'open',
       createdAt: '1',
-      members: links.map((status, i) => ({ ...site(`s${i}`), links: status })),
+      members: links.map((status, i) => ({ ...site(`s${i}`), did, links: status })),
       pending: [],
       blocked: [],
     }))
@@ -188,6 +188,15 @@ describe('ring page of a visitor', () => {
   it('says nothing about links before the sites were checked', async () => {
     const page = await openRing('unchecked', [undefined])
     expect(page.text()).not.toContain('skip sites')
+    expect(page.text()).not.toContain('Visit a random site')
+  })
+
+  it('does not call a site skipped while the ring still leads to it', async () => {
+    signIn()
+    registerEndpoint('/api/rings/did:plc:owner/grace/links', () => ({ status: 'missing' }))
+    const page = await openRing('grace', ['found'], useAuthUser().value!.did)
+    await vi.waitFor(() => expect(page.text()).toContain('No ring links yet'))
+    expect(page.text()).not.toContain('The ring links skip sites')
     expect(page.text()).toContain('Visit a random site')
   })
 })
