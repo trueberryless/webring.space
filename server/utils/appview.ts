@@ -1,13 +1,17 @@
 import type { H3Event } from 'nitro/h3'
-import { HTTPError, getQuery, getRouterParam, setResponseHeaders } from 'nitro/h3'
+import { HTTPError, getQuery, getRequestHeader, getRouterParam, setResponseHeaders } from 'nitro/h3'
 import { useRuntimeConfig } from 'nitro/runtime-config'
 import { createGroupSource } from './group-space'
 import { parseHidden } from './hidden'
 import { createNetwork } from './network'
 import { createPrivateRings } from './private'
+import { createRateLimit } from './rate-limit'
 import { createRings } from './rings'
 import { createSpaceSource } from './space-reader'
 
+const FRESH_PER_MINUTE = 30
+
+const allowFresh = createRateLimit(FRESH_PER_MINUTE, 60 * 1000)
 const network = createNetwork()
 const config = useRuntimeConfig()
 
@@ -52,14 +56,18 @@ export function siteQuery(event: H3Event): string {
   return site
 }
 
-export function wantsFresh(event: H3Event): boolean {
+function asksForFresh(event: H3Event): boolean {
   return getQuery(event).fresh !== undefined
+}
+
+export function wantsFresh(event: H3Event): boolean {
+  return asksForFresh(event) && allowFresh(getRequestHeader(event, 'x-nf-client-connection-ip') ?? '')
 }
 
 export function cacheFor(event: H3Event, seconds: number, staleSeconds = 600): void {
   setResponseHeaders(
     event,
-    wantsFresh(event)
+    asksForFresh(event)
       ? { 'cache-control': 'no-store' }
       : {
           'cache-control': 'public, max-age=0, must-revalidate',
