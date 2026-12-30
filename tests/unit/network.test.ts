@@ -13,9 +13,32 @@ function reply(routes: Record<string, unknown[]>) {
   })
 }
 
+const createNetworkWith = (fetcher: Fetcher) => createNetwork(fetcher, fetcher)
+
 describe('createNetwork', () => {
+  it('uses the guarded fetch for every request to the server of a member', async () => {
+    const trusted = vi.fn(async () => Response.json({}))
+    const guarded = vi.fn(async () => Response.json({}))
+    const net = createNetwork(trusted, guarded)
+    const member = { did: 'did:plc:a', pds: 'https://pds.test' }
+    await net.describeHost(member.pds)
+    await net.listRecords(member, 'c')
+    await net.getBlob(member, 'x')
+    expect(guarded).toHaveBeenCalledTimes(3)
+    expect(trusted).not.toHaveBeenCalled()
+  })
+
+  it('does not read records from private addresses', async () => {
+    const fetcher = vi.fn(async () => Response.json({ records: [{}] }))
+    const net = createNetworkWith(fetcher)
+    for (const pds of ['http://pds.test', 'https://127.0.0.1', 'https://[::1]', 'https://pds.internal']) {
+      expect(await net.listRecords({ did: 'did:plc:a', pds }, 'c')).toEqual([])
+    }
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
   it('asks a host for its DID', async () => {
-    const net = createNetwork(reply({ '/xrpc/com.atproto.server.describeServer': [{ did: 'did:web:host.test' }] }))
+    const net = createNetworkWith(reply({ '/xrpc/com.atproto.server.describeServer': [{ did: 'did:web:host.test' }] }))
     expect(await net.describeHost('https://host.test')).toBe('did:web:host.test')
     expect(await net.describeHost('https://host.test')).toBeNull()
     expect(await net.describeHost('http://127.0.0.1')).toBeNull()
@@ -29,7 +52,7 @@ describe('createNetwork', () => {
         { did: 'did:plc:c' },
       ],
     })
-    const net = createNetwork(fetcher)
+    const net = createNetworkWith(fetcher)
     expect(await net.resolveIdentity('a.test')).toEqual({ did: 'did:plc:a', handle: 'a.test', pds: 'https://pds.test' })
     expect(await net.resolveIdentity('did:plc:b')).toEqual({ did: 'did:plc:b', pds: 'https://pds.test' })
     expect(await net.resolveIdentity('did:plc:c')).toBeNull()
@@ -40,7 +63,7 @@ describe('createNetwork', () => {
     const fetcher = reply({
       '/xrpc/com.atproto.repo.getRecord': [{ uri: 'at://a/b/c', cid: 'x', value: { ok: 1 } }, { uri: 'at://a/b/c' }],
     })
-    const net = createNetwork(fetcher)
+    const net = createNetworkWith(fetcher)
     expect(await net.getRecord('at://a/b/c')).toEqual({ uri: 'at://a/b/c', cid: 'x', value: { ok: 1 } })
     expect(await net.getRecord('at://a/b/c')).toBeNull()
     expect(await net.getRecord('at://a')).toBeNull()
@@ -61,7 +84,7 @@ describe('createNetwork', () => {
         { records: [link('2')], cursor: null },
       ],
     })
-    const net = createNetwork(fetcher)
+    const net = createNetworkWith(fetcher)
     expect(await net.listRecords({ did: 'did:plc:a', pds: 'https://pds.test' }, 'c')).toHaveLength(2)
     expect(await net.backlinks('at://x', 'c:ring.uri')).toEqual([link('1'), link('2')])
     expect(String(fetcher.mock.calls.find(([u]) => u.includes('listRecords') && u.includes('cursor'))?.[0])).toContain(
@@ -70,7 +93,7 @@ describe('createNetwork', () => {
   })
 
   it('throws on server errors', async () => {
-    const net = createNetwork(reply({ '/xrpc/com.atproto.repo.getRecord': [500] }))
+    const net = createNetworkWith(reply({ '/xrpc/com.atproto.repo.getRecord': [500] }))
     await expect(net.getRecord('at://a/b/c')).rejects.toThrow('500')
   })
 
@@ -82,7 +105,7 @@ describe('createNetwork', () => {
       if (searchParams.get('cid') === 'huge') return new Response(new Uint8Array(1_000_001))
       return new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'image/png' } })
     })
-    const net = createNetwork(fetcher)
+    const net = createNetworkWith(fetcher)
     const pds = { did: 'did:plc:a', pds: 'https://pds.test' }
     expect(await net.getBlob(pds, 'ok')).toEqual({ bytes: new Uint8Array([1, 2, 3]), type: 'image/png' })
     expect(String(fetcher.mock.calls[0]![0])).toBe(
@@ -95,7 +118,7 @@ describe('createNetwork', () => {
 
   it('skips blobs announced as too large and services on private addresses', async () => {
     const fetcher = vi.fn(async () => new Response('x', { headers: { 'content-length': '2000000' } }))
-    const net = createNetwork(fetcher)
+    const net = createNetworkWith(fetcher)
     expect(await net.getBlob({ did: 'did:plc:a', pds: 'https://pds.test' }, 'x')).toBeNull()
     expect(await net.getBlob({ did: 'did:plc:a', pds: 'http://127.0.0.1:2583' }, 'x')).toBeNull()
     expect(fetcher).toHaveBeenCalledTimes(1)

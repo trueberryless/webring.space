@@ -7,6 +7,9 @@ import { createFakeNetwork } from '../support/network'
 const lex = vi.hoisted(() => ({ current: null as unknown as ReturnType<typeof createLexMocks> }))
 const login = vi.hoisted(() => vi.fn(async (options: unknown) => ({ options })))
 
+const guarded = vi.hoisted(() => vi.fn())
+
+vi.mock('@atproto-labs/fetch-node', () => ({ safeFetchWrap: () => guarded }))
 vi.mock('airspace', () => ({ passwordSession: login }))
 vi.mock('@atproto/lex-client', () => ({
   Client: class {
@@ -58,6 +61,11 @@ describe('createSpaceSource', () => {
       password: 'app-password',
     })
     expect(lex.current.delegation).toHaveBeenCalled()
+    expect(lex.current.openSpace).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ fetch: guarded }),
+    )
     expect(ring).toMatchObject({ name: 'Secret', joinPolicy: 'invite', did: 'did:plc:owner', rkey: '3ring' })
     expect(ring!.members.map((m) => m.url)).toEqual(['https://owner.test/', 'https://friend.test/'])
   })
