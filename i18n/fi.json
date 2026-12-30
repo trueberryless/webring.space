@@ -443,7 +443,7 @@
     "prev": "Vie omaasi edeltävälle sivustolle.",
     "random": "Vie satunnaiselle toiselle sivustolle ringissä.",
     "fromBody": "Lisää {from} sivustosi osoitteella, jotta linkki tietää, missä olet. Ilman sitä webring.space katsoo {referer}-otsaketta. Jos kumpikaan ei vastaa ringin sivustoa, seuraava-linkki vie ensimmäiselle sivustolle ja edellinen-linkki viimeiselle.",
-    "privateBody": "Yksityisten ringien linkit alkavat {path} ja toimivat samalla tavalla. Kopioi ne ringin sivulta, sillä ne toimivat vain ringeille, joita webring.space voi lukea.",
+    "privateBody": "Yksityisten ringien linkit alkavat {path} ja toimivat samalla tavalla. Kopioi ne ringin sivulta, sillä ne toimivat vain ringeille, joita webring.space voi lukea. Yksityiset ringit eivät ohita mitään sivustoja.",
     "apiTitle": "JSON-rajapinta",
     "apiBody": "Nämä rajapinnat vastaavat JSONilla ja ovat välimuistissa vähintään minuutin, joten muutosten näkymiseen voi mennä hetki.",
     "rings": "Kaikki listatut ringit, uusimmat ensin.",

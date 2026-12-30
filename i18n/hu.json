@@ -443,7 +443,7 @@
     "prev": "A tiéd előtti oldalra visz.",
     "random": "A ring egy másik, véletlenszerű oldalára visz.",
     "fromBody": "Add hozzá a {from} paramétert az oldalad címével, hogy a link tudja, hol vagy. Enélkül a webring.space a {referer} fejlécet nézi. Ha egyik sem egyezik a ring egyik oldalával sem, a következő link az első oldalra, az előző link az utolsóra visz.",
-    "privateBody": "A privát ringek linkjei {path} előtaggal kezdődnek, és ugyanúgy működnek. Másold ki őket a ring oldaláról, mert csak olyan ringeknél működnek, amelyeket a webring.space olvasni tud.",
+    "privateBody": "A privát ringek linkjei {path} előtaggal kezdődnek, és ugyanúgy működnek. Másold ki őket a ring oldaláról, mert csak olyan ringeknél működnek, amelyeket a webring.space olvasni tud. A privát ringek egyetlen oldalt sem hagynak ki.",
     "apiTitle": "JSON API",
     "apiBody": "Ezek a végpontok JSON-nal válaszolnak, és legalább egy percig gyorsítótárazva vannak, így a változások kis késéssel jelenhetnek meg.",
     "rings": "Minden listázott ring, a legújabbak elöl.",

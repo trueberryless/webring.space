@@ -443,7 +443,7 @@
     "prev": "Vede na web před tvým.",
     "random": "Vede na jiný náhodný web v ringu.",
     "fromBody": "Přidej {from} s adresou svého webu, aby odkaz věděl, kde jsi. Bez toho se webring.space podívá na hlavičku {referer}. Pokud ani jedno neodpovídá webu v ringu, odkaz „další“ vede na první web a „předchozí“ na poslední.",
-    "privateBody": "Odkazy soukromých ringů začínají {path} a fungují stejně. Zkopíruj je ze stránky ringu, protože fungují jen pro ringy, které webring.space dokáže číst.",
+    "privateBody": "Odkazy soukromých ringů začínají {path} a fungují stejně. Zkopíruj je ze stránky ringu, protože fungují jen pro ringy, které webring.space dokáže číst. Soukromé ringy žádné weby nepřeskakují.",
     "apiTitle": "JSON API",
     "apiBody": "Tyto endpointy odpovídají ve formátu JSON a ukládají se do mezipaměti aspoň na minutu, takže změny se můžou projevit se zpožděním.",
     "rings": "Všechny uvedené ringy, nejnovější první.",

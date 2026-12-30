@@ -443,7 +443,7 @@
     "prev": "Pergi ke laman sebelum laman anda.",
     "random": "Pergi ke laman rawak lain dalam ring.",
     "fromBody": "Tambah {from} dengan alamat laman anda supaya pautan tahu di mana anda berada. Tanpanya, webring.space melihat pengepala {referer}. Jika kedua-duanya tidak sepadan dengan laman dalam ring, pautan seterusnya pergi ke laman pertama dan pautan sebelumnya ke laman terakhir.",
-    "privateBody": "Pautan ring peribadi bermula dengan {path} dan berfungsi dengan cara yang sama. Salin daripada halaman ring, kerana ia hanya berfungsi untuk ring yang boleh dibaca oleh webring.space.",
+    "privateBody": "Pautan ring peribadi bermula dengan {path} dan berfungsi dengan cara yang sama. Salin daripada halaman ring, kerana ia hanya berfungsi untuk ring yang boleh dibaca oleh webring.space. Ring peribadi tidak melangkau mana-mana laman.",
     "apiTitle": "API JSON",
     "apiBody": "Endpoint ini menjawab dengan JSON dan dicache sekurang-kurangnya seminit, jadi perubahan mungkin mengambil sedikit masa untuk muncul.",
     "rings": "Semua ring yang tersenarai, terbaharu dahulu.",

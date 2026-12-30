@@ -443,7 +443,7 @@
     "prev": "Vodi do stranice prije tvoje.",
     "random": "Vodi do druge nasumične stranice u ringu.",
     "fromBody": "Dodaj {from} s adresom svoje stranice da poveznica zna gdje si. Bez toga webring.space gleda zaglavlje {referer}. Ako nijedno ne odgovara stranici u ringu, poveznica „sljedeća” vodi do prve stranice, a „prethodna” do zadnje.",
-    "privateBody": "Poveznice privatnih ringova počinju s {path} i rade isto. Kopiraj ih sa stranice ringa jer rade samo za ringove koje webring.space može čitati.",
+    "privateBody": "Poveznice privatnih ringova počinju s {path} i rade isto. Kopiraj ih sa stranice ringa jer rade samo za ringove koje webring.space može čitati. Privatni ringovi ne preskaču nijednu stranicu.",
     "apiTitle": "JSON API",
     "apiBody": "Ovi endpointi odgovaraju u JSON-u i spremaju se u predmemoriju barem minutu, pa se promjene mogu pojaviti s malim kašnjenjem.",
     "rings": "Svi ringovi s popisa, najnoviji prvi.",

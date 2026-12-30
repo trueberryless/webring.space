@@ -443,7 +443,7 @@
     "prev": "Porta a la web d'abans de la teva.",
     "random": "Porta a una altra web del ring triada a l'atzar.",
     "fromBody": "Afegeix {from} amb l'adreça de la teva web perquè l'enllaç sàpiga on ets. Sense això, webring.space mira la capçalera {referer}. Si cap no coincideix amb una web del ring, l'enllaç següent porta a la primera web i l'anterior a l'última.",
-    "privateBody": "Els enllaços dels rings privats comencen per {path} i funcionen igual. Copia'ls de la pàgina del ring, perquè només funcionen amb rings que webring.space pot llegir.",
+    "privateBody": "Els enllaços dels rings privats comencen per {path} i funcionen igual. Copia'ls de la pàgina del ring, perquè només funcionen amb rings que webring.space pot llegir. Els rings privats no se salten cap web.",
     "apiTitle": "API JSON",
     "apiBody": "Aquests endpoints responen en JSON i es guarden a la memòria cau com a mínim un minut, així que els canvis poden trigar una mica a aparèixer.",
     "rings": "Tots els rings llistats, primer els més nous.",

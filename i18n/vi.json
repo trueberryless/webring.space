@@ -443,7 +443,7 @@
     "prev": "Đi tới trang trước trang của bạn.",
     "random": "Đi tới một trang ngẫu nhiên khác trong vòng.",
     "fromBody": "Thêm {from} kèm địa chỉ trang của bạn để liên kết biết bạn đang ở đâu. Nếu không có, webring.space xem tiêu đề {referer}. Nếu cả hai đều không khớp với trang nào trong vòng, liên kết tiếp theo đi tới trang đầu tiên và liên kết trước đi tới trang cuối cùng.",
-    "privateBody": "Liên kết của vòng riêng tư bắt đầu bằng {path} và hoạt động theo cùng cách. Hãy sao chép chúng từ trang của vòng, vì chúng chỉ hoạt động với những vòng mà webring.space đọc được.",
+    "privateBody": "Liên kết của vòng riêng tư bắt đầu bằng {path} và hoạt động theo cùng cách. Hãy sao chép chúng từ trang của vòng, vì chúng chỉ hoạt động với những vòng mà webring.space đọc được. Vòng riêng tư không bỏ qua trang nào.",
     "apiTitle": "API JSON",
     "apiBody": "Các endpoint này trả về JSON và được lưu bộ nhớ đệm ít nhất một phút, nên thay đổi có thể mất một lúc mới hiện ra.",
     "rings": "Tất cả các vòng trong danh sách, mới nhất trước.",

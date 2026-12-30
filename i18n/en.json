@@ -443,7 +443,7 @@
     "prev": "Goes to the site before yours.",
     "random": "Goes to a random site in the ring other than yours.",
     "fromBody": "Add {from} with your site's address so the link knows where you are. Without it, webring.space looks at the {referer} header. If neither matches a site in the ring, the next link goes to the first site and the previous link to the last one.",
-    "privateBody": "Links of private rings start with {path} and work the same way. Copy them from the ring's page, since they only work for rings that webring.space can read.",
+    "privateBody": "Links of private rings start with {path} and work the same way. Copy them from the ring's page, since they only work for rings that webring.space can read. Private rings don't skip any sites.",
     "apiTitle": "JSON API",
     "apiBody": "These endpoints answer with JSON and are cached for at least a minute, so changes can take a moment to show up.",
     "rings": "Every listed ring, newest first.",

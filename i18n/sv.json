@@ -443,7 +443,7 @@
     "prev": "Går till sajten före din.",
     "random": "Går till en slumpmässig annan sajt i ringen.",
     "fromBody": "Lägg till {from} med din sajts adress så att länken vet var du är. Utan den tittar webring.space på {referer}-headern. Om ingen av dem matchar en sajt i ringen går nästa-länken till första sajten och föregående-länken till den sista.",
-    "privateBody": "Länkar för privata ringar börjar med {path} och fungerar på samma sätt. Kopiera dem från ringens sida, eftersom de bara fungerar för ringar som webring.space kan läsa.",
+    "privateBody": "Länkar för privata ringar börjar med {path} och fungerar på samma sätt. Kopiera dem från ringens sida, eftersom de bara fungerar för ringar som webring.space kan läsa. Privata ringar hoppar inte över några webbplatser.",
     "apiTitle": "JSON-API",
     "apiBody": "De här endpointsen svarar med JSON och cachas i minst en minut, så ändringar kan ta en stund att synas.",
     "rings": "Alla listade ringar, nyaste först.",

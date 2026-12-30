@@ -443,7 +443,7 @@
     "prev": "Prowadzi do strony przed Twoją.",
     "random": "Prowadzi do innej, losowej strony w ringu.",
     "fromBody": "Dodaj {from} z adresem swojej strony, aby link wiedział, gdzie jesteś. Bez tego webring.space patrzy na nagłówek {referer}. Jeśli żadne nie pasuje do strony w ringu, link „następna” prowadzi do pierwszej strony, a „poprzednia” do ostatniej.",
-    "privateBody": "Linki prywatnych ringów zaczynają się od {path} i działają tak samo. Skopiuj je ze strony ringu, bo działają tylko dla ringów, które webring.space może odczytać.",
+    "privateBody": "Linki prywatnych ringów zaczynają się od {path} i działają tak samo. Skopiuj je ze strony ringu, bo działają tylko dla ringów, które webring.space może odczytać. Prywatne ringi nie pomijają żadnych stron.",
     "apiTitle": "API JSON",
     "apiBody": "Te endpointy odpowiadają w formacie JSON i są buforowane co najmniej przez minutę, więc zmiany mogą pojawić się z opóźnieniem.",
     "rings": "Wszystkie ringi z listy, od najnowszych.",

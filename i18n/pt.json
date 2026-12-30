@@ -443,7 +443,7 @@
     "prev": "Vai para o site antes do teu.",
     "random": "Vai para outro site do ring, escolhido ao acaso.",
     "fromBody": "Acrescenta {from} com o endereço do teu site para a ligação saber onde estás. Sem isso, o webring.space olha para o cabeçalho {referer}. Se nenhum corresponder a um site do ring, a ligação seguinte vai para o primeiro site e a anterior para o último.",
-    "privateBody": "As ligações de rings privados começam por {path} e funcionam da mesma forma. Copia-as da página do ring, porque só funcionam para rings que o webring.space consegue ler.",
+    "privateBody": "As ligações de rings privados começam por {path} e funcionam da mesma forma. Copia-as da página do ring, porque só funcionam para rings que o webring.space consegue ler. Os rings privados não saltam nenhum site.",
     "apiTitle": "API JSON",
     "apiBody": "Estes endpoints respondem em JSON e ficam em cache pelo menos um minuto, por isso as alterações podem demorar um pouco a aparecer.",
     "rings": "Todos os rings listados, os mais recentes primeiro.",

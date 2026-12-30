@@ -443,7 +443,7 @@
     "prev": "Huenda kwenye tovuti iliyo kabla ya yako.",
     "random": "Huenda kwenye tovuti nyingine ya nasibu kwenye pete.",
     "fromBody": "Ongeza {from} pamoja na anwani ya tovuti yako ili kiungo kijue uko wapi. Bila hiyo, webring.space huangalia kichwa cha {referer}. Ikiwa hakuna kinacholingana na tovuti kwenye pete, kiungo cha inayofuata huenda kwenye tovuti ya kwanza na kiungo cha iliyotangulia huenda kwenye ya mwisho.",
-    "privateBody": "Viungo vya pete za faragha huanza na {path} na hufanya kazi vivyo hivyo. Vinakili kutoka ukurasa wa pete, kwa sababu hufanya kazi tu kwa pete ambazo webring.space inaweza kusoma.",
+    "privateBody": "Viungo vya pete za faragha huanza na {path} na hufanya kazi vivyo hivyo. Vinakili kutoka ukurasa wa pete, kwa sababu hufanya kazi tu kwa pete ambazo webring.space inaweza kusoma. Pete za faragha haziruki tovuti yoyote.",
     "apiTitle": "API ya JSON",
     "apiBody": "Endpoint hizi hujibu kwa JSON na huhifadhiwa kwenye akiba kwa angalau dakika moja, kwa hivyo mabadiliko yanaweza kuchukua muda kidogo kuonekana.",
     "rings": "Pete zote zilizoorodheshwa, mpya kwanza.",

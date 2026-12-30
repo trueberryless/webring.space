@@ -443,7 +443,7 @@
     "prev": "Seninkinden önceki siteye götürür.",
     "random": "Halkadaki rastgele başka bir siteye götürür.",
     "fromBody": "Bağlantının nerede olduğunu bilmesi için sitenin adresiyle {from} ekle. Bu olmadan webring.space {referer} başlığına bakar. İkisi de halkadaki bir siteyle eşleşmezse sonraki bağlantı ilk siteye, önceki bağlantı son siteye gider.",
-    "privateBody": "Özel halkaların bağlantıları {path} ile başlar ve aynı şekilde çalışır. Onları halkanın sayfasından kopyala, çünkü yalnızca webring.space'in okuyabildiği halkalarda çalışırlar.",
+    "privateBody": "Özel halkaların bağlantıları {path} ile başlar ve aynı şekilde çalışır. Onları halkanın sayfasından kopyala, çünkü yalnızca webring.space'in okuyabildiği halkalarda çalışırlar. Özel halkalar hiçbir siteyi atlamaz.",
     "apiTitle": "JSON API",
     "apiBody": "Bu uç noktalar JSON ile yanıt verir ve en az bir dakika önbellekte tutulur; bu yüzden değişikliklerin görünmesi biraz sürebilir.",
     "rings": "Listelenen tüm halkalar, en yeniden başlayarak.",

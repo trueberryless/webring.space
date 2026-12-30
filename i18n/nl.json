@@ -443,7 +443,7 @@
     "prev": "Gaat naar de site voor de jouwe.",
     "random": "Gaat naar een willekeurige andere site in de ring.",
     "fromBody": "Voeg {from} toe met het adres van je site, zodat de link weet waar je bent. Zonder dat kijkt webring.space naar de {referer}-header. Als geen van beide bij een site in de ring past, gaat de volgende-link naar de eerste site en de vorige-link naar de laatste.",
-    "privateBody": "Links van privé-rings beginnen met {path} en werken hetzelfde. Kopieer ze vanaf de pagina van de ring, want ze werken alleen voor rings die webring.space kan lezen.",
+    "privateBody": "Links van privé-rings beginnen met {path} en werken hetzelfde. Kopieer ze vanaf de pagina van de ring, want ze werken alleen voor rings die webring.space kan lezen. Privé-rings slaan geen sites over.",
     "apiTitle": "JSON-API",
     "apiBody": "Deze endpoints antwoorden met JSON en worden minstens een minuut gecachet, dus wijzigingen kunnen even duren.",
     "rings": "Alle vermelde rings, nieuwste eerst.",

@@ -443,7 +443,7 @@
     "prev": "Pupunta sa site bago ang sa iyo.",
     "random": "Pupunta sa ibang random na site sa ring.",
     "fromBody": "Idagdag ang {from} kasama ang address ng site mo para malaman ng link kung nasaan ka. Kung wala nito, titingnan ng webring.space ang {referer} header. Kung walang tumugma sa alinmang site sa ring, pupunta ang susunod na link sa unang site at ang nakaraang link sa huli.",
-    "privateBody": "Nagsisimula sa {path} ang mga link ng pribadong ring at pareho ang paggana nito. Kopyahin ang mga ito mula sa page ng ring, dahil gumagana lang ang mga ito para sa mga ring na nababasa ng webring.space.",
+    "privateBody": "Nagsisimula sa {path} ang mga link ng pribadong ring at pareho ang paggana nito. Kopyahin ang mga ito mula sa page ng ring, dahil gumagana lang ang mga ito para sa mga ring na nababasa ng webring.space. Walang nilalaktawang site ang mga pribadong ring.",
     "apiTitle": "JSON API",
     "apiBody": "Sumasagot ng JSON ang mga endpoint na ito at naka-cache nang hindi bababa sa isang minuto, kaya puwedeng matagalan nang kaunti bago lumabas ang mga pagbabago.",
     "rings": "Lahat ng nakalistang ring, pinakabago muna.",

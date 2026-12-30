@@ -443,7 +443,7 @@
     "prev": "Duce la site-ul dinaintea ta.",
     "random": "Duce la un alt site aleatoriu din ring.",
     "fromBody": "Adaugă {from} cu adresa site-ului tău ca linkul să știe unde ești. Fără el, webring.space se uită la antetul {referer}. Dacă niciunul nu se potrivește cu un site din ring, linkul următor duce la primul site, iar cel anterior la ultimul.",
-    "privateBody": "Linkurile ringurilor private încep cu {path} și funcționează la fel. Copiază-le de pe pagina ringului, pentru că funcționează doar pentru ringurile pe care webring.space le poate citi.",
+    "privateBody": "Linkurile ringurilor private încep cu {path} și funcționează la fel. Copiază-le de pe pagina ringului, pentru că funcționează doar pentru ringurile pe care webring.space le poate citi. Ringurile private nu sar peste niciun site.",
     "apiTitle": "API JSON",
     "apiBody": "Aceste endpointuri răspund cu JSON și sunt păstrate în cache cel puțin un minut, așa că schimbările pot apărea cu o mică întârziere.",
     "rings": "Toate ringurile listate, cele mai noi primele.",

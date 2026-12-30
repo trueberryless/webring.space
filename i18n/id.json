@@ -443,7 +443,7 @@
     "prev": "Menuju situs sebelum situsmu.",
     "random": "Menuju situs acak lain di ring.",
     "fromBody": "Tambahkan {from} dengan alamat situsmu agar tautan tahu di mana kamu berada. Tanpa itu, webring.space melihat header {referer}. Jika keduanya tidak cocok dengan situs di ring, tautan berikutnya menuju situs pertama dan tautan sebelumnya menuju situs terakhir.",
-    "privateBody": "Tautan ring privat diawali {path} dan berfungsi dengan cara yang sama. Salin dari halaman ring, karena tautan itu hanya berfungsi untuk ring yang bisa dibaca webring.space.",
+    "privateBody": "Tautan ring privat diawali {path} dan berfungsi dengan cara yang sama. Salin dari halaman ring, karena tautan itu hanya berfungsi untuk ring yang bisa dibaca webring.space. Ring privat tidak melewati situs mana pun.",
     "apiTitle": "API JSON",
     "apiBody": "Endpoint ini menjawab dengan JSON dan di-cache setidaknya satu menit, jadi perubahan bisa butuh waktu sebentar untuk muncul.",
     "rings": "Semua ring yang terdaftar, yang terbaru dulu.",
