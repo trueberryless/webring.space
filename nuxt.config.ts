@@ -56,6 +56,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     appviewIdentifier: '',
     appviewPassword: '',
+    deployContext: process.env.NETLIFY ? (process.env.CONTEXT ?? '') : '',
     hidden: '',
     public: { appviewDid: '', commit: buildCommit() },
   },

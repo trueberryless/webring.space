@@ -162,11 +162,12 @@
     "leave": "Forlat ringen",
     "leaveConfirm": "Ta siden din ut av denne ringen?",
     "left": "Siden din har forlatt ringen",
-    "twoSteps": "Du blir med i to trinn. Legg til nettstedet ditt her, og sett så ringlenkene på det. Uten lenkene kan ikke besøkende gå videre fra nettstedet ditt til det neste."
+    "twoSteps": "Du blir med i to trinn. Legg til nettstedet ditt her, og sett så ringlenkene på det. Ringen hopper over nettstedet ditt til lenkene er på plass."
   },
   "members": {
     "title": "Sider",
     "empty": "Ingen sider i denne ringen ennå.",
+    "skipped": "Ringlenkene hopper over nettsteder som ikke har dem.",
     "pending": "{count} side venter på godkjenning | {count} sider venter på godkjenning",
     "accept": "Godkjenn",
     "decline": "Avslå",
@@ -195,7 +196,7 @@
     "missing": "Ingen ringlenker ennå",
     "unreachable": "Nettstedet kunne ikke sjekkes",
     "check": "Sjekk nettstedet mitt",
-    "missingBody": "Vi åpnet adressen til nettstedet ditt og fant ingen lenker fra denne ringen. Hvis du nettopp la dem til, vent til nettstedet er oppdatert og sjekk igjen. Lenker som først vises etter at et skript har kjørt, kan ikke finnes."
+    "missingBody": "Vi åpnet adressen til nettstedet ditt og fant ingen lenker fra denne ringen. Hvis du nettopp la dem til, vent til nettstedet er oppdatert og sjekk igjen. Lenker som først vises etter at et skript har kjørt, kan ikke finnes. Ringen hopper over nettstedet ditt til lenkene er på plass."
   },
   "profile": {
     "mine": "Mine webringer",
@@ -353,7 +354,7 @@
     "title": "Personvernerklæring",
     "updated": "Sist oppdatert desember 2026",
     "s1Title": "Hvor dataene dine ligger",
-    "s1Body": "Alt du lager på webring.space, ringene dine, sidene du legger til og sidene du godkjenner eller fjerner, lagres på din egen ATproto-konto. Offentlige og ikke-oppførte ringer er offentlige oppføringer som alle kan lese, akkurat som et offentlig innlegg. Private ringer og sidene i dem lagres i et privat område som bare de som er invitert til ringen kan lese, sammen med webring.space sin egen konto, som bare leser dem for å sende besøkende videre til neste side. webring.space har ingen egen database. Du kan se oppføringene dine på {link}.",
+    "s1Body": "Alt du lager på webring.space, ringene dine, sidene du legger til og sidene du godkjenner eller fjerner, lagres på din egen ATproto-konto. Offentlige og ikke-oppførte ringer er offentlige oppføringer som alle kan lese, akkurat som et offentlig innlegg. Private ringer og sidene i dem lagres i et privat område som bare de som er invitert til ringen kan lese, sammen med webring.space sin egen konto, som bare leser dem for å sende besøkende videre til neste side. webring.space har ingen egen database. Det lagres bare en kopi av de offentlige listene over nettsteder og om hvert nettsted har ringlenkene. Du kan se oppføringene dine på {link}.",
     "s1Icons": "Et ringbilde beskjæres og tegnes på nytt i nettleseren din, slik at posisjon, kameradetaljer og andre skjulte data fjernes før det lastes opp. Det lagres på kontoen din som en offentlig fil. webring.space viser det gjennom sin egen server, så besøkende aldri henter det fra PDS-en din.",
     "s2Title": "Autentisering",
     "s2Body": "Innlogging bruker ATproto OAuth. Tokener håndteres og lagres i nettleseren din. webring.space ser aldri passordet ditt, fordi du logger inn direkte hos din Personal Data Server.",
@@ -437,12 +438,12 @@
     "title": "For utviklere",
     "intro": "Ringer og sider er offentlige ATproto-oppføringer, og webring.space leser dem gjennom noen få små endepunkter som du også kan bruke.",
     "linksTitle": "Ringlenker",
-    "linksBody": "Hver offentlige ring har tre lenker. {owner} er handle eller DID for personen som laget ringen, og {ring} er den siste delen av ringens adresse på webring.space.",
+    "linksBody": "Hver offentlige ring har tre lenker. {owner} er handle eller DID for personen som laget ringen, og {ring} er den siste delen av ringens adresse på webring.space. Ringlenkene hopper over nettsteder som ikke har dem.",
     "next": "Går til siden etter din.",
     "prev": "Går til siden før din.",
     "random": "Går til en tilfeldig annen side i ringen.",
     "fromBody": "Legg til {from} med adressen til siden din, så lenken vet hvor du er. Uten den ser webring.space på {referer}-headeren. Hvis ingen av dem passer til en side i ringen, går neste-lenken til den første siden og forrige-lenken til den siste.",
-    "privateBody": "Lenker til private ringer begynner med {path} og virker på samme måte. Kopier dem fra ringens side, siden de bare virker for ringer som webring.space kan lese.",
+    "privateBody": "Lenker til private ringer begynner med {path} og virker på samme måte. Kopier dem fra ringens side, siden de bare virker for ringer som webring.space kan lese. Private ringer hopper ikke over noen nettsteder.",
     "apiTitle": "JSON-API",
     "apiBody": "Disse endepunktene svarer med JSON og bufres i minst ett minutt, så endringer kan ta et øyeblikk før de vises.",
     "rings": "Alle oppførte ringer, nyeste først.",

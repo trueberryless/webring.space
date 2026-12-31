@@ -134,7 +134,7 @@ describe('readPage', () => {
         ? new Response('', { status: 301, headers: { location: '/home' } })
         : new Response('<p>hi</p>'),
     )
-    expect(await pages(fetcher).readPage('https://a.test/')).toBe('<p>hi</p>')
+    expect(await pages(fetcher).readPage('https://a.test/')).toEqual({ html: '<p>hi</p>', url: 'https://a.test/home' })
     expect(fetcher).toHaveBeenLastCalledWith('https://a.test/home', expect.objectContaining({ redirect: 'manual' }))
   })
 
@@ -160,7 +160,10 @@ describe('readPage', () => {
     const chunk = new Uint8Array(1_000_000).fill(97)
     const endless = new ReadableStream({ pull: (controller) => controller.enqueue(chunk) })
     expect(await pages(async () => new Response(endless)).readPage('https://a.test/')).toBeNull()
-    expect(await pages(async () => new Response(null)).readPage('https://a.test/')).toBe('')
+    expect(await pages(async () => new Response(null)).readPage('https://a.test/')).toEqual({
+      html: '',
+      url: 'https://a.test/',
+    })
   })
 })
 

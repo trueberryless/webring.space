@@ -30,6 +30,11 @@ export interface BlobBytes {
   type: string
 }
 
+export interface Page {
+  html: string
+  url: string
+}
+
 export interface Backlink {
   did: string
   collection: string
@@ -130,7 +135,7 @@ export function createNetwork(fetcher: Fetcher = fetch, publicFetcher: Fetcher =
     return { bytes, type: res.headers.get('content-type') ?? '' }
   }
 
-  async function readPage(address: string): Promise<string | null> {
+  async function readPage(address: string): Promise<Page | null> {
     const signal = AbortSignal.timeout(TIMEOUT_MS)
     let url = address
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
@@ -146,7 +151,8 @@ export function createNetwork(fetcher: Fetcher = fetch, publicFetcher: Fetcher =
         url = new URL(location, url).href
         continue
       }
-      return res.ok ? readText(res, PAGE_MAX_BYTES) : null
+      const html = res.ok ? await readText(res, PAGE_MAX_BYTES) : null
+      return html === null ? null : { html, url }
     }
     return null
   }

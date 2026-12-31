@@ -6,7 +6,9 @@ import { parseHidden } from './hidden'
 import { createNetwork } from './network'
 import { createPrivateRings } from './private'
 import { createRateLimit } from './rate-limit'
+import { createRingStore } from './ring-store'
 import { createRings } from './rings'
+import { createRotation } from './rotation'
 import { createSpaceSource } from './space-reader'
 
 const FRESH_PER_MINUTE = 30
@@ -15,7 +17,11 @@ const allowFresh = createRateLimit(FRESH_PER_MINUTE, 60 * 1000)
 const network = createNetwork()
 const config = useRuntimeConfig()
 
-export const appview = createRings(network, parseHidden(String(config.hidden ?? '')), createGroupSource())
+const hidden = parseHidden(String(config.hidden ?? ''))
+
+export const appview = createRings(network, hidden, createGroupSource())
+
+export const rotation = createRotation(appview, createRingStore(String(config.deployContext ?? '')), hidden)
 
 export const privateRings = createPrivateRings(
   createSpaceSource(network, {

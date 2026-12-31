@@ -150,3 +150,53 @@ describe('ring page of a member', () => {
     expect(requested).toEqual([mine.uri, mine.uri])
   })
 })
+
+describe('ring page of a visitor', () => {
+  async function openRing(rkey: string, links: Member['links'][], did = 'did:plc:x') {
+    registerEndpoint(`/api/rings/owner.test/${rkey}`, () => ({
+      uri: `at://did:plc:owner/space.webring.ring/${rkey}`,
+      cid: 'c',
+      did: 'did:plc:owner',
+      rkey,
+      name: `Ring ${rkey}`,
+      joinPolicy: 'open',
+      createdAt: '1',
+      members: links.map((status, i) => ({ ...site(`s${i}`), did, links: status })),
+      pending: [],
+      blocked: [],
+    }))
+    const page = await mountSuspended(RingPage, { route: `/ring/owner.test/${rkey}` })
+    await vi.waitFor(() => expect(page.text()).toContain(`Ring ${rkey}`))
+    return page
+  }
+
+  it('marks the sites that the ring links skip', async () => {
+    const page = await openRing('mixed', ['found', 'missing', 'unreachable', undefined])
+    const badges = page
+      .findAll('li')
+      .map((item) => /No ring links yet|Site could not be checked/.exec(item.text())?.[0])
+    expect(badges).toEqual([undefined, 'No ring links yet', 'Site could not be checked', undefined])
+    expect(page.text()).toContain("The ring links skip sites that don't have them.")
+    expect(page.text()).toContain('Visit a random site')
+  })
+
+  it('offers no random site when none has the links', async () => {
+    const page = await openRing('unlinked', ['missing'])
+    expect(page.text()).not.toContain('Visit a random site')
+  })
+
+  it('says nothing about links before the sites were checked', async () => {
+    const page = await openRing('unchecked', [undefined])
+    expect(page.text()).not.toContain('skip sites')
+    expect(page.text()).not.toContain('Visit a random site')
+  })
+
+  it('does not call a site skipped while the ring still leads to it', async () => {
+    signIn()
+    registerEndpoint('/api/rings/did:plc:owner/grace/links', () => ({ status: 'missing' }))
+    const page = await openRing('grace', ['found'], useAuthUser().value!.did)
+    await vi.waitFor(() => expect(page.text()).toContain('No ring links yet'))
+    expect(page.text()).not.toContain('The ring links skip sites')
+    expect(page.text()).toContain('Visit a random site')
+  })
+})

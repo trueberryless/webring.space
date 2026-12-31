@@ -1,7 +1,16 @@
 <script setup lang="ts">
+import type { LinkStatus } from '~~/shared/webring/links'
 import type { Member } from '~~/shared/webring/ring'
 
-const { members } = defineProps<{ members: readonly Member[] }>()
+const { linksOf = () => undefined, members } = defineProps<{
+  linksOf?: (member: Member) => LinkStatus | undefined
+  members: readonly Member[]
+}>()
+
+function skippedStatus(member: Member): LinkStatus | undefined {
+  const status = linksOf(member)
+  return status === 'found' ? undefined : status
+}
 
 function host(url: string): string {
   try {
@@ -37,6 +46,7 @@ function host(url: string): string {
             ><bdi>@{{ member.handle ?? member.did }}</bdi></NuxtLink
           >
         </p>
+        <LinkBadge v-if="skippedStatus(member)" :status="skippedStatus(member)!" class="mt-2" />
       </div>
       <div v-if="$slots.actions" class="-my-[5px] flex shrink-0 items-center gap-1.5">
         <slot name="actions" :member="member" />

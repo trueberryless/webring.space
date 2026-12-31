@@ -162,11 +162,12 @@
     "leave": "Kilépés a ringből",
     "leaveConfirm": "Kiveszed az oldaladat ebből a ringből?",
     "left": "Az oldalad kilépett a ringből",
-    "twoSteps": "A csatlakozás két lépés. Add hozzá itt az oldalad, majd tedd rá a gyűrű linkjeit. A linkek nélkül az oldalad látogatói nem tudnak továbbmenni a következőre."
+    "twoSteps": "A csatlakozás két lépés. Add hozzá itt az oldalad, majd tedd rá a gyűrű linkjeit. A gyűrű kihagyja az oldalad, amíg a linkek nincsenek rajta."
   },
   "members": {
     "title": "Oldalak",
     "empty": "Ebben a ringben még nincsenek oldalak.",
+    "skipped": "A gyűrű linkjei kihagyják azokat az oldalakat, amelyeken nincsenek rajta.",
     "pending": "{count} oldal vár jóváhagyásra | {count} oldal vár jóváhagyásra",
     "accept": "Elfogadás",
     "decline": "Elutasítás",
@@ -195,7 +196,7 @@
     "missing": "Még nincsenek linkek",
     "unreachable": "Az oldalt nem sikerült ellenőrizni",
     "check": "Oldalam ellenőrzése",
-    "missingBody": "Megnyitottuk az oldalad címét, és nem találtuk rajta ennek a gyűrűnek a linkjeit. Ha most adtad hozzá őket, várd meg, amíg az oldalad frissül, és ellenőrizd újra. A csak szkript futása után megjelenő linkek nem találhatók meg."
+    "missingBody": "Megnyitottuk az oldalad címét, és nem találtuk rajta ennek a gyűrűnek a linkjeit. Ha most adtad hozzá őket, várd meg, amíg az oldalad frissül, és ellenőrizd újra. A csak szkript futása után megjelenő linkek nem találhatók meg. A gyűrű kihagyja az oldalad, amíg a linkek nincsenek rajta."
   },
   "profile": {
     "mine": "Saját webringek",
@@ -353,7 +354,7 @@
     "title": "Adatvédelmi irányelveket",
     "updated": "Utoljára frissítve: 2026. december",
     "s1Title": "Hol vannak az adataid",
-    "s1Body": "Minden, amit a webring.space-en létrehozol, vagyis a ringjeid, a hozzáadott oldalaid és az általad elfogadott vagy eltávolított oldalak, a saját ATproto-fiókodban tárolódik. A nyilvános és a nem listázott ringek nyilvános bejegyzések, amelyeket bárki elolvashat, akár egy nyilvános posztot. A privát ringek és oldalaik egy privát térben tárolódnak, amelyet csak a ringbe meghívottak olvashatnak, valamint a webring.space saját fiókja, amely csak azért olvassa őket, hogy a látogatókat a következő oldalra küldje. A webring.space-nek nincs saját adatbázisa. A bejegyzéseidet itt nézheted meg: {link}.",
+    "s1Body": "Minden, amit a webring.space-en létrehozol, vagyis a ringjeid, a hozzáadott oldalaid és az általad elfogadott vagy eltávolított oldalak, a saját ATproto-fiókodban tárolódik. A nyilvános és a nem listázott ringek nyilvános bejegyzések, amelyeket bárki elolvashat, akár egy nyilvános posztot. A privát ringek és oldalaik egy privát térben tárolódnak, amelyet csak a ringbe meghívottak olvashatnak, valamint a webring.space saját fiókja, amely csak azért olvassa őket, hogy a látogatókat a következő oldalra küldje. A webring.space-nek nincs saját adatbázisa. Csak a nyilvános oldallisták másolatát menti el, és azt, hogy az egyes oldalakon rajta vannak-e a gyűrű linkjei. A bejegyzéseidet itt nézheted meg: {link}.",
     "s1Icons": "A ring képét a böngésződ vágja körbe és rajzolja újra, így a hely, a kamera adatai és más rejtett adatok még a feltöltés előtt eltűnnek. Nyilvános fájlként a fiókodban tárolódik. A webring.space a saját szerverén keresztül jeleníti meg, így a látogatók soha nem a PDS-edről töltik be.",
     "s2Title": "Hitelesítés",
     "s2Body": "A bejelentkezés ATproto OAuth-ot használ. A tokeneket a böngésződ kezeli és tárolja. A webring.space soha nem látja a jelszavadat, mert közvetlenül a Personal Data Serveredre jelentkezel be.",
@@ -437,12 +438,12 @@
     "title": "Fejlesztőknek",
     "intro": "A ringek és oldalak nyilvános ATproto-bejegyzések, a webring.space pedig néhány kis végponton keresztül olvassa őket, amelyeket te is használhatsz.",
     "linksTitle": "Ringlinkek",
-    "linksBody": "Minden nyilvános ringnek három linkje van. A {owner} a ringet létrehozó személy handle-je vagy DID-je, a {ring} pedig a ring webring.space-es címének utolsó része.",
+    "linksBody": "Minden nyilvános ringnek három linkje van. A {owner} a ringet létrehozó személy handle-je vagy DID-je, a {ring} pedig a ring webring.space-es címének utolsó része. A gyűrű linkjei kihagyják azokat az oldalakat, amelyeken nincsenek rajta.",
     "next": "A tiéd utáni oldalra visz.",
     "prev": "A tiéd előtti oldalra visz.",
     "random": "A ring egy másik, véletlenszerű oldalára visz.",
     "fromBody": "Add hozzá a {from} paramétert az oldalad címével, hogy a link tudja, hol vagy. Enélkül a webring.space a {referer} fejlécet nézi. Ha egyik sem egyezik a ring egyik oldalával sem, a következő link az első oldalra, az előző link az utolsóra visz.",
-    "privateBody": "A privát ringek linkjei {path} előtaggal kezdődnek, és ugyanúgy működnek. Másold ki őket a ring oldaláról, mert csak olyan ringeknél működnek, amelyeket a webring.space olvasni tud.",
+    "privateBody": "A privát ringek linkjei {path} előtaggal kezdődnek, és ugyanúgy működnek. Másold ki őket a ring oldaláról, mert csak olyan ringeknél működnek, amelyeket a webring.space olvasni tud. A privát ringek egyetlen oldalt sem hagynak ki.",
     "apiTitle": "JSON API",
     "apiBody": "Ezek a végpontok JSON-nal válaszolnak, és legalább egy percig gyorsítótárazva vannak, így a változások kis késéssel jelenhetnek meg.",
     "rings": "Minden listázott ring, a legújabbak elöl.",

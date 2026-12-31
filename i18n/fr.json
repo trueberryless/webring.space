@@ -162,11 +162,12 @@
     "leave": "Quitter le ring",
     "leaveConfirm": "Retirer ton site de ce ring ?",
     "left": "Ton site a quitté le ring",
-    "twoSteps": "Rejoindre un anneau se fait en deux étapes. Ajoutez votre site ici, puis placez-y les liens de l’anneau. Sans ces liens, les visiteurs de votre site ne peuvent pas passer au suivant."
+    "twoSteps": "Rejoindre un anneau se fait en deux étapes. Ajoutez votre site ici, puis placez-y les liens de l’anneau. L’anneau saute votre site tant que les liens n’y sont pas."
   },
   "members": {
     "title": "Sites",
     "empty": "Aucun site dans ce ring pour l'instant.",
+    "skipped": "Les liens de l’anneau sautent les sites qui ne les ont pas.",
     "pending": "{count} site en attente de validation | {count} de sites en attente de validation | {count} sites en attente de validation",
     "accept": "Accepter",
     "decline": "Refuser",
@@ -195,7 +196,7 @@
     "missing": "Pas encore de liens de l’anneau",
     "unreachable": "Impossible de vérifier le site",
     "check": "Vérifier mon site",
-    "missingBody": "Nous avons ouvert l’adresse de votre site sans y trouver de lien de cet anneau. Si vous venez de les ajouter, attendez que votre site soit à jour et vérifiez à nouveau. Les liens qui n’apparaissent qu’après l’exécution d’un script ne peuvent pas être trouvés."
+    "missingBody": "Nous avons ouvert l’adresse de votre site sans y trouver de lien de cet anneau. Si vous venez de les ajouter, attendez que votre site soit à jour et vérifiez à nouveau. Les liens qui n’apparaissent qu’après l’exécution d’un script ne peuvent pas être trouvés. L’anneau saute votre site tant que les liens n’y sont pas."
   },
   "profile": {
     "mine": "Mes webrings",
@@ -353,7 +354,7 @@
     "title": "Politique de confidentialité",
     "updated": "Dernière mise à jour : décembre 2026",
     "s1Title": "Où vivent vos données",
-    "s1Body": "Tout ce que tu crées sur webring.space, tes rings, les sites que tu ajoutes et ceux que tu acceptes ou retires, est stocké dans ton propre compte ATproto. Les rings publics et non répertoriés sont des enregistrements publics que tout le monde peut lire, comme une publication publique. Les rings privés et leurs sites sont stockés dans un espace privé que seules les personnes invitées peuvent lire, avec le compte de webring.space, qui ne les lit que pour envoyer les visiteurs vers le site suivant. webring.space n'a aucune base de données à lui. Tu peux consulter tes enregistrements sur {link}.",
+    "s1Body": "Tout ce que tu crées sur webring.space, tes rings, les sites que tu ajoutes et ceux que tu acceptes ou retires, est stocké dans ton propre compte ATproto. Les rings publics et non répertoriés sont des enregistrements publics que tout le monde peut lire, comme une publication publique. Les rings privés et leurs sites sont stockés dans un espace privé que seules les personnes invitées peuvent lire, avec le compte de webring.space, qui ne les lit que pour envoyer les visiteurs vers le site suivant. webring.space n'a aucune base de données à lui. Il garde seulement une copie des listes publiques de sites et l’information indiquant si chaque site a les liens de l’anneau. Tu peux consulter tes enregistrements sur {link}.",
     "s1Icons": "L'image d'un ring est recadrée et redessinée dans ton navigateur, ce qui supprime la position, les infos de l'appareil photo et les autres données cachées avant l'envoi. Elle est stockée dans ton compte comme fichier public. webring.space l'affiche via son propre serveur, donc les visiteurs ne la chargent jamais depuis ton PDS.",
     "s2Title": "Authentification",
     "s2Body": "La connexion utilise ATproto OAuth. Les jetons sont gérés et stockés dans ton navigateur. webring.space ne voit jamais ton mot de passe, car tu te connectes directement auprès de ton Personal Data Server.",
@@ -437,12 +438,12 @@
     "title": "Pour les développeurs",
     "intro": "Les rings et les sites sont des enregistrements ATproto publics, et webring.space les lit via quelques petits endpoints que tu peux utiliser toi aussi.",
     "linksTitle": "Liens de ring",
-    "linksBody": "Chaque ring public a trois liens. {owner} est le handle ou le DID de la personne qui a créé le ring, et {ring} est la dernière partie de l'adresse du ring sur webring.space.",
+    "linksBody": "Chaque ring public a trois liens. {owner} est le handle ou le DID de la personne qui a créé le ring, et {ring} est la dernière partie de l'adresse du ring sur webring.space. Les liens de l’anneau sautent les sites qui ne les ont pas.",
     "next": "Mène au site après le tien.",
     "prev": "Mène au site avant le tien.",
     "random": "Mène à un autre site du ring, choisi au hasard.",
     "fromBody": "Ajoute {from} avec l'adresse de ton site pour que le lien sache où tu es. Sans cela, webring.space regarde l'en-tête {referer}. Si aucun ne correspond à un site du ring, le lien suivant mène au premier site et le lien précédent au dernier.",
-    "privateBody": "Les liens des rings privés commencent par {path} et fonctionnent de la même façon. Copie-les depuis la page du ring, car ils ne fonctionnent que pour les rings que webring.space peut lire.",
+    "privateBody": "Les liens des rings privés commencent par {path} et fonctionnent de la même façon. Copie-les depuis la page du ring, car ils ne fonctionnent que pour les rings que webring.space peut lire. Les rings privés ne sautent aucun site.",
     "apiTitle": "API JSON",
     "apiBody": "Ces endpoints répondent en JSON et sont mis en cache au moins une minute, donc les changements peuvent mettre un moment à apparaître.",
     "rings": "Tous les rings répertoriés, du plus récent au plus ancien.",
