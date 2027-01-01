@@ -7,6 +7,7 @@ const PAGE_LIMIT = 100
 const RING = 'space.webring.ring'
 const SITE = 'space.webring.site'
 const SPACE_TYPE = 'space.webring.private'
+const TIMEOUT_MS = 8000
 
 export interface AppviewAccount {
   identifier: string
@@ -39,13 +40,15 @@ export function createSpaceSource(network: Network, account: AppviewAccount): Pr
 
   return {
     async read(ref) {
-      const [{ SpaceReader, delegationTokenProviderFor }, { l }] = await Promise.all([
+      const [{ SpaceReader, delegationTokenProviderFor }, { l }, { safeFetchWrap }] = await Promise.all([
         import('@atproto/lex-space'),
         import('@atproto/lex-schema'),
+        import('@atproto-labs/fetch-node'),
       ])
       const schema = { main: l.space('tid', SPACE_TYPE, []) }
       const reader = SpaceReader.openSpace(schema, spaceUri(ref.authority, ref.skey) as never, {
         delegationTokenProvider: delegationTokenProviderFor((await signIn()) as never),
+        fetch: safeFetchWrap({ timeout: TIMEOUT_MS }),
       })
       const { body } = await reader.getRecord(RING as never, ref.skey, { repo: ref.authority as never })
       const repos = new Set<string>([ref.authority])

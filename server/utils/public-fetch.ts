@@ -3,11 +3,13 @@ import { lookup } from 'node:dns/promises'
 import { get as httpGet } from 'node:http'
 import { get as httpsGet } from 'node:https'
 import type { LookupFunction } from 'node:net'
-import { BlockList } from 'node:net'
+import { BlockList, isIP } from 'node:net'
 import { Readable } from 'node:stream'
 import type { ReadableStream } from 'node:stream/web'
 import type { Fetcher } from './network'
 
+const IPV6_BRACKETS_RE = /^\[|\]$/g
+const KEPT_HEADERS = ['content-length', 'content-type', 'location'] as const
 const NULL_BODY_STATUSES = [204, 205, 304]
 const RESERVED_IPV4 = [
   ['0.0.0.0', 8],
@@ -67,6 +69,9 @@ export function createPublicFetch(options: PublicFetchOptions = {}): Fetcher {
   return (address, init) =>
     new Promise((done, fail) => {
       const url = new URL(address)
+      const host = url.hostname.replace(IPV6_BRACKETS_RE, '')
+      const family = isIP(host)
+      if (family && !isAllowed({ address: host, family })) throw new Error(`\`${host}\` is not a public address.`)
       const get = url.protocol === 'https:' ? httpsGet : httpGet
       const request = get(
         url,
@@ -78,15 +83,23 @@ export function createPublicFetch(options: PublicFetchOptions = {}): Fetcher {
         },
         (message) => {
           const status = message.statusCode ?? 502
-          const { location } = message.headers
-          if (message.headers['content-encoding'] || NULL_BODY_STATUSES.includes(status)) {
+          if (
+            message.headers['content-encoding'] ||
+            NULL_BODY_STATUSES.includes(status) ||
+            status < 200 ||
+            status > 599
+          ) {
             message.destroy()
             fail(new Error(`\`${url.host}\` did not send a readable page.`))
             return
           }
+          const headers = KEPT_HEADERS.flatMap((name) => {
+            const value = message.headers[name]
+            return value ? [[name, value] as [string, string]] : []
+          })
           done(
             new Response(Readable.toWeb(message) as ReadableStream<Uint8Array> as BodyInit, {
-              headers: location ? { location } : {},
+              headers,
               status,
             }),
           )

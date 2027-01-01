@@ -122,6 +122,19 @@ describe('api routes', () => {
     expect(e.response['cache-control']).toBe('no-store')
   })
 
+  it('limits how often one client can ask for fresh data', async () => {
+    const handler = await load('../../server/api/rings.get')
+    const ask = async (client: string) => {
+      const e = event({}, { fresh: '1' }, { 'x-nf-client-connection-ip': client })
+      await handler(e)
+      expect(e.response['cache-control']).toBe('no-store')
+    }
+    for (let i = 0; i < 31; i++) await ask('203.0.113.1')
+    expect(appview.listRings.mock.calls.filter(([fresh]) => fresh)).toHaveLength(30)
+    await ask('203.0.113.2')
+    expect(appview.listRings).toHaveBeenLastCalledWith(true)
+  })
+
   it('answers 404 for missing rings and accounts', async () => {
     appview.ring.mockResolvedValueOnce(null)
     appview.actor.mockResolvedValueOnce(null)

@@ -68,6 +68,28 @@ describe('createPublicFetch', () => {
     expect(requests).toBe(0)
   })
 
+  it('refuses private IP addresses written in the URL', async () => {
+    let requests = 0
+    const port = await serve((_, response) => {
+      requests++
+      response.end('secret')
+    })
+    const fetchPublic = createPublicFetch()
+    await expect(fetchPublic(`http://127.0.0.1:${port}/`)).rejects.toThrow('not a public address')
+    await expect(fetchPublic(`http://[::ffff:127.0.0.1]:${port}/`)).rejects.toThrow('not a public address')
+    expect(requests).toBe(0)
+  })
+
+  it('keeps the headers that describe the body', async () => {
+    const port = await serve((_, response) =>
+      response.writeHead(200, { 'content-type': 'image/png', 'content-length': '1' }).end('x'),
+    )
+    const response = await createPublicFetch({ isAllowed: () => true, resolve: async () => [LOOPBACK] })(
+      `http://site.test:${port}/`,
+    )
+    expect([response.headers.get('content-type'), response.headers.get('content-length')]).toEqual(['image/png', '1'])
+  })
+
   it('connects to the checked address and keeps the host name', async () => {
     const port = await serve((request, response) => {
       response.end(`${request.headers.host} ${request.headers['user-agent']}`)
@@ -90,9 +112,11 @@ describe('createPublicFetch', () => {
     const port = await serve((request, response) => {
       if (request.url === '/zipped') response.writeHead(200, { 'content-encoding': 'gzip' }).end('x')
       else if (request.url === '/empty') response.writeHead(204).end()
+      else if (request.url === '/unknown') response.writeHead(600).end('x')
     })
     await expect(fetchPublic(`http://site.test:${port}/zipped`)).rejects.toThrow('readable page')
     await expect(fetchPublic(`http://site.test:${port}/empty`)).rejects.toThrow('readable page')
+    await expect(fetchPublic(`http://site.test:${port}/unknown`)).rejects.toThrow('readable page')
     await expect(fetchPublic(`http://site.test:${port}/`, { signal: AbortSignal.timeout(50) })).rejects.toThrow()
   })
 })

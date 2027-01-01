@@ -41,9 +41,9 @@ export interface Backlink {
   rkey: string
 }
 
-export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = createPublicFetch()) {
-  async function json<T>(url: URL): Promise<T | null> {
-    const res = await fetcher(url.href, {
+export function createNetwork(fetcher: Fetcher = fetch, publicFetcher: Fetcher = createPublicFetch()) {
+  async function json<T>(url: URL, send = fetcher): Promise<T | null> {
+    const res = await send(url.href, {
       headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
@@ -63,7 +63,10 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
 
   async function describeHost(service: string): Promise<string | null> {
     if (!isPublicService(service)) return null
-    const body = await json<{ did?: string }>(new URL('/xrpc/com.atproto.server.describeServer', service))
+    const body = await json<{ did?: string }>(
+      new URL('/xrpc/com.atproto.server.describeServer', service),
+      publicFetcher,
+    )
     return body?.did ?? null
   }
 
@@ -79,6 +82,7 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
   }
 
   async function listRecords(identity: Identity, collection: string): Promise<RawRecord[]> {
+    if (!isPublicService(identity.pds)) return []
     const records: RawRecord[] = []
     let cursor: string | undefined
     for (let page = 0; page < MAX_PAGES; page++) {
@@ -87,7 +91,7 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
       url.searchParams.set('collection', collection)
       url.searchParams.set('limit', String(PAGE_LIMIT))
       if (cursor) url.searchParams.set('cursor', cursor)
-      const body = await json<{ records?: RawRecord[]; cursor?: string }>(url)
+      const body = await json<{ records?: RawRecord[]; cursor?: string }>(url, publicFetcher)
       const batch = body?.records ?? []
       records.push(...batch)
       cursor = batch.length ? body?.cursor : undefined
@@ -118,7 +122,7 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
     const url = new URL('/xrpc/com.atproto.sync.getBlob', identity.pds)
     url.searchParams.set('did', identity.did)
     url.searchParams.set('cid', cid)
-    const res = await fetcher(url.href, {
+    const res = await publicFetcher(url.href, {
       headers: { 'user-agent': USER_AGENT },
       redirect: 'error',
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -136,7 +140,7 @@ export function createNetwork(fetcher: Fetcher = fetch, pageFetcher: Fetcher = c
     let url = address
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (!isPublicPage(url)) return null
-      const res = await pageFetcher(url, {
+      const res = await publicFetcher(url, {
         headers: { 'user-agent': USER_AGENT, accept: 'text/html' },
         redirect: 'manual',
         signal,
