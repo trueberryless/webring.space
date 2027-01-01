@@ -112,9 +112,11 @@ describe('createPublicFetch', () => {
     const port = await serve((request, response) => {
       if (request.url === '/zipped') response.writeHead(200, { 'content-encoding': 'gzip' }).end('x')
       else if (request.url === '/empty') response.writeHead(204).end()
+      else if (request.url === '/unknown') response.writeHead(600).end('x')
     })
     await expect(fetchPublic(`http://site.test:${port}/zipped`)).rejects.toThrow('readable page')
     await expect(fetchPublic(`http://site.test:${port}/empty`)).rejects.toThrow('readable page')
+    await expect(fetchPublic(`http://site.test:${port}/unknown`)).rejects.toThrow('readable page')
     await expect(fetchPublic(`http://site.test:${port}/`, { signal: AbortSignal.timeout(50) })).rejects.toThrow()
   })
 })

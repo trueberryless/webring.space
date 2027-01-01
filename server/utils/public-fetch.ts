@@ -83,7 +83,12 @@ export function createPublicFetch(options: PublicFetchOptions = {}): Fetcher {
         },
         (message) => {
           const status = message.statusCode ?? 502
-          if (message.headers['content-encoding'] || NULL_BODY_STATUSES.includes(status)) {
+          if (
+            message.headers['content-encoding'] ||
+            NULL_BODY_STATUSES.includes(status) ||
+            status < 200 ||
+            status > 599
+          ) {
             message.destroy()
             fail(new Error(`\`${url.host}\` did not send a readable page.`))
             return
